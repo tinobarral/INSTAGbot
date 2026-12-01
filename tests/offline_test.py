@@ -114,7 +114,8 @@ if __name__ == "__main__":
     os.environ.update({"ANTHROPIC_API_KEY": "x", "GITHUB_REPOSITORY": "moi/techflash-bot",
                        "IG_USER_ID": "1784", "IG_ACCESS_TOKEN": "tok"})
     hist = main.HISTORY
-    if os.path.exists(hist):
+    backup = open(hist, encoding="utf-8").read() if os.path.exists(hist) else None
+    if backup is not None:
         os.remove(hist)
     with mock.patch("requests.get", fake_get), mock.patch("requests.post", fake_post):
         out = main.generate()
@@ -133,4 +134,7 @@ if __name__ == "__main__":
     shutil.copytree(out, "/tmp/test_post", dirs_exist_ok=True)
     shutil.rmtree(out)
     os.remove(hist)
+    if backup is not None:  # on remet l'historique réel
+        with open(hist, "w", encoding="utf-8") as f:
+            f.write(backup)
     print("OK : test de bout en bout réussi")
