@@ -39,7 +39,11 @@ def add_credit(caption, credit):
 
 def generate():
     cfg = load_cfg()
-    key = os.environ["ANTHROPIC_API_KEY"]
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not key:
+        print("::warning::Secret ANTHROPIC_API_KEY absent : aucun post généré. "
+              "Ajoute-le dans Settings > Secrets and variables > Actions.")
+        return None
     history = load_history()
     used = {link for h in history for link in h.get("sources", [])}
 

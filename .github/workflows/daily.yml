@@ -39,6 +39,7 @@ jobs:
         run: python -m bot.main generate
 
       - name: Enregistrer le post dans le dépôt
+        if: ${{ steps.gen.outputs.post_dir != '' }}
         run: |
           git config user.name "techflash-bot"
           git config user.email "techflash-bot@users.noreply.github.com"
@@ -46,14 +47,15 @@ jobs:
           git commit -m "Post du $(date -u +%F)"
           git push
 
-      - name: Joindre les visuels au run (téléchargeables)
+      - name: Joindre le post au run (téléchargeable)
+        if: ${{ steps.gen.outputs.post_dir != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: post-du-jour
           path: ${{ steps.gen.outputs.post_dir }}
 
       - name: Publier sur Instagram (mode auto uniquement)
-        if: ${{ vars.PUBLISH_MODE == 'auto' }}
+        if: ${{ vars.PUBLISH_MODE == 'auto' && steps.gen.outputs.post_dir != '' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
