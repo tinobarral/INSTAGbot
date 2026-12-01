@@ -16,12 +16,12 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
           curl -fsSL -o "fonts/Archivo-Variable.ttf" "https://github.com/google/fonts/raw/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf" || echo "Archivo via Google Fonts"
-      - name: Générer un carrousel de test (DA Savoir Paraître, photo Wikimedia, sans clé)
+      - name: Générer un post de test (DA Savoir Paraître, photo Wikimedia, sans clé)
         env:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python -m bot.main test
       - uses: actions/upload-artifact@v4
         with:
-          name: carrousel-test
+          name: post-test
           path: test_output/

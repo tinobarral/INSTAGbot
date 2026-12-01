@@ -3,7 +3,10 @@
 Chaque slide est une page HTML (gabarits de la planche) capturée en JPEG 1080x1350
 par un navigateur sans interface (Playwright / Chromium).
 
-Gabarits :
+Format "post" (par défaut) : une seule image, gabarit « Post actu — titre choc »
+  (photo + voile Nuit, ou fond Nuit + motif du logo sans photo).
+
+Format "carrousel" :
   - couverture photo   : photo plein cadre + voile Nuit (« actu chaude »)
   - couverture sans photo : fond Nuit + motif du logo (« décryptage »)
   - slides de contenu  : fond Papier, un point par slide
@@ -115,24 +118,39 @@ def tag(text, accent, filled_bg=True):
             f'border:2px solid {accent};color:{accent}">{esc(text.upper())}</div>')
 
 
-def cover_photo(post, cfg, photo_uri, credit, date):
+def bottom_block(post, cfg, date):
+    """Date · source, titre choc avec mot-clé Signal, ligne « ce que ça change » + rond flèche (gabarit Post actu)."""
     a = cfg["accent"]
     c = post["cover"]
+    return f'''<div style="position:absolute;left:56px;right:56px;bottom:56px;display:flex;flex-direction:column;gap:28px">
+<div class="mono" style="display:flex;align-items:center;gap:14px;font-weight:500;font-size:24px;color:{BRUME}"><div style="width:16px;height:16px;border-radius:50%;background:{a}"></div>{date} · Source : {esc(post["source_media"])}</div>
+<div class="display" data-fit="312" data-min="72" style="font-size:108px;line-height:0.94">{highlight(c["titre"], c.get("mot_cle"), a)}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;border-top:2px solid {LIGNE}">
+<div style="font-size:28px;font-weight:500;color:{BRUME}">{esc(c.get("sous_titre", ""))}</div>
+<div style="flex-shrink:0;width:64px;height:64px;border-radius:50%;background:{a};display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{ENCRE}" stroke-width="2.5" stroke-linecap="square">{ARROW}</svg></div>
+</div></div>'''
+
+
+def cover_photo(post, cfg, photo_uri, credit, date):
+    """Actu chaude : photo plein cadre + voile Nuit."""
     credit_html = (f'<div class="mono" style="position:absolute;top:140px;right:56px;font-size:16px;color:{BRUME};'
                    f'text-shadow:0 1px 6px rgba(7,20,35,0.8);max-width:560px;text-align:right">{esc(credit)}</div>') if credit else ""
     return f'''<div class="slide" style="background:{NUIT};color:#fff">
 <img src="{photo_uri}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
 <div style="position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(13,34,57,0) 0%,rgba(13,34,57,0.85) 38%,{NUIT} 62%)"></div>
 <div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(7,20,35,0.55),rgba(7,20,35,0))"></div>
-{header(cfg, tag(post["categorie"], a))}
+{header(cfg, tag(post["categorie"], cfg["accent"]))}
 {credit_html}
-<div style="position:absolute;left:56px;right:56px;bottom:56px;display:flex;flex-direction:column;gap:28px">
-<div class="mono" style="display:flex;align-items:center;gap:14px;font-weight:500;font-size:24px;color:{BRUME}"><div style="width:16px;height:16px;border-radius:50%;background:{a}"></div>{date} · Source : {esc(post["source_media"])}</div>
-<div class="display" data-fit="312" data-min="72" style="font-size:108px;line-height:0.94">{highlight(c["titre"], c.get("mot_cle"), a)}</div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;border-top:2px solid {LIGNE}">
-<div style="font-size:28px;font-weight:500;color:{BRUME}">{esc(c.get("sous_titre", ""))}</div>
-<div style="flex-shrink:0;width:64px;height:64px;border-radius:50%;background:{a};display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{ENCRE}" stroke-width="2.5" stroke-linecap="square">{ARROW}</svg></div>
-</div></div></div>'''
+{bottom_block(post, cfg, date)}</div>'''
+
+
+def post_plain(post, cfg, date):
+    """Post unique sans photo : fond Nuit + grand motif du logo, même bas de page que le Post actu."""
+    a = cfg["accent"]
+    return f'''<div class="slide" style="background:{NUIT};color:#fff">
+<svg style="position:absolute;right:-220px;top:-120px" width="1000" height="1000" viewBox="0 0 100 100"><path d="M59.4 84.5A42 42 0 1 1 84.5 59.4" fill="none" stroke="#1A3350" stroke-width="1.2" stroke-linecap="round"/><circle cx="74.7" cy="74.7" r="14" fill="none" stroke="{a}" stroke-width="1.2"/></svg>
+{header(cfg, tag(post["categorie"], a))}
+{bottom_block(post, cfg, date)}</div>'''
 
 
 def cover_plain(post, cfg, total):
@@ -212,9 +230,11 @@ def end_slide(total, cfg):
 
 def build_pages(post, cfg, photo=None, credit=None):
     photo_uri = Path(photo).resolve().as_uri() if photo else None
+    date = datetime.now(ZoneInfo("Europe/Paris")).strftime("%d.%m.%Y")
+    if cfg.get("format", "post") != "carrousel":
+        return [cover_photo(post, cfg, photo_uri, credit, date) if photo_uri else post_plain(post, cfg, date)]
     points = post["points"]
     total = len(points) + 2
-    date = datetime.now(ZoneInfo("Europe/Paris")).strftime("%d.%m.%Y")
     bodies = [cover_photo(post, cfg, photo_uri, credit, date) if photo_uri else cover_plain(post, cfg, total)]
     photo_used = False
     for k, pt in enumerate(points, 1):

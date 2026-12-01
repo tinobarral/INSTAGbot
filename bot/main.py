@@ -9,7 +9,7 @@ import sys
 from datetime import datetime, timezone
 
 from . import images, news, render, writer
-from .publish import publish_carousel
+from .publish import publish_carousel, publish_single
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "posts", "history.json")
@@ -25,6 +25,16 @@ def load_history():
         with open(HISTORY, encoding="utf-8") as f:
             return json.load(f)
     return []
+
+
+def add_credit(caption, credit):
+    """Ajoute le crédit photo juste avant la ligne de hashtags (ou à la fin)."""
+    if not credit:
+        return caption
+    lines = caption.rstrip().split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        return "\n".join(lines[:-1]).rstrip() + "\n📸 " + credit + "\n\n" + lines[-1]
+    return caption + "\n\n📸 " + credit
 
 
 def generate():
@@ -52,9 +62,7 @@ def generate():
         credit=photo["credit"] if photo else None,
     )
 
-    caption = post["caption"].strip()
-    if photo:
-        caption += "\n\n📸 " + photo["credit"]
+    caption = add_credit(post["caption"].strip(), photo["credit"] if photo else None)
     post["caption_final"] = caption
     post["photo_info"] = photo
     post["slides_files"] = [os.path.basename(p) for p in paths]
@@ -87,8 +95,8 @@ def publish(post_dir):
     branch = os.environ.get("GITHUB_REF_NAME", "main")
     rel = os.path.relpath(post_dir, ROOT).replace(os.sep, "/")
     urls = [f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/{name}" for name in post["slides_files"]]
-    media_id = publish_carousel(urls, post["caption_final"], os.environ["IG_USER_ID"],
-                                os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_base"])
+    args = (post["caption_final"], os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_base"])
+    media_id = publish_single(urls[0], *args) if len(urls) == 1 else publish_carousel(urls, *args)
     print(f"[main] publié sur Instagram : {media_id}")
 
 
@@ -104,7 +112,9 @@ def free_test():
                           credit=photo["credit"] if photo else None)
     # Variante « décryptage » sans photo (couverture fond Nuit)
     paths += render.render(post, os.path.join(out, "sans_photo"), cfg)
-    print("[test] slides :", paths)
+    with open(os.path.join(out, "description.txt"), "w", encoding="utf-8") as f:
+        f.write(add_credit(post["caption"], photo["credit"] if photo else None) + "\n")
+    print("[test] images :", paths)
 
 
 if __name__ == "__main__":

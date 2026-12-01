@@ -5,13 +5,16 @@
   "cover": {
     "titre": "Une appli espion est restée 6 mois sur l'App Store",
     "mot_cle": "6 mois",
-    "sous_titre": "Vérifie les accès micro de tes applis"
+    "sous_titre": "Tous les détails en description"
   },
   "points": [
     {
       "titre": "Elle se faisait passer pour un test réseau",
       "texte": "L'appli s'appelait MySupport. Elle promettait de mesurer la qualité des appels et de la connexion. Derrière, elle cachait un logiciel espion baptisé UltraMob.",
-      "chiffre": {"valeur": "6 mois", "legende": "en ligne sur l'App Store"}
+      "chiffre": {
+        "valeur": "6 mois",
+        "legende": "en ligne sur l'App Store"
+      }
     },
     {
       "titre": "Elle pouvait écouter et suivre",
@@ -26,6 +29,9 @@
       "texte": "Apple a retiré l'appli après l'alerte de chercheurs. Va dans Réglages > Confidentialité > Microphone et coupe l'accès aux applis que tu ne reconnais pas."
     }
   ],
-  "caption": "Une appli espion cachée 6 mois sur l'App Store…\nDéguisée en simple test réseau, MySupport pouvait activer le micro et suivre la position de ses cibles. Apple l'a retirée après l'alerte de chercheurs italiens.\nTu vérifies les accès micro de tes applis ? Dis-le en commentaire.\n#tech #cybersécurité #iphone #apple #appstore #vieprivée",
-  "photo": {"entite": "iPhone", "ambiance": "smartphone dark"}
+  "caption": "🕵️ Une appli espion a passé 6 mois sur l'App Store sans être repérée.\n\nCe qu'il faut savoir\n→ L'appli s'appelait MySupport et se présentait comme un test de réseau et de qualité d'appel.\n→ Elle cachait un logiciel espion baptisé UltraMob, découvert par des chercheurs italiens.\n→ Activé, il pouvait allumer le micro, suivre la position et accéder aux contacts, photos et vidéos.\n→ Le mode espion ne s'activait qu'avec un code envoyé à la personne visée.\n→ Apple a retiré l'appli après l'alerte des chercheurs.\n\nCe que ça change pour toi\nVa dans Réglages > Confidentialité > Microphone et coupe l'accès aux applis que tu ne reconnais pas.\n\nTu vérifies souvent les autorisations de tes applis ? Dis-le en commentaire.\n\nSource : 404 Media / Génération NT\n\n#tech #cybersécurité #iphone #apple #appstore #vieprivée #spyware",
+  "photo": {
+    "entite": "iPhone",
+    "ambiance": "smartphone dark"
+  }
 }

@@ -1,14 +1,16 @@
-# Savoir Paraître : bot de carrousels Instagram
+# Savoir Paraître : bot de posts Instagram
 
 @savoirparaitre · « L'actu tech, sans le bruit. »
 
 Chaque matin, le bot :
 1. lit les flux RSS des sites tech (`config.json` → `feeds`) ;
-2. demande à Claude (API Anthropic) de choisir l'actu du jour, de recouper les articles et de rédiger le carrousel et la légende ;
+2. demande à Claude (API Anthropic) de choisir l'actu du jour, de recouper les articles et de rédiger le visuel et la description
+   (en format « post » : toutes les infos sont dans la description — faits clés, ce que ça change, question, source, hashtags) ;
 3. cherche une photo de fond libre de droits : **Wikimedia Commons** (personnes, produits, lieux précis), puis **Unsplash**, puis **Pexels** (ambiances). Le crédit photo est ajouté automatiquement ;
-4. génère les slides en JPEG 1080×1350 selon la DA « Savoir Paraître » (planche identité Instagram) :
-   couverture photo + voile Nuit (ou fond Nuit sans photo), un point par slide sur fond Papier, slide de fin d'abonnement ;
-5. les enregistre dans `posts/` et, en mode auto, **publie le carrousel sur Instagram**.
+4. génère le visuel en JPEG 1080×1350 selon la DA « Savoir Paraître » (planche identité Instagram) :
+   - format **post** (par défaut) : une image « Post actu — titre choc » (photo + voile Nuit, ou fond Nuit sans photo) ;
+   - format **carrousel** (option `"format": "carrousel"` dans `config.json`) : couverture, un point par slide sur fond Papier, slide de fin ;
+5. l'enregistre dans `posts/` et, en mode auto, **le publie sur Instagram**.
 
 Coût : GitHub Actions est gratuit pour un dépôt public. L'API Claude coûte environ quelques centimes par post. Unsplash et Pexels sont gratuits.
 
@@ -17,8 +19,8 @@ Coût : GitHub Actions est gratuit pour un dépôt public. L'API Claude coûte e
 ## ⚡ Test gratuit en 5 minutes (aucune clé, aucun paiement)
 1. Crée un dépôt GitHub et envoies-y les fichiers (voir étape 1 ci-dessous ; un dépôt privé suffit pour le test).
 2. Onglet **Actions** → « Test gratuit » → **Run workflow**.
-3. Au bout de 2 minutes environ, clique sur le run, puis sur **carrousel-test** en bas de page pour télécharger les slides
-   (dossier `avec_photo` = couverture « actu chaude », `sans_photo` = couverture « décryptage »).
+3. Au bout de 2 minutes environ, clique sur le run, puis sur **post-test** en bas de page pour télécharger :
+   `avec_photo/slide_1.jpg`, `sans_photo/slide_1.jpg` et `description.txt` (la description qui accompagne le post).
 
 Le test utilise un texte d'exemple déjà écrit (pas l'API Claude) et une **vraie photo trouvée sur Wikimedia Commons**. Si tu as ajouté les clés Unsplash et Pexels, il les utilise aussi.
 

@@ -38,3 +38,11 @@ def publish_carousel(image_urls, caption, ig_user_id, token, base):
     _wait_ready(base, js["id"], token)
     res = _post(f"{base}/{ig_user_id}/media_publish", {"creation_id": js["id"], "access_token": token})
     return res["id"]
+
+
+def publish_single(image_url, caption, ig_user_id, token, base):
+    """Publie une seule image (URL publique JPEG) avec sa description. Renvoie l'id du post."""
+    js = _post(f"{base}/{ig_user_id}/media", {"image_url": image_url, "caption": caption, "access_token": token})
+    _wait_ready(base, js["id"], token)
+    res = _post(f"{base}/{ig_user_id}/media_publish", {"creation_id": js["id"], "access_token": token})
+    return res["id"]

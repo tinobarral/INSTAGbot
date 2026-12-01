@@ -55,61 +55,84 @@ JSON attendu : {{"sujet": "résumé en une phrase", "articles": [indices], "pour
     return [news[i] for i in idx]
 
 
+COMMON_RULES = """- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉCU", "SMARTPHONE", "JEUX VIDÉO", "RÉSEAUX").
+- "source_media" : le nom du média principal (ex. "Numerama"), ou deux noms séparés par " / ".
+- Visuel : "titre" = le fait clé en 60 caractères max (deux lignes), "mot_cle" = UN mot ou groupe de mots
+  COPIÉ EXACTEMENT du titre, mis en couleur (le chiffre ou le mot choc) ; "sous_titre" = ce que ça change pour
+  le lecteur, 55 caractères max.
+- Si un fait n'apparaît que dans une source ou si les sources divergent, formule prudemment ou omets-le.
+- Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a une personne publique, un produit,
+  un lieu ou une organisation identifiable (sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
+  d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo."""
+
+POST_CAPTION_RULES = """- "caption" : la description contient TOUTE l'info (le visuel n'a que le titre). Structure, avec des lignes vides
+  entre les blocs :
+    1. une accroche d'une ligne (peut commencer par un emoji) ;
+    2. « Ce qu'il faut savoir » puis 3 à 5 lignes courtes commençant chacune par "→ " (les faits clés, chiffres, qui, quoi, quand) ;
+    3. « Ce que ça change pour toi » puis 1 ou 2 phrases concrètes (conseil pratique si pertinent) ;
+    4. une question pour faire réagir en commentaire ;
+    5. « Source : <média(s)> » ;
+    6. 6 à 10 hashtags FR sur une seule ligne.
+  1 800 caractères maximum au total, emojis avec parcimonie (3 maximum)."""
+
+
 def write_post(cfg, api_key, articles):
     blocks = "\n\n".join(
         f"=== SOURCE {k + 1} : {a['source']} — {a['title']}\nURL : {a['link']}\n{a.get('text') or a['summary']}"
         for k, a in enumerate(articles)
     )
-    prompt = f"""Rédige un carrousel Instagram sur ce sujet, uniquement à partir de ces sources :
+    carrousel = cfg.get("format", "post") == "carrousel"
+    intro = f"""Rédige un {'carrousel' if carrousel else 'post Instagram (une seule image)'} sur ce sujet, uniquement à partir de ces sources :
 
 {blocks}
 
 Ligne éditoriale « {cfg['brand']} » : « {cfg['tagline']} ». Ton clair, sobre, factuel, tutoiement,
-des mots simples, une idée par phrase. Aucun emoji sur les slides.
+des mots simples, une idée par phrase. Aucun emoji sur les visuels.
 
 Règles :
-- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉCU", "SMARTPHONE", "JEUX VIDÉO", "RÉSEAUX").
-- "source_media" : le nom du média principal (ex. "Numerama"), ou deux noms séparés par " / ".
-- Couverture : "titre" = le fait clé en 60 caractères max (deux lignes), "mot_cle" = UN mot ou groupe de mots
-  COPIÉ EXACTEMENT du titre, mis en couleur (le chiffre ou le mot choc) ; "sous_titre" = ce que ça change pour
-  le lecteur, 55 caractères max.
-- "points" : 3 ou 4 points, un par slide. Chaque point : "titre" (45 caractères max), "texte" (2 ou 3 phrases
-  courtes, 200 caractères max). Optionnel : "chiffre" = {{"valeur": "6 mois", "legende": "en ligne sur l'App Store"}}
+{COMMON_RULES}
+"""
+    if carrousel:
+        prompt = intro + """- "points" : 3 ou 4 points, un par slide. Chaque point : "titre" (45 caractères max), "texte" (2 ou 3 phrases
+  courtes, 200 caractères max). Optionnel : "chiffre" = {"valeur": "6 mois", "legende": "en ligne sur l'App Store"}
   SEULEMENT si un chiffre marquant est confirmé par les sources (valeur 10 caractères max, légende 45 max).
   Au plus 2 points avec un chiffre.
-- Si un fait n'apparaît que dans une source ou si les sources divergent, formule prudemment ou omets-le.
-- Légende Instagram : accroche + 2 ou 3 phrases + une question pour faire commenter + 6 à 10 hashtags FR
-  (emojis autorisés dans la légende seulement, avec parcimonie).
-- Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a une personne publique, un produit,
-  un lieu ou une organisation identifiable (sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
-  d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo.
+- "caption" : accroche + 2 ou 3 phrases + une question pour faire commenter + 6 à 10 hashtags FR
+  (emojis avec parcimonie).
 
 JSON attendu :
-{{"slug": "mot_cle_court",
- "categorie": "CYBERSÉCU",
- "source_media": "Numerama",
- "cover": {{"titre": "Une appli espion est restée 6 mois sur l'App Store", "mot_cle": "6 mois",
-            "sous_titre": "Vérifie les accès micro de tes applis"}},
- "points": [{{"titre": "...", "texte": "...", "chiffre": {{"valeur": "...", "legende": "..."}}}},
-            {{"titre": "...", "texte": "..."}}],
- "caption": "...",
- "photo": {{"entite": "...", "ambiance": "..."}}}}"""
+{"slug": "mot_cle_court", "categorie": "CYBERSÉCU", "source_media": "Numerama",
+ "cover": {"titre": "...", "mot_cle": "...", "sous_titre": "..."},
+ "points": [{"titre": "...", "texte": "...", "chiffre": {"valeur": "...", "legende": "..."}}, {"titre": "...", "texte": "..."}],
+ "caption": "...", "photo": {"entite": "...", "ambiance": "..."}}"""
+    else:
+        prompt = intro + POST_CAPTION_RULES + """
+
+JSON attendu :
+{"slug": "mot_cle_court", "categorie": "CYBERSÉCU", "source_media": "Numerama",
+ "cover": {"titre": "Une appli espion est restée 6 mois sur l'App Store", "mot_cle": "6 mois",
+           "sous_titre": "Tous les détails en description"},
+ "caption": "...", "photo": {"entite": "...", "ambiance": "..."}}"""
     post = ask_claude(api_key, cfg["claude_model"], SYSTEM.format(theme=cfg["theme"]), prompt, 3000)
     post["sources"] = [a["link"] for a in articles]
-    return normalize(post, articles)
+    return normalize(post, articles, carrousel)
 
 
-def normalize(post, articles=()):
+def normalize(post, articles=(), carrousel=False):
     """Vérifie la forme de la réponse et corrige ce qui peut l'être."""
     cover = post.get("cover") or {}
     if not cover.get("titre"):
         raise RuntimeError("Réponse sans titre de couverture")
     if cover.get("mot_cle") and cover["mot_cle"].lower() not in cover["titre"].lower():
         cover["mot_cle"] = ""  # mot-clé absent du titre : pas de surbrillance plutôt qu'une erreur
-    points = [p for p in post.get("points", []) if p.get("titre") and p.get("texte")]
-    if len(points) < 2:
-        raise RuntimeError("Moins de 2 points rédigés")
-    post["points"] = points[:5]
+    if carrousel:
+        points = [p for p in post.get("points", []) if p.get("titre") and p.get("texte")]
+        if len(points) < 2:
+            raise RuntimeError("Moins de 2 points rédigés")
+        post["points"] = points[:5]
+    if not post.get("caption"):
+        raise RuntimeError("Réponse sans description")
+    post["caption"] = post["caption"].strip()[:2100]  # limite Instagram : 2 200 caractères
     post["categorie"] = (post.get("categorie") or "TECH").upper()[:18]
     if not post.get("source_media"):
         post["source_media"] = " / ".join(dict.fromkeys(a["source"] for a in articles)) or "presse tech"

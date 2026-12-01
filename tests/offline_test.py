@@ -102,32 +102,50 @@ def fake_post(url, headers=None, json=None, data=None, timeout=None):
     return R(status=404, js={"error": "?"})
 
 
-if __name__ == "__main__":
-    os.environ.update({"ANTHROPIC_API_KEY": "x", "GITHUB_REPOSITORY": "moi/techflash-bot",
-                       "IG_USER_ID": "1784", "IG_ACCESS_TOKEN": "tok"})
+def run(fmt):
+    calls.clear()
+    pick_turn["n"] = 0
+    real_cfg = main.load_cfg()
+    cfg = dict(real_cfg, format=fmt)
     hist = main.HISTORY
     backup = open(hist, encoding="utf-8").read() if os.path.exists(hist) else None
     if backup is not None:
         os.remove(hist)
-    with mock.patch("requests.get", fake_get), mock.patch("requests.post", fake_post):
-        out = main.generate()
-        main.publish(os.path.relpath(out, main.ROOT))
-    files = sorted(os.listdir(out))
-    print("FICHIERS :", files)
-    assert files == ["caption.txt", "post.json"] + [f"slide_{i}.jpg" for i in range(1, 7)], files
-    post = json.load(open(os.path.join(out, "post.json"), encoding="utf-8"))
-    assert "Jean Dupont / CC BY-SA 4.0" in post["caption_final"], post["caption_final"]
-    assert "https://ex.fr/old" not in post["sources"]
-    assert not any("logo" in c[1] for c in calls if c[0] == "GET"), "logo téléchargé !"
-    pub = [c for c in calls if c[0] == "POST" and "graph.facebook" in c[1]]
-    assert len(pub) == 8, pub  # 6 slides + carrousel + publish
-    assert pub[0][2]["image_url"] == f"https://raw.githubusercontent.com/moi/techflash-bot/main/posts/{os.path.basename(out)}/slide_1.jpg"
-    print(open(os.path.join(out, "caption.txt"), encoding="utf-8").read())
-    shutil.rmtree("/tmp/test_post", ignore_errors=True)
-    shutil.copytree(out, "/tmp/test_post")
-    shutil.rmtree(out)
-    os.remove(hist)
-    if backup is not None:  # on remet l'historique réel
-        with open(hist, "w", encoding="utf-8") as f:
-            f.write(backup)
+    try:
+        with mock.patch("requests.get", fake_get), mock.patch("requests.post", fake_post), \
+                mock.patch.object(main, "load_cfg", lambda: cfg):
+            out = main.generate()
+            main.publish(os.path.relpath(out, main.ROOT))
+        n = 1 if fmt == "post" else len(POST["points"]) + 2
+        files = sorted(os.listdir(out))
+        assert files == ["caption.txt", "post.json"] + [f"slide_{i}.jpg" for i in range(1, n + 1)], files
+        post = json.load(open(os.path.join(out, "post.json"), encoding="utf-8"))
+        assert "Jean Dupont / CC BY-SA 4.0" in post["caption_final"], post["caption_final"]
+        assert post["caption_final"].rstrip().split("\n")[-1].startswith("#"), "hashtags pas en dernier"
+        assert "https://ex.fr/old" not in post["sources"]
+        assert not any("logo" in c[1] for c in calls if c[0] == "GET"), "logo téléchargé !"
+        pub = [c for c in calls if c[0] == "POST" and "graph.facebook" in c[1]]
+        assert len(pub) == (2 if fmt == "post" else n + 2), pub
+        assert pub[0][2]["image_url"] == f"https://raw.githubusercontent.com/moi/techflash-bot/main/posts/{os.path.basename(out)}/slide_1.jpg"
+        if fmt == "post":
+            assert pub[0][2]["caption"] == post["caption_final"]
+        dest = f"/tmp/test_{fmt}"
+        shutil.rmtree(dest, ignore_errors=True)
+        shutil.copytree(out, dest)
+        shutil.rmtree(out)
+        print(f"OK : format {fmt}")
+    finally:
+        if os.path.exists(hist):
+            os.remove(hist)
+        if backup is not None:  # on remet l'historique réel
+            with open(hist, "w", encoding="utf-8") as f:
+                f.write(backup)
+
+
+if __name__ == "__main__":
+    os.environ.update({"ANTHROPIC_API_KEY": "x", "GITHUB_REPOSITORY": "moi/techflash-bot",
+                       "IG_USER_ID": "1784", "IG_ACCESS_TOKEN": "tok"})
+    run("post")
+    run("carrousel")
+    print(open("/tmp/test_post/caption.txt", encoding="utf-8").read())
     print("OK : test de bout en bout réussi")
