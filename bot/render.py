@@ -1,249 +1,258 @@
-"""Génère les slides du carrousel (1080x1350, JPEG) à partir d'une spec JSON."""
+"""Rendu des slides selon la DA « Savoir Paraître » (planche identité Instagram).
+
+Chaque slide est une page HTML (gabarits de la planche) capturée en JPEG 1080x1350
+par un navigateur sans interface (Playwright / Chromium).
+
+Gabarits :
+  - couverture photo   : photo plein cadre + voile Nuit (« actu chaude »)
+  - couverture sans photo : fond Nuit + motif du logo (« décryptage »)
+  - slides de contenu  : fond Papier, un point par slide
+  - slide de fin       : abonnement + Enregistre / Partage / Ton avis ?
+"""
+import html
 import os
-import random
+import re
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
-
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = ROOT / "fonts"
 W, H = 1080, 1350
-FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
-ARCH = os.path.join(FONTS, "ArchivoBlack-Regular.ttf")
-INTER_B = os.path.join(FONTS, "Inter-Black.otf")
-INTER_M = os.path.join(FONTS, "Inter-Medium.otf")
-INTER_SB = os.path.join(FONTS, "Inter-SemiBold.otf")
-EMOJI = os.path.join(FONTS, "NotoColorEmoji.ttf")
 
-BLUE = (45, 140, 255)
-CYAN = (0, 220, 255)
-WHITE = (255, 255, 255)
-GREY = (170, 180, 200)
+NUIT, ENCRE, BRUME, PAPIER = "#0D2239", "#071423", "#9FB3C8", "#F2F5F9"
+LIGNE, ARDOISE, TEXTE_PAPIER = "#24405F", "#3E5670", "#24384F"
+
+ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>'
+LOGO_ARC = "M55.2 69.3A20 20 0 1 1 69.3 55.2"
 
 
-def font(p, s):
-    return ImageFont.truetype(p, s)
+def esc(s):
+    return html.escape(s or "", quote=True)
 
 
-# ---------- fonds ----------
-
-def photo_background(path):
-    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.35))
-    im = ImageEnhance.Brightness(im).enhance(0.8)
-    im = Image.blend(im, Image.new("RGB", (W, H), (10, 30, 80)), 0.22)
-    fade = Image.new("L", (W, H), 0)
-    fd = ImageDraw.Draw(fade)
-    for yy in range(H):
-        t = max(0, (yy - 280) / (H - 280))
-        fd.line([(0, yy), (W, yy)], fill=int(40 + 205 * t ** 1.1))
-    return Image.composite(Image.new("RGB", (W, H), (3, 5, 12)), im, fade)
+def highlight(text, keyword, accent):
+    """Met UN mot-clé du titre en couleur Signal (règle de la planche)."""
+    t = esc(text)
+    k = esc(keyword or "").strip()
+    if k:
+        m = re.search(re.escape(k), t, re.I)
+        if m:
+            return t[:m.start()] + f'<span style="color:{accent}">{t[m.start():m.end()]}</span>' + t[m.end():]
+    return t
 
 
-def blurred_photo_background(path):
-    """Version floutée et très sombre de la photo, pour les slides de contenu."""
-    im = photo_background(path).filter(ImageFilter.GaussianBlur(28))
-    return ImageEnhance.Brightness(im).enhance(0.45)
+def logo(size, bg=NUIT, stroke_bg=LIGNE, fg="#FFFFFF", dot="#FFFFFF", sw=5, filled=False):
+    ring = f'<circle cx="50" cy="50" r="50" fill="{bg}"/>' if filled else \
+        f'<circle cx="50" cy="50" r="49.5" fill="{bg}" stroke="{stroke_bg}" stroke-width="1.5"/>'
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true">{ring}'
+            f'<path d="{LOGO_ARC}" fill="none" stroke="{fg}" stroke-width="{sw}" stroke-linecap="round"/>'
+            f'<circle cx="64.1" cy="64.1" r="6.5" fill="{dot}"/></svg>')
 
 
-def graphic_background(seed):
-    random.seed(seed)
-    img = Image.new("RGB", (W, H), (6, 9, 20))
-    d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / H
-        d.line([(0, y), (W, y)], fill=(int(6 + 8 * t), int(9 + 10 * t), int(20 + 22 * (1 - abs(t - .4)))))
-    glow = Image.new("RGB", (W, H), (0, 0, 0))
-    g = ImageDraw.Draw(glow)
-    g.ellipse([W - 620, -260, W + 260, 560], fill=(20, 70, 170))
-    g.ellipse([-300, 700, 420, 1500], fill=(10, 40, 110))
-    glow = glow.filter(ImageFilter.GaussianBlur(160))
-    img = Image.fromarray(np.clip(np.asarray(img, dtype="int16") + np.asarray(glow, dtype="int16"), 0, 255).astype("uint8"))
-    d = ImageDraw.Draw(img, "RGBA")
-    for i in range(-12, 13):
-        d.line([(W / 2 + i * 22, 700), (W / 2 + i * 200, H)], fill=(60, 130, 255, 40), width=2)
-    y, step = 700, 8
-    while y < H:
-        d.line([(0, y), (W, y)], fill=(60, 130, 255, 35), width=2)
-        step *= 1.35
-        y += step
-    for _ in range(14):
-        x, yy = random.randint(0, W), random.randint(80, 650)
-        pts = [(x, yy)]
-        for _ in range(3):
-            if random.random() < .5:
-                x += random.choice([-1, 1]) * random.randint(60, 180)
-            else:
-                yy += random.choice([-1, 1]) * random.randint(40, 120)
-            pts.append((x, yy))
-        d.line(pts, fill=(80, 160, 255, 45), width=3)
-        d.ellipse([x - 6, yy - 6, x + 6, yy + 6], outline=(90, 180, 255, 90), width=3)
-    fade = Image.new("L", (W, H), 0)
-    fd = ImageDraw.Draw(fade)
-    for yy in range(H):
-        t = max(0, (yy - 380) / (H - 380))
-        fd.line([(0, yy), (W, yy)], fill=int(200 * t ** 1.2))
-    return Image.composite(Image.new("RGB", (W, H), (3, 5, 12)), img, fade)
+def font_css():
+    """Polices : fichiers locaux du dépôt, sinon Google Fonts, sinon Anton en secours."""
+    f = lambda name: (FONTS / name).as_uri()
+    css = []
+    for name, weight in [("Inter-Regular.otf", 400), ("Inter-Medium.otf", 500), ("Inter-SemiBold.otf", 600)]:
+        if (FONTS / name).exists():
+            css.append(f"@font-face{{font-family:'Inter';src:url('{f(name)}');font-weight:{weight}}}")
+    for name, weight in [("JetBrainsMono-Regular.ttf", 500), ("JetBrainsMono-Bold.ttf", 700)]:
+        if (FONTS / name).exists():
+            css.append(f"@font-face{{font-family:'JetBrains Mono';src:url('{f(name)}');font-weight:{weight}}}")
+    archivo = FONTS / "Archivo-Variable.ttf"
+    ok = archivo.exists() and archivo.stat().st_size > 50_000 and archivo.read_bytes()[:4] in (b"\x00\x01\x00\x00", b"true")
+    if ok:
+        css.append(f"@font-face{{font-family:'Archivo';src:url('{archivo.as_uri()}');"
+                   "font-weight:100 900;font-stretch:62% 125%}")
+    if (FONTS / "Anton-Regular.ttf").exists():
+        css.append(f"@font-face{{font-family:'Anton';src:url('{f('Anton-Regular.ttf')}')}}")
+    link = "" if ok else (
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900'
+        '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">')
+    return link, "\n".join(css)
 
 
-# ---------- éléments ----------
+BASE_CSS = """
+body{margin:0;background:#000}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;box-sizing:border-box;font-family:'Inter',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.display{font-family:'Archivo','Anton',sans-serif;font-weight:850;font-stretch:78%;text-transform:uppercase;letter-spacing:-0.5px}
+"""
 
-def draw_brand(d, brand):
-    x, y = 60, 52
-    d.polygon([(x + 18, y), (x, y + 34), (x + 14, y + 34), (x + 6, y + 60), (x + 30, y + 22), (x + 16, y + 22), (x + 24, y)], fill=CYAN)
-    d.text((x + 44 + 2, y + 6), brand, font=font(ARCH, 38), fill=(0, 0, 0, 140))
-    d.text((x + 44, y + 4), brand, font=font(ARCH, 38), fill=WHITE)
-
-
-def draw_counter(d, n, total):
-    f = font(INTER_SB, 30)
-    txt = f"{n}/{total}"
-    w = d.textlength(txt, font=f)
-    d.rounded_rectangle([W - 60 - w - 36, 50, W - 60, 104], radius=27, fill=(0, 0, 0, 90))
-    d.text((W - 60 - w - 18, 60), txt, font=f, fill=WHITE)
-
-
-def draw_swipe(d):
-    y = H - 70
-    d.line([(W - 330, y), (W - 80, y)], fill=WHITE, width=4)
-    d.polygon([(W - 80, y), (W - 104, y - 12), (W - 104, y + 12)], fill=WHITE)
-
-
-def paste_emoji(img, ch, cx, y, size):
-    f = font(EMOJI, 109)
-    tmp = Image.new("RGBA", (140, 140), (0, 0, 0, 0))
-    ImageDraw.Draw(tmp).text((8, 8), ch, font=f, embedded_color=True)
-    bbox = tmp.getbbox()
-    if not bbox:
-        return
-    tmp = tmp.crop(bbox).resize((size, size), Image.LANCZOS)
-    img.paste(tmp, (int(cx - size / 2), int(y)), tmp)
+# Réduit la taille d'un titre jusqu'à ce qu'il tienne dans sa hauteur max.
+FIT_JS = """
+async () => {
+  await document.fonts.ready;
+  for (const el of document.querySelectorAll('[data-fit]')) {
+    const maxH = parseFloat(el.dataset.fit), minS = parseFloat(el.dataset.min || 56);
+    let s = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollHeight > maxH && s > minS) { s -= 2; el.style.fontSize = s + 'px'; }
+  }
+  const imgs = [...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }));
+  await Promise.all(imgs);
+}
+"""
 
 
-def gradient_text(img, d, text, pos, f):
-    bbox = [int(v) for v in d.textbbox(pos, text, font=f)]
-    h = bbox[3] - bbox[1]
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).text(pos, text, font=f, fill=255)
-    grad = Image.new("RGB", img.size)
-    gd = ImageDraw.Draw(grad)
-    for yy in range(bbox[1], bbox[3] + 1):
-        t = (yy - bbox[1]) / max(1, h)
-        gd.line([(bbox[0], yy), (bbox[2], yy)], fill=tuple(int(a + (b - a) * t) for a, b in zip(CYAN, BLUE)))
-    glow = mask.filter(ImageFilter.GaussianBlur(18))
-    img.paste(Image.new("RGB", img.size, BLUE), (0, 0), glow.point(lambda v: int(v * .6)))
-    img.paste(grad, (0, 0), mask)
+def page(body, head_link, fonts):
+    return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{head_link}'
+            f'<style>{fonts}{BASE_CSS}</style></head><body>{body}</body></html>')
 
 
-def centered_lines(img, d, lines, y, size, gap=1.08):
-    for text, highlight in lines:
-        text = text.upper()
-        s = size
-        f = font(ARCH, s)
-        while d.textlength(text, font=f) > W - 170:
-            s -= 2
-            f = font(ARCH, s)
-        w = d.textlength(text, font=f)
-        if highlight:
-            gradient_text(img, d, text, ((W - w) / 2, y), f)
-        else:
-            d.text(((W - w) / 2 + 4, y + 5), text, font=f, fill=(0, 0, 0, 170))
-            d.text(((W - w) / 2, y), text, font=f, fill=WHITE)
-        y += s * gap
-    return y
+def header(cfg, right_html):
+    """Logo + @ en haut à gauche, tag catégorie en haut à droite (slides sombres)."""
+    return (f'<div style="position:absolute;top:56px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between">'
+            f'<div style="display:flex;align-items:center;gap:16px">{logo(64)}'
+            f'<div class="mono" style="font-weight:700;font-size:24px;text-shadow:0 1px 8px rgba(7,20,35,0.6)">{esc(cfg["handle"])}</div></div>'
+            f'{right_html}</div>')
 
 
-def wrap(d, text, f, maxw):
-    # espaces insécables à la française : pas de « ou : seul en fin de ligne
-    nb = " "
-    text = (text.replace("« ", "«" + nb).replace(" »", nb + "»").replace(" :", nb + ":")
-            .replace(" ?", nb + "?").replace(" !", nb + "!").replace("Suis @", "Suis" + nb + "@"))
-    lines, cur = [], ""
-    for w in text.split(" "):
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=f) <= maxw:
-            cur = t
-        else:
-            lines.append(cur)
-            cur = w
-    lines.append(cur)
-    return lines
+def tag(text, accent, filled_bg=True):
+    bg = f"background:{ENCRE};" if filled_bg else ""
+    return (f'<div class="mono" style="font-weight:700;font-size:24px;letter-spacing:2px;padding:10px 18px;{bg}'
+            f'border:2px solid {accent};color:{accent}">{esc(text.upper())}</div>')
 
 
-# ---------- slides ----------
-
-def cover_slide(c, brand, total, photo=None, credit=None):
-    img = photo_background(photo) if photo else graphic_background(1)
-    d = ImageDraw.Draw(img, "RGBA")
-    draw_brand(d, brand)
-    draw_counter(d, 1, total)
-    extra = max(0, len(c["title"]) - 4) * 118
-    tag = c["tag"].upper()
-    f = font(INTER_B, 28)
-    tw = d.textlength(tag, font=f)
-    ty = 600 - extra
-    d.rounded_rectangle([(W - tw) / 2 - 22, ty, (W + tw) / 2 + 22, ty + 48], radius=10, fill=(230, 40, 60))
-    d.text(((W - tw) / 2, ty + 8), tag, font=f, fill=WHITE)
-    y = centered_lines(img, d, c["title"], 680 - extra, 110)
-    if c.get("emoji"):
-        paste_emoji(img, c["emoji"], W / 2, y + 30, 120)
-        d = ImageDraw.Draw(img, "RGBA")
-    if credit:
-        cf = font(INTER_M, 20)
-        txt = credit if d.textlength(credit, font=cf) < 600 else credit[:70] + "…"
-        d.text((60, H - 82), txt, font=cf, fill=(200, 205, 215, 200))
-    draw_swipe(d)
-    return img
+def cover_photo(post, cfg, photo_uri, credit, date):
+    a = cfg["accent"]
+    c = post["cover"]
+    credit_html = (f'<div class="mono" style="position:absolute;top:140px;right:56px;font-size:16px;color:{BRUME};'
+                   f'text-shadow:0 1px 6px rgba(7,20,35,0.8);max-width:560px;text-align:right">{esc(credit)}</div>') if credit else ""
+    return f'''<div class="slide" style="background:{NUIT};color:#fff">
+<img src="{photo_uri}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
+<div style="position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(13,34,57,0) 0%,rgba(13,34,57,0.85) 38%,{NUIT} 62%)"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(7,20,35,0.55),rgba(7,20,35,0))"></div>
+{header(cfg, tag(post["categorie"], a))}
+{credit_html}
+<div style="position:absolute;left:56px;right:56px;bottom:56px;display:flex;flex-direction:column;gap:28px">
+<div class="mono" style="display:flex;align-items:center;gap:14px;font-weight:500;font-size:24px;color:{BRUME}"><div style="width:16px;height:16px;border-radius:50%;background:{a}"></div>{date} · Source : {esc(post["source_media"])}</div>
+<div class="display" data-fit="312" data-min="72" style="font-size:108px;line-height:0.94">{highlight(c["titre"], c.get("mot_cle"), a)}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;border-top:2px solid {LIGNE}">
+<div style="font-size:28px;font-weight:500;color:{BRUME}">{esc(c.get("sous_titre", ""))}</div>
+<div style="flex-shrink:0;width:64px;height:64px;border-radius:50%;background:{a};display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{ENCRE}" stroke-width="2.5" stroke-linecap="square">{ARROW}</svg></div>
+</div></div></div>'''
 
 
-def content_slide(n, total, s, brand, footer=None, photo=None):
-    img = blurred_photo_background(photo) if photo else graphic_background(n)
-    d = ImageDraw.Draw(img, "RGBA")
-    draw_brand(d, brand)
-    draw_counter(d, n, total)
-    y = centered_lines(img, d, s["title"], 200, 96) + 40
-    fb = font(INTER_SB, 40)
-    for ic, txt in s["items"]:
-        lines = wrap(d, txt, fb, 760)
-        h = len(lines) * 52 + 50
-        d.rounded_rectangle([60, y, W - 60, y + h], radius=26, fill=(255, 255, 255, 22), outline=(80, 160, 255, 100), width=2)
-        paste_emoji(img, ic, 120, y + h / 2 - 32, 64)
-        d = ImageDraw.Draw(img, "RGBA")
-        ty = y + 25
-        for ln in lines:
-            d.text((190, ty), ln, font=fb, fill=WHITE)
-            ty += 52
-        y += h + 24
-    if footer:
-        ff = font(INTER_M, 32)
-        for ln in wrap(d, footer, ff, W - 160):
-            w = d.textlength(ln, font=ff)
-            d.text(((W - w) / 2, y + 20), ln, font=ff, fill=GREY)
-            y += 44
-    if n < total:
-        draw_swipe(d)
-    return img
+def cover_plain(post, cfg, total):
+    a = cfg["accent"]
+    c = post["cover"]
+    n = len(post["points"])
+    dots = f'<div style="width:36px;height:12px;border-radius:6px;background:{a}"></div>' + \
+        "".join(f'<div style="width:12px;height:12px;border-radius:50%;background:{LIGNE}"></div>' for _ in range(min(total - 1, 6)))
+    return f'''<div class="slide" style="background:{NUIT};color:#fff">
+<svg style="position:absolute;right:-180px;bottom:-160px" width="900" height="900" viewBox="0 0 100 100"><path d="M59.4 84.5A42 42 0 1 1 84.5 59.4" fill="none" stroke="#1A3350" stroke-width="1.2" stroke-linecap="round"/><circle cx="74.7" cy="74.7" r="14" fill="none" stroke="{a}" stroke-width="1.2"/></svg>
+{header(cfg, tag(post["categorie"], a, filled_bg=False))}
+<div style="position:absolute;left:56px;right:56px;top:300px;display:flex;flex-direction:column;gap:36px">
+<div class="mono" style="font-weight:700;font-size:28px;letter-spacing:3px;color:{BRUME}">{n} POINTS À RETENIR</div>
+<div class="display" data-fit="470" data-min="72" style="font-size:124px;line-height:0.92">{highlight(c["titre"], c.get("mot_cle"), a)}</div>
+<div style="font-size:32px;line-height:1.4;color:{BRUME};max-width:760px">{esc(c.get("sous_titre", ""))}</div>
+</div>
+<div style="position:absolute;left:56px;bottom:64px;display:flex;align-items:center;gap:18px">
+<div style="display:flex;gap:10px">{dots}</div>
+<div class="mono" style="font-weight:700;font-size:24px;letter-spacing:2px">SWIPE</div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square">{ARROW}</svg>
+</div></div>'''
 
 
-def render(spec, out_dir, brand, handle, photo=None, credit=None, photo_all=True):
-    """Crée les JPEG et renvoie la liste des chemins."""
+def visual_block(point, photo_uri, accent):
+    grid = ("background-color:#E3E9F0;background-image:linear-gradient(#D3DCE6 1px,transparent 1px),"
+            "linear-gradient(90deg,#D3DCE6 1px,transparent 1px);background-size:48px 48px;")
+    ch = point.get("chiffre") or {}
+    if ch.get("valeur"):
+        return (f'<div style="flex-grow:1;min-height:0;{grid}display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px">'
+                f'<div class="display" data-fit="300" data-min="80" style="font-size:200px;line-height:0.9;color:{NUIT};text-align:center">{esc(ch["valeur"])}</div>'
+                f'<div style="width:72px;height:8px;background:{accent}"></div>'
+                f'<div class="mono" style="font-weight:700;font-size:26px;letter-spacing:1.5px;color:{ARDOISE};text-align:center;max-width:820px">{esc(ch.get("legende", "").upper())}</div></div>')
+    if photo_uri:
+        return (f'<div style="flex-grow:1;min-height:0;position:relative;background:{NUIT}">'
+                f'<img src="{photo_uri}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>')
+    return (f'<div style="flex-grow:1;min-height:0;{grid}display:flex;align-items:center;justify-content:center">'
+            f'<svg width="260" height="260" viewBox="0 0 100 100"><path d="{LOGO_ARC}" fill="none" stroke="#C5D1DE" stroke-width="3" stroke-linecap="round"/>'
+            f'<circle cx="64.1" cy="64.1" r="6" fill="{accent}"/></svg></div>')
+
+
+def content_slide(i, total, num, point, post, cfg, photo_uri):
+    a = cfg["accent"]
+    counter = f'<div class="mono" style="font-weight:700;font-size:22px;color:{ARDOISE}">{i} / {total}</div>'
+    return f'''<div class="slide" style="background:{PAPIER};color:{ENCRE};padding:56px;display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:16px">{logo(56, filled=True)}<div class="mono" style="font-weight:700;font-size:22px">{esc(cfg["handle"])}</div></div>
+{counter}</div>
+<div style="display:flex;flex-direction:column;gap:30px">
+<div class="mono" style="align-self:flex-start;font-weight:700;font-size:44px;padding:14px 22px;background:{NUIT};color:{a}">{num:02d}</div>
+<div class="display" data-fit="250" data-min="56" style="font-size:84px;line-height:0.96;font-stretch:80%">{esc(point["titre"])}</div>
+<div data-fit="320" data-min="28" style="font-size:36px;line-height:1.45;color:{TEXTE_PAPIER};max-width:940px">{esc(point["texte"])}</div>
+</div>
+{visual_block(point, photo_uri, a)}
+<div class="mono" style="display:flex;align-items:center;justify-content:space-between;font-weight:500;font-size:20px;color:{ARDOISE}">
+<div>Source : {esc(post["source_media"])}</div>
+<div style="display:flex;align-items:center;gap:12px">Suite<div style="width:40px;height:40px;border-radius:50%;background:{NUIT};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square">{ARROW}</svg></div></div>
+</div></div>'''
+
+
+def end_slide(total, cfg):
+    a = cfg["accent"]
+    btn = lambda icon, label: (f'<div style="display:flex;align-items:center;gap:12px;padding:16px 24px;border:2px solid {LIGNE};font-size:24px;font-weight:600">'
+                               f'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">{icon}</svg>{label}</div>')
+    return f'''<div class="slide" style="background:{NUIT};color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center">
+<div class="mono" style="font-weight:700;font-size:22px;color:{BRUME};align-self:flex-end">{total} / {total}</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:48px">
+{logo(200, bg=ENCRE, stroke_bg=LIGNE, dot=a, sw=4.6)}
+<div class="display" style="font-size:112px;line-height:0.92">{highlight(cfg["fin_titre"], cfg["fin_mot_cle"], a)}</div>
+<div class="mono" style="font-weight:700;font-size:32px">{esc(cfg["handle"])}</div>
+</div>
+<div style="display:flex;gap:20px">
+{btn('<path d="M6 3h12v18l-6-4-6 4z"/>', "Enregistre")}
+{btn('<path d="M22 3L11 14M22 3l-7 19-4-8-8-4z"/>', "Partage")}
+{btn('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"/>', "Ton avis ?")}
+</div></div>'''
+
+
+def build_pages(post, cfg, photo=None, credit=None):
+    photo_uri = Path(photo).resolve().as_uri() if photo else None
+    points = post["points"]
+    total = len(points) + 2
+    date = datetime.now(ZoneInfo("Europe/Paris")).strftime("%d.%m.%Y")
+    bodies = [cover_photo(post, cfg, photo_uri, credit, date) if photo_uri else cover_plain(post, cfg, total)]
+    photo_used = False
+    for k, pt in enumerate(points, 1):
+        use_photo = None
+        if photo_uri and not photo_used and not (pt.get("chiffre") or {}).get("valeur") and cfg.get("photo_dans_slides", True):
+            use_photo, photo_used = photo_uri, True
+        bodies.append(content_slide(k + 1, total, k, pt, post, cfg, use_photo))
+    bodies.append(end_slide(total, cfg))
+    return bodies
+
+
+def _launch(p):
+    try:
+        return p.chromium.launch()
+    except Exception:
+        for exe in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
+            if os.path.exists(exe):
+                return p.chromium.launch(executable_path=exe)
+        raise
+
+
+def render(post, out_dir, cfg, photo=None, credit=None):
+    """Crée slide_1.jpg … slide_N.jpg dans out_dir et renvoie leurs chemins."""
+    from playwright.sync_api import sync_playwright
+
     os.makedirs(out_dir, exist_ok=True)
-    slides = spec["slides"]
-    total = 1 + len(slides)
-    imgs = [cover_slide(spec["cover"], brand, total, photo, credit)]
-    for i, s in enumerate(slides, 2):
-        footer = s.get("footer")
-        if i == total:
-            footer = ((footer + " ") if footer else "") + "Suis " + handle
-        imgs.append(content_slide(i, total, s, brand, footer, photo if photo_all else None))
+    link, fonts = font_css()
     paths = []
-    for i, im in enumerate(imgs, 1):
-        p = os.path.join(out_dir, f"slide_{i}.jpg")
-        im.convert("RGB").save(p, "JPEG", quality=92)
-        paths.append(p)
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
+        browser = _launch(p)
+        pg = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+        for i, body in enumerate(build_pages(post, cfg, photo, credit), 1):
+            f = Path(tmp) / f"slide_{i}.html"
+            f.write_text(page(body, link, fonts), encoding="utf-8")
+            pg.goto(f.as_uri(), wait_until="load")
+            pg.evaluate(FIT_JS)
+            out = os.path.join(out_dir, f"slide_{i}.jpg")
+            pg.locator(".slide").screenshot(path=out, type="jpeg", quality=92)
+            paths.append(out)
+        browser.close()
     return paths
-
-
-if __name__ == "__main__":
-    import json, sys
-    spec = json.load(open(sys.argv[1], encoding="utf-8"))
-    photo = sys.argv[3] if len(sys.argv) > 3 else None
-    print(render(spec, sys.argv[2], "TECHFLASH", "@techflash.fr", photo, "Photo : test / CC BY-SA 4.0" if photo else None))

@@ -1,6 +1,10 @@
 {
-  "brand": "TECHFLASH",
-  "handle": "@techflash.fr",
+  "brand": "Savoir Paraître",
+  "handle": "@savoirparaitre",
+  "tagline": "L'actu tech, sans le bruit.",
+  "accent": "#3D8BFF",
+  "fin_titre": "Abonne-toi pour l'actu tech sans le bruit",
+  "fin_mot_cle": "sans le bruit",
   "theme": "tech",
   "theme_description": "l'actualité tech grand public : smartphones, IA, cybersécurité et vie privée, jeux vidéo, réseaux sociaux, gadgets, chiffres insolites, ce qui change pour les utilisateurs",
   "language": "fr",
@@ -16,8 +20,12 @@
     "https://www.macrumors.com/macrumors.xml"
   ],
   "max_age_hours": 30,
-  "image_sources_order": ["wikimedia", "unsplash", "pexels"],
-  "photo_on_all_slides": true,
+  "image_sources_order": [
+    "wikimedia",
+    "unsplash",
+    "pexels"
+  ],
+  "photo_dans_slides": true,
   "instagram_api_base": "https://graph.facebook.com/v21.0",
-  "user_agent": "TechflashBot/1.0 (bot Instagram d'actu tech; contact: a-remplacer@exemple.fr)"
+  "user_agent": "SavoirParaitreBot/1.0 (bot Instagram d'actu tech; contact: a-remplacer@exemple.fr)"
 }

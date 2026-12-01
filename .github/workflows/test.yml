@@ -11,8 +11,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Générer un carrousel de test (photo Wikimedia, sans clé)
+      - name: Installer les dépendances
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          curl -fsSL -o "fonts/Archivo-Variable.ttf" "https://github.com/google/fonts/raw/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf" || echo "Archivo via Google Fonts"
+      - name: Générer un carrousel de test (DA Savoir Paraître, photo Wikimedia, sans clé)
         env:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -20,4 +24,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: carrousel-test
-          path: test_output/*.jpg
+          path: test_output/

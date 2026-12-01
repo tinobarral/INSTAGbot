@@ -47,10 +47,9 @@ def generate():
     photo = images.find_photo(post.get("photo"), out, cfg)
 
     paths = render.render(
-        post, out, cfg["brand"], cfg["handle"],
+        post, out, cfg,
         photo=photo["path"] if photo else None,
         credit=photo["credit"] if photo else None,
-        photo_all=cfg.get("photo_on_all_slides", True),
     )
 
     caption = post["caption"].strip()
@@ -100,10 +99,11 @@ def free_test():
         post = json.load(f)
     out = os.path.join(ROOT, "test_output")
     photo = images.find_photo(post.get("photo"), out, cfg)
-    paths = render.render(post, out, cfg["brand"], cfg["handle"],
+    paths = render.render(post, os.path.join(out, "avec_photo"), cfg,
                           photo=photo["path"] if photo else None,
-                          credit=photo["credit"] if photo else None,
-                          photo_all=cfg.get("photo_on_all_slides", True))
+                          credit=photo["credit"] if photo else None)
+    # Variante « décryptage » sans photo (couverture fond Nuit)
+    paths += render.render(post, os.path.join(out, "sans_photo"), cfg)
     print("[test] slides :", paths)
 
 

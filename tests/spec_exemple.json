@@ -1,93 +1,31 @@
 {
   "slug": "test_gratuit",
+  "categorie": "CYBERSÉCU",
+  "source_media": "404 Media / Génération NT",
   "cover": {
-    "tag": "Cybersécurité",
-    "title": [
-      [
-        "Une appli espion",
-        false
-      ],
-      [
-        "est restée",
-        false
-      ],
-      [
-        "6 mois",
-        true
-      ],
-      [
-        "sur l'App Store",
-        false
-      ]
-    ],
-    "emoji": "🕵️"
+    "titre": "Une appli espion est restée 6 mois sur l'App Store",
+    "mot_cle": "6 mois",
+    "sous_titre": "Vérifie les accès micro de tes applis"
   },
-  "slides": [
+  "points": [
     {
-      "title": [
-        [
-          "Ce qu'elle",
-          false
-        ],
-        [
-          "pouvait faire",
-          true
-        ]
-      ],
-      "items": [
-        [
-          "🎙️",
-          "Allumer le micro pour enregistrer autour de toi"
-        ],
-        [
-          "📍",
-          "Suivre ta position"
-        ],
-        [
-          "🖼️",
-          "Accéder à tes contacts, photos et vidéos"
-        ],
-        [
-          "💬",
-          "Lire des conversations WhatsApp (sur certains iPhone)"
-        ]
-      ]
+      "titre": "Elle se faisait passer pour un test réseau",
+      "texte": "L'appli s'appelait MySupport. Elle promettait de mesurer la qualité des appels et de la connexion. Derrière, elle cachait un logiciel espion baptisé UltraMob.",
+      "chiffre": {"valeur": "6 mois", "legende": "en ligne sur l'App Store"}
     },
     {
-      "title": [
-        [
-          "Comment elle a",
-          false
-        ],
-        [
-          "piégé Apple",
-          true
-        ]
-      ],
-      "items": [
-        [
-          "📶",
-          "Déguisée en appli de test réseau : « MySupport »"
-        ],
-        [
-          "🔑",
-          "Le mode espion ne s'activait qu'avec un code envoyé aux cibles"
-        ],
-        [
-          "🇮🇹",
-          "Conçue par une société italienne pour des clients gouvernementaux"
-        ],
-        [
-          "🚫",
-          "Retirée après l'alerte de chercheurs italiens"
-        ]
-      ],
-      "footer": "Réflexe : Réglages > Confidentialité > Microphone, et coupe l'accès aux applis inconnues."
+      "titre": "Elle pouvait écouter et suivre",
+      "texte": "Une fois activée, elle pouvait allumer le micro, suivre la position et fouiller contacts, photos et vidéos. Une version récente lisait aussi des conversations WhatsApp."
+    },
+    {
+      "titre": "Elle visait des cibles précises",
+      "texte": "Le mode espion ne s'activait qu'avec un code envoyé à la personne visée. Le logiciel viendrait d'une société italienne qui travaille pour des clients gouvernementaux."
+    },
+    {
+      "titre": "Le bon réflexe à avoir",
+      "texte": "Apple a retiré l'appli après l'alerte de chercheurs. Va dans Réglages > Confidentialité > Microphone et coupe l'accès aux applis que tu ne reconnais pas."
     }
   ],
-  "caption": "Test gratuit du bot",
-  "photo": {
-    "entite": "iPhone",
-    "ambiance": "smartphone dark"
-  }
+  "caption": "Une appli espion cachée 6 mois sur l'App Store…\nDéguisée en simple test réseau, MySupport pouvait activer le micro et suivre la position de ses cibles. Apple l'a retirée après l'alerte de chercheurs italiens.\nTu vérifies les accès micro de tes applis ? Dis-le en commentaire.\n#tech #cybersécurité #iphone #apple #appstore #vieprivée",
+  "photo": {"entite": "iPhone", "ambiance": "smartphone dark"}
 }

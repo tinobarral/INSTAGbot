@@ -25,7 +25,10 @@ jobs:
           cache: pip
 
       - name: Installer les dépendances
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          curl -fsSL -o "fonts/Archivo-Variable.ttf" "https://github.com/google/fonts/raw/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf" || echo "Archivo via Google Fonts"
 
       - name: Générer le carrousel
         id: gen

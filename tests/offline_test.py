@@ -29,16 +29,8 @@ ATOM = f"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
 ARTICLE = "<html><body><nav>menu</nav><p>" + "L'application MySupport a été retirée de l'App Store après six mois. " * 3 + "</p></body></html>"
 
 PICK = {"sujet": "Spyware App Store", "articles": [0, 1], "pourquoi": "grand public"}
-POST = {
-    "slug": "spyware_appstore",
-    "cover": {"tag": "Cybersécurité", "title": [["Une appli espion", False], ["est restée", False], ["6 mois", True], ["sur l'App Store", False]], "emoji": "🕵️"},
-    "slides": [
-        {"title": [["Ce qu'elle", False], ["pouvait faire", True]], "items": [["🎙️", "Allumer le micro pour enregistrer autour de toi"], ["📍", "Suivre ta position"], ["🖼️", "Accéder à tes contacts, photos et vidéos"]]},
-        {"title": [["Comment elle a", False], ["piégé Apple", True]], "items": [["📶", "Déguisée en appli de test réseau : « MySupport »"], ["🔑", "Le mode espion ne s'activait qu'avec un code envoyé aux cibles"], ["🚫", "Retirée après l'alerte de chercheurs italiens"]], "footer": "Réflexe : vérifie quelles applis ont accès à ton micro."},
-    ],
-    "caption": "🕵️ Une appli espion cachée 6 mois sur l'App Store…\nTu vérifies tes accès micro ?\n#tech #cybersécurité #iphone",
-    "photo": {"entite": "iPhone 16", "ambiance": "smartphone dark"},
-}
+POST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "spec_exemple.json"), encoding="utf-8"))
+POST["photo"] = {"entite": "iPhone 16", "ambiance": "smartphone dark"}
 
 
 def fake_photo():
@@ -122,16 +114,17 @@ if __name__ == "__main__":
         main.publish(os.path.relpath(out, main.ROOT))
     files = sorted(os.listdir(out))
     print("FICHIERS :", files)
-    assert files == ["caption.txt", "post.json", "slide_1.jpg", "slide_2.jpg", "slide_3.jpg"], files
+    assert files == ["caption.txt", "post.json"] + [f"slide_{i}.jpg" for i in range(1, 7)], files
     post = json.load(open(os.path.join(out, "post.json"), encoding="utf-8"))
     assert "Jean Dupont / CC BY-SA 4.0" in post["caption_final"], post["caption_final"]
     assert "https://ex.fr/old" not in post["sources"]
     assert not any("logo" in c[1] for c in calls if c[0] == "GET"), "logo téléchargé !"
     pub = [c for c in calls if c[0] == "POST" and "graph.facebook" in c[1]]
-    assert len(pub) == 5, pub  # 3 slides + carrousel + publish
+    assert len(pub) == 8, pub  # 6 slides + carrousel + publish
     assert pub[0][2]["image_url"] == f"https://raw.githubusercontent.com/moi/techflash-bot/main/posts/{os.path.basename(out)}/slide_1.jpg"
     print(open(os.path.join(out, "caption.txt"), encoding="utf-8").read())
-    shutil.copytree(out, "/tmp/test_post", dirs_exist_ok=True)
+    shutil.rmtree("/tmp/test_post", ignore_errors=True)
+    shutil.copytree(out, "/tmp/test_post")
     shutil.rmtree(out)
     os.remove(hist)
     if backup is not None:  # on remet l'historique réel

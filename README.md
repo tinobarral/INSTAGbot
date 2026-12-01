@@ -1,10 +1,13 @@
-# TECHFLASH bot : carrousel Instagram automatique
+# Savoir Paraître : bot de carrousels Instagram
+
+@savoirparaitre · « L'actu tech, sans le bruit. »
 
 Chaque matin, le bot :
 1. lit les flux RSS des sites tech (`config.json` → `feeds`) ;
 2. demande à Claude (API Anthropic) de choisir l'actu du jour, de recouper les articles et de rédiger le carrousel et la légende ;
 3. cherche une photo de fond libre de droits : **Wikimedia Commons** (personnes, produits, lieux précis), puis **Unsplash**, puis **Pexels** (ambiances). Le crédit photo est ajouté automatiquement ;
-4. génère les slides en JPEG 1080×1350 ;
+4. génère les slides en JPEG 1080×1350 selon la DA « Savoir Paraître » (planche identité Instagram) :
+   couverture photo + voile Nuit (ou fond Nuit sans photo), un point par slide sur fond Papier, slide de fin d'abonnement ;
 5. les enregistre dans `posts/` et, en mode auto, **publie le carrousel sur Instagram**.
 
 Coût : GitHub Actions est gratuit pour un dépôt public. L'API Claude coûte environ quelques centimes par post. Unsplash et Pexels sont gratuits.
@@ -14,7 +17,8 @@ Coût : GitHub Actions est gratuit pour un dépôt public. L'API Claude coûte e
 ## ⚡ Test gratuit en 5 minutes (aucune clé, aucun paiement)
 1. Crée un dépôt GitHub et envoies-y les fichiers (voir étape 1 ci-dessous ; un dépôt privé suffit pour le test).
 2. Onglet **Actions** → « Test gratuit » → **Run workflow**.
-3. Au bout d'environ 1 minute, clique sur le run, puis sur **carrousel-test** en bas de page pour télécharger les slides.
+3. Au bout de 2 minutes environ, clique sur le run, puis sur **carrousel-test** en bas de page pour télécharger les slides
+   (dossier `avec_photo` = couverture « actu chaude », `sans_photo` = couverture « décryptage »).
 
 Le test utilise un texte d'exemple déjà écrit (pas l'API Claude) et une **vraie photo trouvée sur Wikimedia Commons**. Si tu as ajouté les clés Unsplash et Pexels, il les utilise aussi.
 
@@ -23,7 +27,7 @@ Le test utilise un texte d'exemple déjà écrit (pas l'API Claude) et une **vra
 ## Mise en place (environ 45 min, une seule fois)
 
 ### 1. Le dépôt GitHub
-1. Crée un compte sur github.com si besoin, puis un **nouveau dépôt public** (ex. `techflash-bot`).
+1. Crée un compte sur github.com si besoin, puis un **nouveau dépôt public** (ex. `INSTAGbot`).
    Il doit être public pour qu'Instagram puisse lire les images. Le dépôt ne contient aucune clé secrète.
 2. Envoie tous les fichiers de ce dossier dans le dépôt (bouton « Add file → Upload files », en gardant le dossier `.github`).
 
@@ -64,7 +68,10 @@ Onglet **Actions → « Post du jour » → Run workflow**. Au bout de 2 à 3 mi
   Pour 2 posts par jour, ajoute une seconde ligne `- cron: "40 16 * * *"`.
 - **Autre thème** (finance, faits divers…) : duplique le dépôt, puis change `theme`, `theme_description` et `feeds` dans `config.json`.
   Les règles de prudence (pas de conseil financier, présomption d'innocence, pas de nom de victime) sont déjà dans le prompt (`bot/writer.py`).
-- **Sources photo** : `image_sources_order`. Avec `photo_on_all_slides: false`, la photo n'apparaît que sur la couverture.
+- **Sources photo** : `image_sources_order`. Avec `photo_dans_slides: false`, la photo n'apparaît que sur la couverture.
+- **DA** : couleur Signal dans `accent` (planche : `#3D8BFF`, variantes `#3DDC97` ou `#FF7A3D`), phrase de fin dans
+  `fin_titre` / `fin_mot_cle`. Les gabarits sont dans `bot/render.py` (palette Nuit, Encre, Brume, Papier ;
+  titres Archivo condensé, texte Inter, tags JetBrains Mono).
 
 ## Garde-fous intégrés
 - Le bot ne garde que les photos sous licence libre (CC0, CC BY, CC BY-SA, domaine public), écarte les logos et crédite chaque photo sur la couverture et dans la légende.

@@ -64,25 +64,53 @@ def write_post(cfg, api_key, articles):
 
 {blocks}
 
+Ligne éditoriale « {cfg['brand']} » : « {cfg['tagline']} ». Ton clair, sobre, factuel, tutoiement,
+des mots simples, une idée par phrase. Aucun emoji sur les slides.
+
 Règles :
-- Couverture : un tag court (ex. "Cybersécurité", "IA", "Smartphone"), un titre de 3 à 5 lignes très courtes
-  (16 caractères max par ligne), UNE seule ligne en surbrillance (true) avec le chiffre ou le mot choc, un emoji.
-- 2 ou 3 slides de contenu. Chaque slide : titre en 2 lignes courtes (la 2e en surbrillance), 3 ou 4 items.
-  Chaque item : un emoji simple + une phrase de 70 caractères max, tutoiement.
-- Dernière slide : un "footer" (conseil pratique ou conclusion, 110 caractères max, sans emoji).
+- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉCU", "SMARTPHONE", "JEUX VIDÉO", "RÉSEAUX").
+- "source_media" : le nom du média principal (ex. "Numerama"), ou deux noms séparés par " / ".
+- Couverture : "titre" = le fait clé en 60 caractères max (deux lignes), "mot_cle" = UN mot ou groupe de mots
+  COPIÉ EXACTEMENT du titre, mis en couleur (le chiffre ou le mot choc) ; "sous_titre" = ce que ça change pour
+  le lecteur, 55 caractères max.
+- "points" : 3 ou 4 points, un par slide. Chaque point : "titre" (45 caractères max), "texte" (2 ou 3 phrases
+  courtes, 200 caractères max). Optionnel : "chiffre" = {{"valeur": "6 mois", "legende": "en ligne sur l'App Store"}}
+  SEULEMENT si un chiffre marquant est confirmé par les sources (valeur 10 caractères max, légende 45 max).
+  Au plus 2 points avec un chiffre.
 - Si un fait n'apparaît que dans une source ou si les sources divergent, formule prudemment ou omets-le.
-- Légende Instagram : accroche + 2 ou 3 phrases + une question pour faire commenter + 6 à 10 hashtags FR.
+- Légende Instagram : accroche + 2 ou 3 phrases + une question pour faire commenter + 6 à 10 hashtags FR
+  (emojis autorisés dans la légende seulement, avec parcimonie).
 - Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a une personne publique, un produit,
   un lieu ou une organisation identifiable (sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
   d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo.
 
 JSON attendu :
 {{"slug": "mot_cle_court",
- "cover": {{"tag": "...", "title": [["ligne", false], ["chiffre choc", true]], "emoji": "🔥"}},
- "slides": [{{"title": [["...", false], ["...", true]], "items": [["📱", "..."]]}},
-            {{"title": [["...", false], ["...", true]], "items": [["⚡", "..."]], "footer": "..."}}],
+ "categorie": "CYBERSÉCU",
+ "source_media": "Numerama",
+ "cover": {{"titre": "Une appli espion est restée 6 mois sur l'App Store", "mot_cle": "6 mois",
+            "sous_titre": "Vérifie les accès micro de tes applis"}},
+ "points": [{{"titre": "...", "texte": "...", "chiffre": {{"valeur": "...", "legende": "..."}}}},
+            {{"titre": "...", "texte": "..."}}],
  "caption": "...",
  "photo": {{"entite": "...", "ambiance": "..."}}}}"""
     post = ask_claude(api_key, cfg["claude_model"], SYSTEM.format(theme=cfg["theme"]), prompt, 3000)
     post["sources"] = [a["link"] for a in articles]
+    return normalize(post, articles)
+
+
+def normalize(post, articles=()):
+    """Vérifie la forme de la réponse et corrige ce qui peut l'être."""
+    cover = post.get("cover") or {}
+    if not cover.get("titre"):
+        raise RuntimeError("Réponse sans titre de couverture")
+    if cover.get("mot_cle") and cover["mot_cle"].lower() not in cover["titre"].lower():
+        cover["mot_cle"] = ""  # mot-clé absent du titre : pas de surbrillance plutôt qu'une erreur
+    points = [p for p in post.get("points", []) if p.get("titre") and p.get("texte")]
+    if len(points) < 2:
+        raise RuntimeError("Moins de 2 points rédigés")
+    post["points"] = points[:5]
+    post["categorie"] = (post.get("categorie") or "TECH").upper()[:18]
+    if not post.get("source_media"):
+        post["source_media"] = " / ".join(dict.fromkeys(a["source"] for a in articles)) or "presse tech"
     return post
