@@ -11,6 +11,15 @@ Coût : GitHub Actions est gratuit pour un dépôt public. L'API Claude coûte e
 
 ---
 
+## ⚡ Test gratuit en 5 minutes (aucune clé, aucun paiement)
+1. Crée un dépôt GitHub et envoies-y les fichiers (voir étape 1 ci-dessous ; un dépôt privé suffit pour le test).
+2. Onglet **Actions** → « Test gratuit » → **Run workflow**.
+3. Au bout d'environ 1 minute, clique sur le run, puis sur **carrousel-test** en bas de page pour télécharger les slides.
+
+Le test utilise un texte d'exemple déjà écrit (pas l'API Claude) et une **vraie photo trouvée sur Wikimedia Commons**. Si tu as ajouté les clés Unsplash et Pexels, il les utilise aussi.
+
+---
+
 ## Mise en place (environ 45 min, une seule fois)
 
 ### 1. Le dépôt GitHub

@@ -1,0 +1,119 @@
+"""Point d'entrée du bot.
+
+  python -m bot.main generate          -> choisit l'actu, rédige, trouve la photo, crée les slides
+  python -m bot.main publish <dossier> -> publie le dossier sur Instagram (URLs publiques GitHub)
+"""
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+from . import images, news, render, writer
+from .publish import publish_carousel
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HISTORY = os.path.join(ROOT, "posts", "history.json")
+
+
+def load_cfg():
+    with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_history():
+    if os.path.exists(HISTORY):
+        with open(HISTORY, encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+
+def generate():
+    cfg = load_cfg()
+    key = os.environ["ANTHROPIC_API_KEY"]
+    history = load_history()
+    used = {link for h in history for link in h.get("sources", [])}
+
+    items = news.fetch_news(cfg["feeds"], cfg["max_age_hours"], cfg["user_agent"], used)
+    if not items:
+        raise SystemExit("Aucune actu récente trouvée")
+    articles = writer.pick_story(cfg, key, items)
+    for a in articles:
+        a["text"] = news.fetch_article_text(a["link"], cfg["user_agent"])
+    post = writer.write_post(cfg, key, articles)
+
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    slug = "".join(c for c in post.get("slug", "post").lower() if c.isalnum() or c == "_")[:30] or "post"
+    out = os.path.join(ROOT, "posts", f"{day}_{slug}")
+    photo = images.find_photo(post.get("photo"), out, cfg)
+
+    paths = render.render(
+        post, out, cfg["brand"], cfg["handle"],
+        photo=photo["path"] if photo else None,
+        credit=photo["credit"] if photo else None,
+        photo_all=cfg.get("photo_on_all_slides", True),
+    )
+
+    caption = post["caption"].strip()
+    if photo:
+        caption += "\n\n📸 " + photo["credit"]
+    post["caption_final"] = caption
+    post["photo_info"] = photo
+    post["slides_files"] = [os.path.basename(p) for p in paths]
+    with open(os.path.join(out, "post.json"), "w", encoding="utf-8") as f:
+        json.dump(post, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(out, "caption.txt"), "w", encoding="utf-8") as f:
+        f.write(caption + "\n\n---\nSources (à vérifier, ne pas publier) :\n" + "\n".join(post["sources"]) + "\n")
+    if photo and os.path.exists(photo["path"]):
+        os.remove(photo["path"])  # on ne garde que les slides finales
+
+    history.append({"date": day, "dir": os.path.basename(out), "sources": post["sources"]})
+    with open(HISTORY, "w", encoding="utf-8") as f:
+        json.dump(history[-200:], f, ensure_ascii=False, indent=2)
+
+    # Pour l'étape suivante du workflow GitHub
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a") as f:
+            f.write(f"post_dir=posts/{os.path.basename(out)}\n")
+    print(f"[main] post prêt : {out}")
+    return out
+
+
+def publish(post_dir):
+    cfg = load_cfg()
+    post_dir = os.path.join(ROOT, post_dir) if not os.path.isabs(post_dir) else post_dir
+    with open(os.path.join(post_dir, "post.json"), encoding="utf-8") as f:
+        post = json.load(f)
+    repo = os.environ["GITHUB_REPOSITORY"]
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    rel = os.path.relpath(post_dir, ROOT).replace(os.sep, "/")
+    urls = [f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/{name}" for name in post["slides_files"]]
+    media_id = publish_carousel(urls, post["caption_final"], os.environ["IG_USER_ID"],
+                                os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_base"])
+    print(f"[main] publié sur Instagram : {media_id}")
+
+
+def free_test():
+    """Test gratuit : aucune clé ni API Claude. Texte d'exemple + vraie photo Wikimedia."""
+    cfg = load_cfg()
+    with open(os.path.join(ROOT, "tests", "spec_exemple.json"), encoding="utf-8") as f:
+        post = json.load(f)
+    out = os.path.join(ROOT, "test_output")
+    photo = images.find_photo(post.get("photo"), out, cfg)
+    paths = render.render(post, out, cfg["brand"], cfg["handle"],
+                          photo=photo["path"] if photo else None,
+                          credit=photo["credit"] if photo else None,
+                          photo_all=cfg.get("photo_on_all_slides", True))
+    print("[test] slides :", paths)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "generate"
+    if cmd == "test":
+        free_test()
+    elif cmd == "generate":
+        generate()
+    elif cmd == "publish":
+        publish(sys.argv[2])
+    else:
+        raise SystemExit(__doc__)

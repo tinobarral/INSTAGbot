@@ -1,0 +1,23 @@
+name: Test gratuit
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Générer un carrousel de test (photo Wikimedia, sans clé)
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m bot.main test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carrousel-test
+          path: test_output/*.jpg

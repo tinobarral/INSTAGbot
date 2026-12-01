@@ -1,0 +1,59 @@
+name: Post du jour
+
+on:
+  schedule:
+    # 06:40 UTC = 07:40 à Paris en hiver (08:40 en été). GitHub peut retarder de quelques minutes.
+    - cron: "40 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-du-jour
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Générer le carrousel
+        id: gen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m bot.main generate
+
+      - name: Enregistrer le post dans le dépôt
+        run: |
+          git config user.name "techflash-bot"
+          git config user.email "techflash-bot@users.noreply.github.com"
+          git add posts
+          git commit -m "Post du $(date -u +%F)"
+          git push
+
+      - name: Joindre les visuels au run (téléchargeables)
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-du-jour
+          path: ${{ steps.gen.outputs.post_dir }}
+
+      - name: Publier sur Instagram (mode auto uniquement)
+        if: ${{ vars.PUBLISH_MODE == 'auto' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          sleep 30   # laisse le temps aux images d'être servies par GitHub
+          python -m bot.main publish "${{ steps.gen.outputs.post_dir }}"

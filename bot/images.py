@@ -1,0 +1,116 @@
+"""Trouve et télécharge une photo de fond libre de droits, avec son crédit.
+
+Sources : Wikimedia Commons (personnes, produits, lieux précis), Unsplash et Pexels (ambiances).
+"""
+import html
+import os
+import re
+
+import requests
+
+FREE_LICENSES = ("cc0", "public domain", "domaine public", "pd", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
+
+
+def _strip(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def _download(url, dest, headers=None):
+    r = requests.get(url, timeout=60, headers=headers or {})
+    r.raise_for_status()
+    with open(dest, "wb") as f:
+        f.write(r.content)
+    return dest
+
+
+def wikimedia(query, dest, user_agent):
+    """Cherche une photo sous licence libre sur Wikimedia Commons."""
+    if not query:
+        return None
+    params = {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 15,
+        "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600,
+    }
+    headers = {"User-Agent": user_agent}
+    r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=headers, timeout=30)
+    r.raise_for_status()
+    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = _strip(meta.get("LicenseShortName", {}).get("value", ""))
+        if info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+            continue
+        if not any(lic.lower().startswith(k) for k in FREE_LICENSES):
+            continue
+        if info.get("width", 0) < 1000 or info.get("height", 0) < 700:
+            continue
+        if "logo" in p.get("title", "").lower():
+            continue
+        artist = _strip(meta.get("Artist", {}).get("value", "")) or "Wikimedia Commons"
+        artist = re.sub(r"\s+", " ", artist)[:60]
+        _download(info.get("thumburl") or info["url"], dest, headers)
+        return {"path": dest, "credit": f"Photo : {artist} / {lic} (Wikimedia Commons)",
+                "page": info.get("descriptionurl", "")}
+    return None
+
+
+def unsplash(query, dest, key):
+    if not (query and key):
+        return None
+    h = {"Authorization": f"Client-ID {key}", "Accept-Version": "v1"}
+    r = requests.get("https://api.unsplash.com/search/photos", headers=h, timeout=30,
+                     params={"query": query, "orientation": "portrait", "per_page": 10, "content_filter": "high"})
+    r.raise_for_status()
+    results = r.json().get("results", [])
+    if not results:
+        return None
+    ph = results[0]
+    _download(ph["urls"]["raw"] + "&w=1600&fm=jpg&q=85", dest)
+    # Obligatoire selon les règles Unsplash : signaler l'utilisation de la photo
+    try:
+        requests.get(ph["links"]["download_location"], headers=h, timeout=15)
+    except Exception:
+        pass
+    return {"path": dest, "credit": f"Photo : {ph['user']['name']} / Unsplash", "page": ph["links"]["html"]}
+
+
+def pexels(query, dest, key):
+    if not (query and key):
+        return None
+    r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key}, timeout=30,
+                     params={"query": query, "orientation": "portrait", "per_page": 10})
+    r.raise_for_status()
+    photos = r.json().get("photos", [])
+    if not photos:
+        return None
+    ph = photos[0]
+    _download(ph["src"]["large2x"], dest)
+    return {"path": dest, "credit": f"Photo : {ph['photographer']} / Pexels", "page": ph["url"]}
+
+
+def find_photo(photo_req, out_dir, cfg):
+    """Essaie les sources dans l'ordre de la config. Renvoie None si rien (fond graphique)."""
+    os.makedirs(out_dir, exist_ok=True)
+    dest = os.path.join(out_dir, "background.jpg")
+    entite = (photo_req or {}).get("entite", "").strip()
+    ambiance = (photo_req or {}).get("ambiance", "").strip()
+    for src in cfg.get("image_sources_order", ["wikimedia", "unsplash", "pexels"]):
+        try:
+            if src == "wikimedia":
+                res = wikimedia(entite, dest, cfg["user_agent"])
+            elif src == "unsplash":
+                res = unsplash(ambiance, dest, os.environ.get("UNSPLASH_ACCESS_KEY"))
+            elif src == "pexels":
+                res = pexels(ambiance, dest, os.environ.get("PEXELS_API_KEY"))
+            else:
+                res = None
+        except Exception as e:
+            print(f"[images] {src} a échoué : {e}")
+            res = None
+        if res:
+            print(f"[images] photo trouvée via {src} : {res['credit']}")
+            return res
+    print("[images] aucune photo, fond graphique")
+    return None

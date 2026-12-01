@@ -1,0 +1,93 @@
+{
+  "slug": "test_gratuit",
+  "cover": {
+    "tag": "Cybersécurité",
+    "title": [
+      [
+        "Une appli espion",
+        false
+      ],
+      [
+        "est restée",
+        false
+      ],
+      [
+        "6 mois",
+        true
+      ],
+      [
+        "sur l'App Store",
+        false
+      ]
+    ],
+    "emoji": "🕵️"
+  },
+  "slides": [
+    {
+      "title": [
+        [
+          "Ce qu'elle",
+          false
+        ],
+        [
+          "pouvait faire",
+          true
+        ]
+      ],
+      "items": [
+        [
+          "🎙️",
+          "Allumer le micro pour enregistrer autour de toi"
+        ],
+        [
+          "📍",
+          "Suivre ta position"
+        ],
+        [
+          "🖼️",
+          "Accéder à tes contacts, photos et vidéos"
+        ],
+        [
+          "💬",
+          "Lire des conversations WhatsApp (sur certains iPhone)"
+        ]
+      ]
+    },
+    {
+      "title": [
+        [
+          "Comment elle a",
+          false
+        ],
+        [
+          "piégé Apple",
+          true
+        ]
+      ],
+      "items": [
+        [
+          "📶",
+          "Déguisée en appli de test réseau : « MySupport »"
+        ],
+        [
+          "🔑",
+          "Le mode espion ne s'activait qu'avec un code envoyé aux cibles"
+        ],
+        [
+          "🇮🇹",
+          "Conçue par une société italienne pour des clients gouvernementaux"
+        ],
+        [
+          "🚫",
+          "Retirée après l'alerte de chercheurs italiens"
+        ]
+      ],
+      "footer": "Réflexe : Réglages > Confidentialité > Microphone, et coupe l'accès aux applis inconnues."
+    }
+  ],
+  "caption": "Test gratuit du bot",
+  "photo": {
+    "entite": "iPhone",
+    "ambiance": "smartphone dark"
+  }
+}
