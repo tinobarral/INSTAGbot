@@ -1,0 +1,23 @@
+{
+  "brand": "TECHFLASH",
+  "handle": "@techflash.fr",
+  "theme": "tech",
+  "theme_description": "l'actualité tech grand public : smartphones, IA, cybersécurité et vie privée, jeux vidéo, réseaux sociaux, gadgets, chiffres insolites, ce qui change pour les utilisateurs",
+  "language": "fr",
+  "claude_model": "claude-sonnet-5-5",
+  "feeds": [
+    "https://www.numerama.com/feed/",
+    "https://www.frandroid.com/feed",
+    "https://www.01net.com/feed/",
+    "https://www.generation-nt.com/export/rss.xml",
+    "https://www.clubic.com/feed/news.rss",
+    "https://www.theverge.com/rss/index.xml",
+    "https://techcrunch.com/feed/",
+    "https://www.macrumors.com/macrumors.xml"
+  ],
+  "max_age_hours": 30,
+  "image_sources_order": ["wikimedia", "unsplash", "pexels"],
+  "photo_on_all_slides": true,
+  "instagram_api_base": "https://graph.facebook.com/v21.0",
+  "user_agent": "TechflashBot/1.0 (bot Instagram d'actu tech; contact: a-remplacer@exemple.fr)"
+}
