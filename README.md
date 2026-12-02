@@ -120,6 +120,15 @@ ombre, position, effet sur le mot prononcé, flou du fond, variante « plaque »
 La couleur du mot prononcé suit l'`accent` de `config.json`, comme les posts. `--projet <dossier>` garde le projet
 Hyperframes pour essayer un nouveau style en direct (`cd <dossier> && npx hyperframes preview`).
 
+### Films stylisés : skill Lemo-Opuscar
+Le skill Claude [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (installé dans `.claude/skills/lemo-opuscar/`,
+version notée dans `skills-lock.json`) fait réaliser à Claude un court film entièrement en code, dans l'un de ses
+~100 styles (aquarelle, ukiyo-e, briefing satellite, vue éclatée de produit…). Il suffit de le demander dans une
+session Claude sur ce dépôt, par exemple : « Fais un film de 30 s en style Satellite Briefing sur … ».
+Au premier usage, il télécharge sa bibliothèque de styles dans `~/lemo-opuscar` et ses paquets (quelques secondes).
+Il demande **FFmpeg 7 ou plus** : `outils/installer.sh` installe pour cela FFmpeg 8.1 (version statique officielle).
+Mise à jour : `npx skills update lemo-opuscar`.
+
 Whisper utilise le modèle `small` par défaut (466 Mo, téléchargé une fois depuis Hugging Face) ; `--modele medium`
 est plus précis. Le fichier `.mots.json` s'importe tel quel dans un projet Hyperframes
 (`npx hyperframes transcribe reel.mots.json`) pour des sous-titres animés mot à mot.
