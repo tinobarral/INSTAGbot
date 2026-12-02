@@ -113,6 +113,47 @@ def _contient(texte, mot):
     return False
 
 
+def _scores_banque(post):
+    """Score de chaque entrée de la banque selon sa place dans le titre, le focus, l'accroche..."""
+    accroche = (post.get("caption") or "").strip().split("\n")[0]
+    focus = (post.get("focus") or {}).get("nom", "")
+    cover = post.get("cover") or {}
+
+    def champ(k):
+        v = post.get(k) or cover.get(k) or ""
+        return " ".join(v) if isinstance(v, list) else v
+    zones = [(champ("titre"), 3), (focus, 3), (champ("mot_cle"), 2), (champ("mots_cles"), 2),
+             (champ("sous_titre"), 2), (accroche, 1)]
+    scores = {}
+    for p in _index_banque():
+        sc = 0
+        for texte, poids in zones:
+            if any(_contient(texte, n) for n in p.get("noms", [])):
+                sc += poids + 1
+            elif any(_contient(texte, a) for a in p.get("alias", [])):
+                sc += poids
+        if sc:
+            scores[p["slug"]] = (sc, p)
+    return scores
+
+
+def incrustation_auto(post, principal=None):
+    """Pastille ronde (nouvelle DA) : un 2e acteur nommé dans le titre (ex. « Nvidia et SpaceX »).
+    Renvoie "slug/n.jpg" (image la moins récemment utilisée) ou None."""
+    scores = _scores_banque(post)
+    pslug = (principal or "").split("/")[0]
+    palias = set((scores.get(pslug, (0, {}))[1] or {}).get("alias", []))
+    cands = sorted(((sc, sl, p) for sl, (sc, p) in scores.items()
+                    if sl != pslug and sc >= 3 and not (palias & set(p.get("alias", [])))), key=lambda x: -x[0])
+    if not cands:
+        return None
+    _, slug, p = cands[0]
+    recentes = _deja_utilisees()
+    imgs = [f"{slug}/{n}" for n in p.get("images", [])]
+    imgs.sort(key=lambda k: (k in recentes, max([i for i, v in enumerate(recentes) if v == k], default=-1)))
+    return imgs[0] if imgs else None
+
+
 def banque_auto(post):
     """Choisit la ou les entrées de la banque qui correspondent au SUJET PRINCIPAL du post.
 

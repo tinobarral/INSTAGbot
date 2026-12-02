@@ -69,8 +69,10 @@ _BANQUE = _banque_slugs() or ["(banque vide)"]
 
 COMMON_RULES = """- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉCU", "SMARTPHONE", "JEUX VIDÉO", "RÉSEAUX").
 - "source_media" : le nom du média principal (ex. "Numerama"), ou deux noms séparés par " / ".
-- Visuel : "titre" = le fait clé en 60 caractères max (deux lignes), "mot_cle" = UN mot ou groupe de mots
-  COPIÉ EXACTEMENT du titre, mis en couleur (le chiffre ou le mot choc) ; "sous_titre" = ce que ça change pour
+- Visuel : "titre" = le fait clé en 60 caractères max (deux ou trois lignes), "mot_cle" = UN mot ou groupe de mots
+  COPIÉ EXACTEMENT du titre, mis en couleur (le chiffre ou le mot choc) ; "mots_cles" = liste de 1 à 3 groupes de
+  mots COPIÉS EXACTEMENT du titre, mis en bleu (le chiffre, le mot choc ; les noms d'entreprises de la banque sont
+  colorés automatiquement), jamais plus de la moitié du titre ; "sous_titre" = ce que ça change pour
   le lecteur, 55 caractères max.
 - Si un fait n'apparaît que dans une source ou si les sources divergent, formule prudemment ou omets-le.
 - Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a un produit, un lieu ou un objet
@@ -153,6 +155,8 @@ def normalize(post, articles=(), carrousel=False):
         raise RuntimeError("Réponse sans titre de couverture")
     if cover.get("mot_cle") and cover["mot_cle"].lower() not in cover["titre"].lower():
         cover["mot_cle"] = ""  # mot-clé absent du titre : pas de surbrillance plutôt qu'une erreur
+    if isinstance(cover.get("mots_cles"), list):
+        cover["mots_cles"] = [k for k in cover["mots_cles"] if k and k.lower() in cover["titre"].lower()][:3]
     if carrousel:
         points = [p for p in post.get("points", []) if p.get("titre") and p.get("texte")]
         if len(points) < 2:

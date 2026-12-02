@@ -71,6 +71,8 @@ def font_css():
                    "font-weight:100 900;font-stretch:62% 125%}")
     if (FONTS / "Anton-Regular.ttf").exists():
         css.append(f"@font-face{{font-family:'Anton';src:url('{f('Anton-Regular.ttf')}')}}")
+    if (FONTS / "Montserrat-Variable.ttf").exists():
+        css.append(f"@font-face{{font-family:'Montserrat';src:url('{f('Montserrat-Variable.ttf')}');font-weight:100 900}}")
     link = "" if ok else (
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900'
         '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">')
@@ -100,8 +102,9 @@ async () => {
 
 
 def page(body, head_link, fonts):
+    from . import style_impact
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{head_link}'
-            f'<style>{fonts}{BASE_CSS}</style></head><body>{body}</body></html>')
+            f'<style>{fonts}{BASE_CSS}{style_impact.CSS}</style></head><body>{body}</body></html>')
 
 
 def header(cfg, right_html):
@@ -227,9 +230,32 @@ def end_slide(total, cfg):
 </div></div>'''
 
 
+def _incrustation(post):
+    """Image ronde en incrustation : post["incrustation"] = {"banque": slug, "image": "n.jpg"} ou "slug/n.jpg"."""
+    inc = post.get("incrustation")
+    if not inc:
+        return None
+    if isinstance(inc, dict):
+        inc = f'{inc.get("banque")}/{inc.get("image", "1.jpg")}'
+    f = ROOT / "banque" / inc
+    return f.resolve().as_uri() if f.exists() else None
+
+
 def build_pages(post, cfg, photo=None, credit=None):
     photo_uri = Path(photo).resolve().as_uri() if photo else None
     date = datetime.now(ZoneInfo("Europe/Paris")).strftime("%d.%m.%Y")
+    if cfg.get("style") == "impact":
+        from . import style_impact
+        bodies = [style_impact.cover(post, cfg, photo_uri, _incrustation(post))]
+        if post.get("trio"):  # 2e slide : 3 bandeaux photo légendés
+            pans = []
+            for p in post["trio"]:
+                f = ROOT / "banque" / p["visuel"]
+                if f.exists():
+                    pans.append(dict(p, uri=f.resolve().as_uri()))
+            if len(pans) == 3:
+                bodies.append(style_impact.trio(pans, cfg))
+        return bodies
     if cfg.get("format", "post") != "carrousel":
         return [cover_photo(post, cfg, photo_uri, credit, date) if photo_uri else post_plain(post, cfg, date)]
     points = post["points"]
@@ -258,6 +284,7 @@ def _launch(p):
 def render(post, out_dir, cfg, photo=None, credit=None):
     """Crée slide_1.jpg … slide_N.jpg dans out_dir et renvoie leurs chemins."""
     from playwright.sync_api import sync_playwright
+    from . import style_impact
 
     os.makedirs(out_dir, exist_ok=True)
     link, fonts = font_css()
@@ -270,6 +297,7 @@ def render(post, out_dir, cfg, photo=None, credit=None):
             f.write_text(page(body, link, fonts), encoding="utf-8")
             pg.goto(f.as_uri(), wait_until="load")
             pg.evaluate(FIT_JS)
+            pg.evaluate(style_impact.LAYOUT_JS)
             out = os.path.join(out_dir, f"slide_{i}.jpg")
             pg.locator(".slide").screenshot(path=out, type="jpeg", quality=92)
             paths.append(out)

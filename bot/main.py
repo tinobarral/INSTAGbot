@@ -77,6 +77,10 @@ def finalize(post, cfg, history):
         slug_b, img_b = photo["banque"].split("/")
         post.setdefault("photo", {}).update({"banque": slug_b, "image": img_b})
 
+    if cfg.get("style") == "impact" and "incrustation" not in post and photo:
+        inc = images.incrustation_auto(post, photo.get("banque"))
+        if inc:
+            post["incrustation"] = inc
     paths = render.render(
         post, out, cfg,
         photo=photo["path"] if photo else None,
