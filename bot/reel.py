@@ -129,14 +129,18 @@ window.setT = (t) => {
 """
 
 
-def _fit_size(lines, base, width=952, ratio=0.56):
-    """Taille de police pour que la plus longue ligne tienne dans la largeur (caractères étroits comptés à moitié)."""
+def _fit_size(lines, base, width=952, ratio=0.66):
+    """Taille de police pour que le plus long MOT tienne dans la largeur.
+
+    Les lignes trop longues passent à la ligne toutes seules ; un mot ne peut pas être coupé
+    (ex. « TÉLÉCHARGEMENT »). Caractères étroits (I, ponctuation) comptés à moitié ; marge pour le zoom.
+    """
     import re as _re
 
-    def eff(l):
-        t = render.html.unescape(_re.sub(r"<[^>]+>", "", l))
-        return sum(0.45 if ch.upper() in " I'’:.,;!-|1" else 1 for ch in t)
-    longest = max((eff(l) for l in lines), default=1)
+    def eff(w):
+        return sum(0.45 if ch.upper() in "I'’:.,;!-|1" else 1 for ch in w)
+    mots = [w for l in lines for w in render.html.unescape(_re.sub(r"<[^>]+>", " ", l)).split()]
+    longest = max((eff(w) for w in mots), default=1)
     return min(base, int(width / (max(longest, 1) * ratio)))
 
 
