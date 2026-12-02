@@ -122,8 +122,12 @@ def banque_auto(post):
     """
     accroche = (post.get("caption") or "").strip().split("\n")[0]
     focus = (post.get("focus") or {}).get("nom", "")
-    zones = [(post.get("titre", ""), 3), (focus, 3), (post.get("mot_cle", ""), 2),
-             (post.get("sous_titre", ""), 2), (accroche, 1)]
+    cover = post.get("cover") or {}   # format des posts « file d'attente » : cover{titre, mot_cle, sous_titre}
+
+    def champ(k):
+        return post.get(k) or cover.get(k) or ""
+    zones = [(champ("titre"), 3), (focus, 3), (champ("mot_cle"), 2),
+             (champ("sous_titre"), 2), (accroche, 1)]
     scores = {}
     for p in _index_banque():
         sc = 0

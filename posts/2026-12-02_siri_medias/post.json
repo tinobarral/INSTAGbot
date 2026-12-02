@@ -28,5 +28,22 @@
   ],
   "slides_files": [
     "slide_1.jpg"
-  ]
+  ],
+  "reel": {
+    "scenes": [
+      {
+        "texte": "Siri va s'appuyer sur des journalistes pour l'actu",
+        "icone": "journal"
+      },
+      {
+        "texte": "dont AP, BBC, CNN et The Guardian",
+        "chiffre": "25+",
+        "unite": "éditeurs de presse"
+      },
+      {
+        "texte": "Chaque réponse renverra vers l'article d'origine",
+        "icone": "message"
+      }
+    ]
+  }
 }

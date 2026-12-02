@@ -31,5 +31,22 @@
   ],
   "slides_files": [
     "slide_1.jpg"
-  ]
+  ],
+  "reel": {
+    "scenes": [
+      {
+        "texte": "Un réglage pour empêcher Google d'entraîner son IA",
+        "icone": "bouclier"
+      },
+      {
+        "texte": "Recherche, Maps, Traduction, Actualités…",
+        "chiffre": "7",
+        "unite": "services concernés"
+      },
+      {
+        "texte": "Ton historique est conservé, déploiement en cours",
+        "icone": "globe"
+      }
+    ]
+  }
 }

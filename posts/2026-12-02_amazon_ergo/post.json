@@ -10,7 +10,9 @@
   "caption": "🤖 Amazon se lance dans la course aux IA ouvertes.\n\nCe qu'il faut savoir\n→ Amazon a présenté Ergo le 1er décembre, à sa conférence AWS re:Invent de Las Vegas.\n→ C'est son premier modèle d'IA « ouvert » : tout le monde peut le télécharger, le modifier et l'utiliser, même dans un produit commercial (dans le respect des règles d'usage d'Amazon).\n→ Il compte 1 100 milliards de paramètres, mais n'en mobilise qu'environ 55 milliards à la fois, pour aller plus vite et coûter moins cher.\n→ Il est pensé pour programmer et pour faire tourner des agents qui travaillent longtemps en autonomie.\n→ Objectif : rivaliser avec les IA ouvertes chinoises comme DeepSeek ou Kimi.\n\nCe que ça change pour toi\nPas d'appli à installer : Ergo vise les développeurs et les entreprises. Mais ce genre d'IA ouverte permet à n'importe qui de créer ses propres outils sans dépendre d'un seul géant.\n\nTu crois qu'Amazon peut rattraper OpenAI et Google sur l'IA ? Dis-le en commentaire.\n\nSource : VentureBeat / The New Stack\n\n#tech #ia #amazon #aws #intelligenceartificielle #opensource #innovation",
   "photo": {
     "entite": "Amazon Spheres Seattle",
-    "ambiance": "data center servers"
+    "ambiance": "data center servers",
+    "banque": "andy-jassy",
+    "image": "1.jpg"
   },
   "sources": [
     "https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips",
@@ -27,5 +29,22 @@
   "photo_log": [],
   "slides_files": [
     "slide_1.jpg"
-  ]
+  ],
+  "reel": {
+    "scenes": [
+      {
+        "texte": "Ergo, la première IA ouverte d'Amazon",
+        "icone": "robot"
+      },
+      {
+        "texte": "dont environ 55 milliards actifs à la fois",
+        "chiffre": "1 100",
+        "unite": "milliards de paramètres"
+      },
+      {
+        "texte": "Téléchargeable, modifiable et utilisable",
+        "icone": "telechargement"
+      }
+    ]
+  }
 }
