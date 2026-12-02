@@ -1,8 +1,14 @@
 {
-  "date": "2026-12-02T10:34:34.083984+00:00",
+  "date": "2026-12-02T10:35:14.300498+00:00",
   "api": "https://graph.instagram.com/v21.0",
   "secret_IG_USER_ID": true,
   "secret_IG_ACCESS_TOKEN": true,
+  "jeton_diagnostic": {
+    "longueur": 257,
+    "debut": "EAG",
+    "espaces_ou_retours_a_la_ligne": false,
+    "guillemets": false
+  },
   "me": [
     400,
     {
@@ -10,9 +16,13 @@
         "message": "Invalid OAuth access token - Cannot parse access token",
         "type": "OAuthException",
         "code": 190,
-        "fbtrace_id": "A-s5TgW33TdDcKFBp86fBlJ"
+        "fbtrace_id": "A9SQsJ25ZUm8wXUHtnqnQup"
       }
     }
+  ],
+  "test_jeton_facebook": [
+    200,
+    "OK : jeton Facebook valide"
   ],
   "compte_IG_USER_ID": [
     400,
@@ -21,7 +31,7 @@
         "message": "Invalid OAuth access token - Cannot parse access token",
         "type": "OAuthException",
         "code": 190,
-        "fbtrace_id": "ACWFrqZYtiQsT5ChDtZDlRL"
+        "fbtrace_id": "AchRtVwCUeBC9iJQcOH1olu"
       }
     }
   ],
@@ -32,7 +42,7 @@
         "message": "Invalid OAuth access token - Cannot parse access token",
         "type": "OAuthException",
         "code": 190,
-        "fbtrace_id": "AKfq5-T_Ij2Yppwm_ArZugk"
+        "fbtrace_id": "Aok4QDxN1LTcEixgCqI11lW"
       }
     }
   ]
