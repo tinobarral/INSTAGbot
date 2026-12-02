@@ -86,5 +86,13 @@
   "credit": "Photo : William “Patrick” Ma… / CC BY-SA 3.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:The_Palm_Alley_in_Weston,_Florida_-_panoramio_(2363).jpg",
   "requete": "Florida road palm trees"
+ },
+ "12.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Lifeguard stand, Miami Beach.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Radomianin / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg",
+  "requete": "Miami Beach lifeguard tower"
  }
 }
