@@ -147,7 +147,13 @@ def run_queue():
     calls.clear()
     hist = main.HISTORY
     backup = open(hist, encoding="utf-8").read() if os.path.exists(hist) else None
-    qfile = os.path.join(main.ROOT, "queue", "2099-01-01_test.json")
+    qdir = os.path.join(main.ROOT, "queue")
+    parked = os.path.join(main.ROOT, "queue_parked_by_test")
+    os.makedirs(parked, exist_ok=True)
+    for name in os.listdir(qdir):  # met de côté les vrais posts en attente
+        if name.endswith(".json"):
+            os.rename(os.path.join(qdir, name), os.path.join(parked, name))
+    qfile = os.path.join(qdir, "2099-01-01_test.json")
     spec = dict(POST, sources=["https://ex.fr/a1"], slug="test_queue")
     with open(qfile, "w", encoding="utf-8") as f:
         json.dump(spec, f, ensure_ascii=False)
@@ -164,6 +170,9 @@ def run_queue():
     finally:
         if os.path.exists(qfile):
             os.remove(qfile)
+        for name in os.listdir(parked):  # remet les vrais posts en attente
+            os.rename(os.path.join(parked, name), os.path.join(qdir, name))
+        os.rmdir(parked)
         if os.path.exists(hist):
             os.remove(hist)
         if backup is not None:
