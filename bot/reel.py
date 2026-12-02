@@ -145,6 +145,12 @@ def _fit_size(lines, base, width=952, ratio=0.66):
     return min(base, int(width / (max(longest, 1) * ratio)))
 
 
+def _fit_num(text, base, width=800, ratio=0.78):
+    """Taille d'un nombre affiché sur UNE ligne (« 100 000 $ ») : on mesure toute la chaîne, espaces compris."""
+    eff = sum(0.3 if ch in " \u00a0\u202f" else 0.5 if ch in ",.1" else 1 for ch in text)
+    return min(base, int(width / (max(eff, 1) * ratio)))
+
+
 def _title_lines(titre, kw, maxc=15):
     # Typo française : espace insécable avant « : ; ! ? » pour ne jamais laisser la ponctuation seule sur une ligne
     titre = re.sub(r" ([:;!?»])", "\u00a0\\1", titre)
@@ -388,9 +394,9 @@ def build(post, cfg, photo_uri, vd=None):
             if num:
                 val, pre, suf = num
                 big = (f'<div class="display" data-in="0.3" data-d="{1.5 if first else 0.8}" data-k="count" data-to="{val}" data-pre="{render.esc(pre)}" '
-                       f'data-suf="{render.esc(suf)}" style="opacity:0;white-space:nowrap;font-size:{_fit_size([sc["chiffre"]], size_max, 800, 0.74)}px;line-height:0.9;color:{color}">0</div>')
+                       f'data-suf="{render.esc(suf)}" style="opacity:0;white-space:nowrap;font-size:{_fit_num(sc["chiffre"], size_max)}px;line-height:0.9;color:{color}">0</div>')
             elif sc.get("chiffre"):
-                big = (f'<div class="display" data-in="0.3" data-d="0.45" data-k="pop" style="opacity:0;white-space:nowrap;font-size:{_fit_size([sc["chiffre"]], size_max, 800, 0.74)}px;'
+                big = (f'<div class="display" data-in="0.3" data-d="0.45" data-k="pop" style="opacity:0;white-space:nowrap;font-size:{_fit_num(sc["chiffre"], size_max)}px;'
                        f'line-height:0.9;color:{color};transform-origin:left bottom">{render.esc(sc["chiffre"])}</div>')
             else:
                 ic = re.sub(r"<(path|rect|circle)", r'<\1 pathLength="1"', ICONS.get(sc.get("icone", ""), ICONS["eclair"]))
