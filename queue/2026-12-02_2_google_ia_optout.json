@@ -1,0 +1,20 @@
+{
+  "slug": "google_ia_optout",
+  "categorie": "VIE PRIVÉE",
+  "source_media": "BleepingComputer / The Verge",
+  "cover": {
+    "titre": "Google : tu pourras bloquer l'IA sans perdre ton historique",
+    "mot_cle": "bloquer l'IA",
+    "sous_titre": "Tous les détails en description"
+  },
+  "caption": "🔒 Google fait marche arrière sur l'entraînement de son IA.\n\nCe qu'il faut savoir\n→ Un nouveau réglage va te permettre d'empêcher Google d'utiliser ton activité pour entraîner ses IA génératives.\n→ Tu pourras le faire tout en gardant ton historique (suggestions, recherches passées).\n→ Jusqu'ici, pour dire non, il fallait couper tout l'historique des services de recherche.\n→ Sont concernés : la Recherche, Maps, Shopping, Flights, Hotels, Traduction et Actualités.\n→ L'option arrive progressivement dans le monde au cours des prochains mois et ne vaut que pour ton activité future.\n\nCe que ça change pour toi\nGarde un œil sur la page « Historique des services de recherche » de ton compte Google (myactivity.google.com). Dès que l'option apparaît, tu pourras couper l'entraînement de l'IA sans rien perdre.\n\nTu laisses les IA apprendre de tes données, ou tu dis non ? Dis-le en commentaire.\n\nSource : BleepingComputer / The Verge\n\n#tech #google #ia #vieprivée #donnéespersonnelles #confidentialité #astuce",
+  "photo": {
+    "entite": "",
+    "ambiance": "privacy smartphone search"
+  },
+  "sources": [
+    "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+    "https://gigantum.net/article/tech/ai/3a1f254c7882e8",
+    "https://news.ssbcrack.com/google-lets-users-opt-out-of-ai-training-while-keeping-search-history-on/"
+  ]
+}
