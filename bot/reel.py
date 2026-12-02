@@ -22,7 +22,12 @@ import wave
 from . import audio, render
 
 ROOT = Path(__file__).resolve().parent.parent
-VOICE_MODEL = ROOT / "models" / "fr_FR-siwis-medium.onnx"  # voix SIWIS, licence CC BY 4.0 (à créditer)
+# Voix disponibles (Piper) : nom -> (modèle, locuteur, crédit à mettre en description)
+VOIX = {
+    "siwis": ("fr_FR-siwis-medium", None, "Voix de synthèse : SIWIS (CC BY 4.0)"),
+    "pierre": ("fr_FR-upmc-medium", "pierre", "Voix de synthèse : UPMC Pierre (CC BY-SA 4.0)"),
+    "gilles": ("fr_FR-gilles-low", None, "Voix de synthèse"),  # jeu de données CC0
+}
 # Prononciation : quelques noms que la synthèse vocale lit mal
 PRONONCIATION = {"Nvidia": "Ènvidia", "SpaceX": "Spéïce X", "IA": "I.A.", "iPhone": "aïe-faune", "AWS": "A.W.S.",
                  "Google": "Gougueule", "Apple": "Apeul", "Amazon": "Amazone", "Meta": "Méta", "Siri": "Siri"}
@@ -223,9 +228,17 @@ def _say(text):
     return text.replace("%", " pour cent").replace("→", "")
 
 
-def synth(text, path):
-    subprocess.run([sys.executable, "-m", "piper", "-m", str(VOICE_MODEL), "-f", path],
-                   input=_say(text).encode("utf-8"), check=True, capture_output=True)
+def synth(text, path, voix="siwis"):
+    import json as _json
+    modele, locuteur, _ = VOIX.get(voix, VOIX["siwis"])
+    onnx = ROOT / "models" / f"{modele}.onnx"
+    cmd = [sys.executable, "-m", "piper", "-m", str(onnx), "-f", path]
+    if locuteur:
+        ids = _json.load(open(f"{onnx}.json", encoding="utf-8")).get("speaker_id_map", {})
+        cmd += ["--speaker", str(ids.get(locuteur, 0))]
+    r = subprocess.run(cmd, input=_say(text).encode("utf-8"), capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"piper : {r.stderr.decode(errors='ignore')[-400:]}")
     with wave.open(path) as w:
         return w.getnframes() / w.getframerate()
 
@@ -356,7 +369,8 @@ def make_reel(post, out_path, cfg, photo=None, voix=False):
     voices, vd = [], None
     if voix:
         lines = voice_lines(post, _scenes(post), cfg)
-        vd = [synth(t, f"{vtmp}/v{i}.wav") for i, t in enumerate(lines)]
+        nom_voix = voix if isinstance(voix, str) else "siwis"
+        vd = [synth(t, f"{vtmp}/v{i}.wav", nom_voix) for i, t in enumerate(lines)]
     body, bounds, events, mood = build(post, cfg, photo_uri, vd)
     duree = bounds[-1]
     if voix:  # la voix démarre juste après chaque transition

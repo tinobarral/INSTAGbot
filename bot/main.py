@@ -173,7 +173,7 @@ def make_reel_for(post_dir, voix=False):
         post = json.load(f)
     with tempfile.TemporaryDirectory() as tmp:
         photo = images.find_photo(post.get("photo"), tmp, cfg)
-        name = "reel_voix.mp4" if voix else "reel.mp4"
+        name = (f"reel_voix_{voix}.mp4" if isinstance(voix, str) else "reel_voix.mp4") if voix else "reel.mp4"
         out = reel.make_reel(post, os.path.join(post_dir, name), cfg, photo["path"] if photo else None, voix=voix)
     print(f"[reel] {out}")
     return out
@@ -241,7 +241,8 @@ if __name__ == "__main__":
     if cmd == "test":
         free_test()
     elif cmd == "reel":
-        make_reel_for(sys.argv[2], voix=len(sys.argv) > 3 and sys.argv[3] == "voix")
+        arg = sys.argv[3] if len(sys.argv) > 3 else ""
+        make_reel_for(sys.argv[2], voix=(arg.split(":", 1)[1] if ":" in arg else True) if arg.startswith("voix") else False)
     elif cmd == "check":
         check_instagram()
     elif cmd == "queue":

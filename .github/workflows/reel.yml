@@ -28,8 +28,11 @@ jobs:
           pip install -r requirements.txt piper-tts
           python -m playwright install --with-deps chromium
           mkdir -p models
-          for ext in onnx onnx.json; do
-            curl -fsSL -o "models/fr_FR-siwis-medium.$ext" "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.$ext" || echo "voix indisponible"
+          HF=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR
+          for v in siwis/medium/fr_FR-siwis-medium upmc/medium/fr_FR-upmc-medium gilles/low/fr_FR-gilles-low; do
+            for ext in onnx onnx.json; do
+              curl -fsSL -o "models/$(basename $v).$ext" "$HF/$v.$ext" || echo "voix indisponible : $v"
+            done
           done
           curl -fsSL -o "fonts/Archivo-Variable.ttf" "https://github.com/google/fonts/raw/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf" || echo "Archivo via Google Fonts"
       - name: Créer les vidéos
@@ -41,7 +44,11 @@ jobs:
             case "$f" in *.error.txt) continue;; esac
             d=$(basename "$f" .txt)
             mode=""
-            case "$d" in *.voix) mode="voix"; d0="${d%.voix}";; *) d0="$d";; esac
+            case "$d" in
+              *.voix-*) v="${d##*.voix-}"; mode="voix:$v"; d0="${d%.voix-*}";;
+              *.voix) mode="voix"; d0="${d%.voix}";;
+              *) d0="$d";;
+            esac
             if python -m bot.main reel "posts/$d0" $mode > "/tmp/$d.log" 2>&1; then
               git rm -q "$f"; rm -f "reels/$d.error.txt"
             else
