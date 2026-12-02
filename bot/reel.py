@@ -192,8 +192,8 @@ def _background(kind, photo_uri, a, seed):
     rnd = random.Random(seed)
     if kind == "kb" and photo_uri:
         # Image de la banque en plein écran, nette, assombrie là où se trouve le texte
-        veil = ("linear-gradient(180deg,rgba(7,20,35,.55) 0%,rgba(7,20,35,.82) 22%,rgba(7,20,35,.88) 62%,"
-                "rgba(7,20,35,.55) 85%,rgba(7,20,35,.75) 100%)")
+        veil = ("linear-gradient(180deg,rgba(7,20,35,.45) 0%,rgba(7,20,35,.72) 20%,rgba(7,20,35,.8) 60%,"
+                "rgba(7,20,35,.35) 86%,rgba(7,20,35,.6) 100%)")
         return (f'<div class="bgimg" data-bg="kb" style="background-image:url(\'{photo_uri}\');filter:saturate(0.9) brightness(0.8)"></div>'
                 f'<div class="fill" style="background:{veil}"></div>')
     if kind in ("zoom", "pan") and photo_uri:
@@ -267,7 +267,7 @@ def synth(text, path, voix="siwis"):
         return w.getnframes() / w.getframerate()
 
 
-TOP_SCENE = 2.8   # durée d'un élément du Top
+TOP_SCENE = 3.4   # durée d'un élément du Top (≈ 2 s de lecture une fois la phrase affichée)
 
 
 def _scenes(post):
@@ -382,7 +382,7 @@ def build(post, cfg, photo_uri, vd=None):
                 f'{render.esc((post.get("top") or {}).get("titre", "TOP").upper())}</div>'
                 f'<div class="display" data-in="0.08" data-d="0.35" data-k="pop" style="opacity:0;font-size:230px;line-height:0.8;color:transparent;'
                 f'-webkit-text-stroke:5px {a};transform-origin:left bottom">#{rang}</div>'
-                f'{big}{unit}{_words(sc["texte"], 0.9)}</div></div>')
+                f'{big}{unit}{_words(sc["texte"], 0.7)}</div></div>')
             continue
         if sc.get("timeline"):
             head = (f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:40px;letter-spacing:2px;color:#9FB3C8">'

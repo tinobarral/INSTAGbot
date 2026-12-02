@@ -68,15 +68,15 @@
       },
       {
         "rang": 2,
-        "chiffre": "x5",
+        "chiffre": "×5",
         "unite": "GTA 5 au 1er jour",
         "texte": "GTA 5 avait fait environ 800 M$ le jour de sa sortie",
         "photo": "gta-6/5.jpg"
       },
       {
         "rang": 1,
-        "chiffre": "3,79 Md$",
-        "unite": "de ventes en 24 h",
+        "chiffre": "3,79",
+        "unite": "milliards de $ en 24 h",
         "texte": "Le plus gros lancement de l'histoire du divertissement",
         "photo": "gta-6/1.jpg"
       }
