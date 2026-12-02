@@ -34,7 +34,8 @@ CSS = f"""
 .impact{{font-family:'Anton',sans-serif;text-transform:uppercase;color:#fff;letter-spacing:0}}
 .impact .l{{white-space:nowrap;display:block}}
 .kw{{color:transparent;background-image:url("{TEXTURE_URI}"),linear-gradient(180deg,{BLEU_CLAIR} 0%,{BLEU} 100%);
-  background-size:900px 260px,100% 100%;-webkit-background-clip:text;background-clip:text}}
+  background-size:900px 260px,100% 100%;-webkit-background-clip:text;background-clip:text;
+  padding-top:0.22em;margin-top:-0.22em}}
 .label{{font-family:'Montserrat','Archivo Black',sans-serif;font-weight:900;text-transform:uppercase;color:#fff}}
 """
 
@@ -56,6 +57,10 @@ async () => {
     const sp = C * ctx.measureText(' ').width;
     const n = words.length;
     const lw = (i, j) => { let s = 0; for (let x = i; x < j; x++) s += ww[x]; return s + sp * (j - i - 1); };
+    // accents en capitales (É, Ê…) : un peu d'air au-dessus de la ligne pour ne pas toucher la précédente
+    const txt = (i, j) => words.slice(i, j).map(w => w[0] + (w[2] || '')).join(' ').toUpperCase();
+    const gapAbove = (lines, x) => x === 0 ? 0 : (/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜŸ]/.test(txt(...lines[x])) ? 0.15 : 0)
+      + (/[,;ÇQ]/.test(txt(...lines[x - 1])) ? 0.07 : 0);
     let best = null;
     for (let L = 1; L <= Math.min(maxL, n); L++) {
       // coupe en L lignes qui minimise la ligne la plus longue
@@ -72,7 +77,7 @@ async () => {
       let sizes = lines.map(([i, j]) => Math.min(W / lw(i, j) * 100, maxS));
       const lo = Math.min(...sizes);
       sizes = sizes.map(s => Math.min(s, lo * 1.3));
-      const H = sizes.reduce((a, s) => a + s * lh, 0);
+      const H = sizes.reduce((a, s, x) => a + s * (lh + gapAbove(lines, x)), 0);
       const k = H > maxH ? maxH / H : 1;
       sizes = sizes.map(s => s * k);
       const fill = Math.min(...lines.map(([i, j], x) => Math.min(1, (lw(i, j) + (j - i - 1) * 32 * C) * sizes[x] / 100 / W)));
@@ -96,12 +101,13 @@ async () => {
         s.textContent = w[0];
         if (w[1]) s.className = 'kw';
         inner.appendChild(s);
-        if (w[2]) inner.appendChild(document.createTextNode(w[2]));
+        if (w[2]) { const s2 = document.createElement('span'); s2.textContent = w[2]; inner.appendChild(s2); }
       });
       d.appendChild(inner);
       el.appendChild(d);
       let size = best.sizes[x];
       d.style.fontSize = size + 'px';
+      d.style.marginTop = (gapAbove(best.lines, x) * size) + 'px';
       // mesure réelle, puis calage exact sur la largeur (espaces élargis si la ligne est pleine)
       let nat = inner.getBoundingClientRect().width;  // largeur visible (après resserrage)
       if (nat > W) { size = size * W / nat; d.style.fontSize = size + 'px'; nat = inner.getBoundingClientRect().width; }
