@@ -1,64 +1,120 @@
-"""Reel vertical (1080x1920, ~13 s) dans la DA Savoir Paraître, à partir d'un post.
+"""Reel vertical immersif (1080x1920) dans la DA Savoir Paraître, avec bande-son originale.
 
-Déroulé :
-  0 – 3,5 s   accroche : photo en zoom lent + titre qui apparaît ligne par ligne
-  3,5 – 11 s  3 faits clés qui s'empilent (champ "reel.points" du post)
-  11 – 13 s   fin : logo, @compte, « Tous les détails en légende »
+Montage (calé sur une musique à 120 BPM) :
+  accroche 3,5 s : photo en mouvement, titre qui « claque » ligne par ligne, mot-clé qui s'allume
+  1 scène de 3 s par info : décor animé différent (photo, orbites, grille, particules),
+                            pictogramme qui se dessine ou chiffre qui défile, texte mot à mot
+  fin 2,5 s : logo qui se trace, « Tous les détails en légende », abonne-toi
+Transitions : volet bleu Signal + whoosh. Barre de progression en haut, façon story.
 
-Rendu : une page HTML pilotée image par image (Playwright), puis encodage MP4 avec ffmpeg.
-Pas de musique : l'ajouter dans l'appli Instagram (sons tendance) si publication manuelle.
+Données : post["reel"]["scenes"] = [{"texte", "icone"?, "chiffre"?, "unite"?}, …]
+(compatible avec l'ancien post["reel"]["points"]).
 """
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
-from . import render
+from . import audio, render
 
-W, H, FPS, DUREE = 1080, 1920, 30, 13.0
+W, H, FPS = 1080, 1920, 30
+HOOK, SCENE, END = 3.5, 3.0, 2.5
+
+# Pictogrammes au trait (24x24), tracés à l'écran
+ICONS = {
+    "satellite": '<path d="M13 7L9 3 5 7l4 4"/><path d="M17 11l4 4-4 4-4-4"/><path d="M8 12l4 4 6-6-4-4z"/><path d="M16 8l3-3"/><path d="M9 21a6 6 0 0 0-6-6"/>',
+    "fusee": '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2-.1-2.8a2.1 2.1 0 0 0-2.9-.2z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+    "soleil": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "puce": '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    "calendrier": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    "bouclier": '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+    "cadenas": '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    "smartphone": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    "globe": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    "robot": '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="14" r="1.5"/>',
+    "graphique": '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M16 8h4v4"/>',
+    "euro": '<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/>',
+    "oeil": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "alerte": '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    "journal": '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
+    "manette": '<path d="M6 12h4M8 10v4"/><path d="M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',
+    "serveur": '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+    "batterie": '<rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 13v-2M5 10v4M9 10v4"/>',
+    "eclair": '<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+    "horloge": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "telechargement": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+    "code": '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+    "message": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"/>',
+}
+ICON_NAMES = sorted(ICONS)
 
 CSS = """
 .reel{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0D2239;color:#fff;font-family:'Inter',sans-serif}
-.bg{position:absolute;inset:0;background-size:cover;background-position:center 35%}
-.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,35,.55) 0%,rgba(13,34,57,.25) 30%,rgba(13,34,57,.88) 58%,#0D2239 80%)}
-.line{display:block;opacity:0;transform:translateY(40px)}
-.fact{display:flex;gap:24px;align-items:flex-start;padding:30px 32px;background:rgba(7,20,35,.72);border-left:0;border:2px solid #24405F;opacity:0;transform:translateX(-60px)}
-.num{flex-shrink:0;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:38px;padding:8px 14px;background:#071423;color:var(--a)}
-.ftxt{font-size:44px;line-height:1.25;font-weight:600}
-.end{position:absolute;inset:0;background:#0D2239;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;opacity:0;text-align:center}
+.scene{position:absolute;inset:0;opacity:0}
+.fill{position:absolute;inset:0}
+.bgimg{position:absolute;inset:-6%;background-size:cover;background-position:center 35%}
+.w{display:inline-block;opacity:0}
+.tl{display:block;opacity:0}
+.kw{display:inline-block}
+.prog{position:absolute;top:84px;left:64px;right:64px;display:flex;gap:10px;z-index:20}
+.prog div{flex:1;height:6px;background:rgba(255,255,255,.22);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fff}
+.wipe{position:absolute;top:0;bottom:0;width:140%;left:-260%;background:var(--a);z-index:30;transform:skewX(-12deg)}
+.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#9FB3C8}
 """
 
-# Animation déterministe : setT(t) place chaque élément à l'instant t (en secondes).
-JS = """
+JS = r"""
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const back = x => { x = Math.min(Math.max(x, 0), 1); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const fr = n => Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
 window.setT = (t) => {
-  const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
-  const bg = document.querySelector('.bg');
-  bg.style.transform = `scale(${1.08 + 0.10 * Math.min(t / 11, 1)})`;
-  document.querySelectorAll('.line').forEach((el, i) => {
-    const k = ease((t - 0.25 - i * 0.35) / 0.45);
-    el.style.opacity = k; el.style.transform = `translateY(${40 * (1 - k)}px)`;
+  const B = window.BOUNDS, n = B.length - 1, A = window.ACCENT;
+  let s = 0; while (s < n - 1 && t >= B[s + 1]) s++;
+  const lt = t - B[s], dur = B[s + 1] - B[s];
+  document.querySelectorAll('.scene').forEach((el, i) => el.style.opacity = i === s ? 1 : 0);
+  document.querySelectorAll('.prog i').forEach((el, i) => {
+    el.style.width = (i < s ? 100 : i > s ? 0 : 100 * Math.min(lt / dur, 1)) + '%';
   });
-  const top = document.querySelector('.titleblock');
-  const up = ease((t - 3.3) / 0.6);
-  top.style.transform = `translateY(${-560 * up}px) scale(${1 - 0.28 * up})`;
-  document.querySelectorAll('.fact').forEach((el, i) => {
-    const k = ease((t - 3.9 - i * 2.2) / 0.5);
-    el.style.opacity = k; el.style.transform = `translateX(${-60 * (1 - k)}px)`;
+  let wp = -2;
+  for (let k = 1; k < n; k++) { const d = t - B[k]; if (d > -0.25 && d < 0.25) wp = d / 0.25; }
+  document.querySelector('.wipe').style.left = (wp < -1.5 ? -260 : -170 + (wp + 1) * 140) + '%';
+  const sc = document.querySelectorAll('.scene')[s];
+  sc.querySelectorAll('[data-bg=zoom]').forEach(el => el.style.transform = `scale(${1.05 + 0.10 * lt / dur}) translateX(${-20 * lt / dur}px)`);
+  sc.querySelectorAll('[data-bg=pan]').forEach(el => el.style.transform = `scale(1.25) translateX(${60 - 120 * lt / dur}px)`);
+  sc.querySelectorAll('[data-bg=orbit]').forEach((el, i) => el.style.transform = `rotate(${(i % 2 ? -1 : 1) * (14 + i * 6) * lt}deg)`);
+  sc.querySelectorAll('[data-bg=grid]').forEach(el => el.style.backgroundPosition = `0 ${lt * 140}px`);
+  sc.querySelectorAll('.dot').forEach(el => {
+    el.style.transform = `translate(${el.dataset.vx * lt}px, ${el.dataset.vy * lt}px)`;
+    el.style.opacity = 0.25 + 0.5 * Math.abs(Math.sin(lt * 2 + +el.dataset.ph));
   });
-  const end = document.querySelector('.end');
-  const e = ease((t - 11.0) / 0.5);
-  end.style.opacity = e;
-  const dot = document.querySelector('.enddot');
-  if (dot) dot.style.transform = `scale(${0.6 + 0.4 * ease((t - 11.3) / 0.4)})`;
+  sc.querySelectorAll('.tl').forEach((el, i) => {
+    const k = ease((lt - 0.15 - i * 0.22) / 0.28);
+    el.style.opacity = k; el.style.transform = `scale(${1.25 - 0.25 * k})`; el.style.filter = `blur(${8 * (1 - k)}px)`;
+  });
+  sc.querySelectorAll('.kw').forEach(el => {
+    const on = lt >= 1.6;
+    el.style.color = on ? A : '#fff';
+    el.style.transform = `scale(${on ? 1 + 0.12 * (1 - Math.min((lt - 1.6) / 0.35, 1)) : 1})`;
+  });
+  sc.querySelectorAll('[data-in]').forEach(el => {
+    const x = (lt - +el.dataset.in) / (+el.dataset.d || 0.4), k = ease(x);
+    const kind = el.dataset.k || 'up';
+    if (kind === 'up') { el.style.opacity = k; el.style.transform = `translateY(${50 * (1 - k)}px)`; }
+    if (kind === 'pop') { el.style.opacity = k; el.style.transform = `scale(${0.4 + 0.6 * back(x)})`; }
+    if (kind === 'draw') el.querySelectorAll('path,rect,circle').forEach(p => { p.style.strokeDashoffset = 1 - k; });
+    if (kind === 'drawself') el.style.strokeDashoffset = 1 - k;
+    if (kind === 'count') { el.textContent = (el.dataset.pre || '') + fr(+el.dataset.to * k) + (el.dataset.suf || ''); el.style.opacity = Math.min(1, k * 3); }
+  });
+  sc.querySelectorAll('.words').forEach(box => box.querySelectorAll('.w').forEach((el, i) => {
+    const k = ease((lt - +box.dataset.start - i * 0.06) / 0.25);
+    el.style.opacity = k; el.style.transform = `translateY(${18 * (1 - k)}px)`;
+  }));
 };
 """
 
 
-def _page(post, cfg, photo_uri):
-    a = cfg["accent"]
-    c = post["cover"]
-    # titre découpé en lignes (~15 caractères) ; les mots du mot-clé passent en couleur Signal
-    titre, kw = c["titre"], (c.get("mot_cle") or "").strip()
+def _title_lines(titre, kw, maxc=15):
     k0 = titre.lower().find(kw.lower()) if kw else -1
     k1 = k0 + len(kw) if k0 >= 0 else -1
     words, pos = [], 0
@@ -66,42 +122,144 @@ def _page(post, cfg, photo_uri):
         i = titre.index(w, pos)
         pos = i + len(w)
         hl = k0 >= 0 and i < k1 and pos > k0
-        words.append(f'<span style="color:{a}">{render.esc(w)}</span>' if hl else render.esc(w))
-        words[-1] = (words[-1], len(w))
-    fixed, cur, n = [], [], 0
-    for html_w, ln_w in words:
-        if cur and n + 1 + ln_w > 15:
-            fixed.append(" ".join(cur))
+        words.append((f'<span class="kw">{render.esc(w)}</span>' if hl else render.esc(w), len(w)))
+    lines, cur, n = [], [], 0
+    for html_w, ln in words:
+        if cur and n + 1 + ln > maxc:
+            lines.append(" ".join(cur))
             cur, n = [], 0
         cur.append(html_w)
-        n += ln_w + (1 if n else 0)
-    fixed.append(" ".join(cur))
-    lines_html = "".join(f'<span class="line">{ln}</span>' for ln in fixed)
+        n += ln + (1 if n else 0)
+    lines.append(" ".join(cur))
+    return lines
 
-    points = (post.get("reel") or {}).get("points") or []
-    facts = "".join(
-        f'<div class="fact"><div class="num">{i:02d}</div><div class="ftxt">{render.esc(p)}</div></div>'
-        for i, p in enumerate(points[:3], 1))
-    bg = f"background-image:url('{photo_uri}')" if photo_uri else \
-        "background:radial-gradient(circle at 80% 20%,#1A3350,#0D2239 60%)"
+
+def _words(text, start):
+    ws = "".join(f'<span class="w">{render.esc(w)}</span> ' for w in text.split())
+    return f'<div class="words" data-start="{start}" style="font-size:58px;line-height:1.22;font-weight:600">{ws}</div>'
+
+
+def _parse_number(chiffre):
+    """« 1 100 milliards » -> (1100, '', ' milliards') ; « 2027 » -> None (une année ne défile pas)."""
+    m = re.match(r"^\s*([^\d]*)([\d][\d\s  ]*)(.*)$", chiffre or "")
+    if not m:
+        return None
+    raw = re.sub(r"[\s  ]", "", m.group(2))
+    if not raw.isdigit():
+        return None
+    val = int(raw)
+    if 1900 <= val <= 2100 and not m.group(3).strip():
+        return None
+    suf = m.group(3)
+    return val, m.group(1), (" " + suf.strip()) if suf.strip() and not suf.startswith((",", ".")) else suf
+
+
+def _background(kind, photo_uri, a, seed):
+    import random
+    rnd = random.Random(seed)
+    if kind in ("zoom", "pan") and photo_uri:
+        extra = "filter:saturate(0.8) brightness(0.55) blur(2px);" if kind == "pan" else ""
+        veil = ("linear-gradient(180deg,rgba(7,20,35,.6) 0%,rgba(13,34,57,.25) 28%,rgba(13,34,57,.9) 58%,#0D2239 82%)"
+                if kind == "zoom" else "linear-gradient(180deg,rgba(13,34,57,.55),rgba(13,34,57,.85))")
+        return (f'<div class="bgimg" data-bg="{kind}" style="background-image:url(\'{photo_uri}\');{extra}"></div>'
+                f'<div class="fill" style="background:{veil}"></div>')
+    if kind == "orbit":
+        rings = ""
+        for i, r in enumerate([300, 460, 620, 800]):
+            stroke = "#24405F" if i % 2 else "#1A3350"
+            cx = 50 + 40 * (1 if i % 2 else -0.75)
+            rings += (f'<svg data-bg="orbit" style="position:absolute;left:540px;top:820px;margin:-{r}px 0 0 -{r}px" '
+                      f'width="{2 * r}" height="{2 * r}" viewBox="0 0 100 100">'
+                      f'<circle cx="50" cy="50" r="40" fill="none" stroke="{stroke}" stroke-width="{0.6 - i * 0.1:.2f}" '
+                      f'stroke-dasharray="190 61" stroke-linecap="round"/>'
+                      f'<circle cx="{cx:.1f}" cy="50" r="{1.6 - i * 0.25:.2f}" fill="{a}"/></svg>')
+        return f'<div class="fill" style="background:radial-gradient(circle at 50% 43%,#1A3350,#0D2239 55%,#071423)"></div>{rings}'
+    if kind == "grid":
+        dots = "".join(
+            f'<div class="dot" data-vx="{rnd.uniform(-30, 30):.1f}" data-vy="{rnd.uniform(-60, -20):.1f}" data-ph="{rnd.uniform(0, 6):.2f}" '
+            f'style="left:{rnd.uniform(0, 1080):.0f}px;top:{rnd.uniform(200, 1800):.0f}px"></div>' for _ in range(40))
+        return ('<div class="fill" style="background:radial-gradient(ellipse at 70% 15%,rgba(61,139,255,.25),transparent 55%),#0D2239"></div>'
+                '<div class="fill" data-bg="grid" style="opacity:.55;background-image:linear-gradient(#1A3350 2px,transparent 2px),'
+                'linear-gradient(90deg,#1A3350 2px,transparent 2px);background-size:90px 90px;'
+                f'-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%,#000 70%,transparent)"></div>{dots}')
+    return '<div class="fill" style="background:radial-gradient(circle at 80% 20%,#1A3350,#0D2239 60%)"></div>'
+
+
+def _scenes(post):
+    r = post.get("reel") or {}
+    scenes = r.get("scenes") or [{"texte": p} for p in r.get("points", [])]
+    return [s for s in scenes if s.get("texte")][:3]
+
+
+def build(post, cfg, photo_uri):
+    a = cfg["accent"]
+    c = post["cover"]
+    scenes = _scenes(post)
+    bounds = [0, HOOK] + [HOOK + SCENE * (i + 1) for i in range(len(scenes))]
+    bounds.append(bounds[-1] + END)
+
     tag = render.esc(post.get("categorie", "").upper())
-    return f'''<div class="reel" style="--a:{a}">
-<div class="bg" style="{bg}"></div><div class="veil"></div>
-<div style="position:absolute;top:150px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between">
-  <div style="display:flex;align-items:center;gap:18px">{render.logo(76)}<div class="mono" style="font-weight:700;font-size:30px">{render.esc(cfg["handle"])}</div></div>
-  <div class="mono" style="font-weight:700;font-size:28px;letter-spacing:2px;padding:10px 18px;background:#071423;border:2px solid {a};color:{a}">{tag}</div>
-</div>
-<div class="titleblock" style="position:absolute;left:64px;right:64px;top:880px;transform-origin:left top">
-  <div class="display" style="font-size:132px;line-height:0.95">{lines_html}</div>
-</div>
-<div style="position:absolute;left:64px;right:64px;top:780px;display:flex;flex-direction:column;gap:28px">{facts}</div>
-<div class="end">
-  {render.logo(220, bg="#071423", dot=a, sw=4.6).replace('<circle cx="64.1"', '<circle class="enddot" style="transform-origin:64px 64px" cx="64.1"')}
-  <div class="display" style="font-size:96px;line-height:0.95;padding:0 80px">TOUS LES DÉTAILS<br><span style="color:{a}">EN LÉGENDE</span></div>
-  <div class="mono" style="font-weight:700;font-size:38px">{render.esc(cfg["handle"])}</div>
-  <div style="font-size:34px;color:#9FB3C8">Abonne-toi pour l'actu tech, sans le bruit</div>
-</div>
-</div>'''
+    hud = (f'<div style="position:absolute;top:120px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between;z-index:20">'
+           f'<div style="display:flex;align-items:center;gap:18px">{render.logo(72)}<div class="mono" style="font-weight:700;font-size:30px;text-shadow:0 2px 10px rgba(0,0,0,.5)">{render.esc(cfg["handle"])}</div></div>'
+           f'<div class="mono" style="font-weight:700;font-size:28px;letter-spacing:2px;padding:10px 18px;background:#071423;border:2px solid {a};color:{a}">{tag}</div></div>')
+    prog = '<div class="prog">' + "".join("<div><i></i></div>" for _ in range(len(bounds) - 1)) + "</div>"
+
+    # 1) accroche
+    lines = _title_lines(c["titre"], c.get("mot_cle", ""))
+    tl = "".join(f'<span class="tl" style="transform-origin:left center">{ln}</span>' for ln in lines)
+    out = [f'<div class="scene">{_background("zoom" if photo_uri else "grid", photo_uri, a, 1)}'
+           f'<div style="position:absolute;left:64px;right:64px;top:{1180 - 70 * len(lines)}px">'
+           f'<div class="display" style="font-size:136px;line-height:0.95">{tl}</div>'
+           f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
+           f'{render.esc(post.get("source_media", "").upper())} · {len(scenes)} INFOS ↓</div></div></div>']
+
+    # 2) une scène par info, décor différent à chaque fois
+    kinds = ["pan", "orbit", "grid"] if photo_uri else ["orbit", "grid", "orbit"]
+    for i, sc in enumerate(scenes):
+        if sc.get("chiffre"):
+            num = _parse_number(sc["chiffre"])
+            if num:
+                val, pre, suf = num
+                big = (f'<div class="display" data-in="0.25" data-d="0.9" data-k="count" data-to="{val}" data-pre="{render.esc(pre)}" '
+                       f'data-suf="{render.esc(suf)}" style="opacity:0;font-size:200px;line-height:0.9;color:{a}">0</div>')
+            else:
+                big = (f'<div class="display" data-in="0.25" data-d="0.45" data-k="pop" style="opacity:0;font-size:200px;line-height:0.9;'
+                       f'color:{a};transform-origin:left bottom">{render.esc(sc["chiffre"])}</div>')
+            unit = (f'<div class="mono" data-in="0.7" data-d="0.4" style="opacity:0;margin-top:-20px;font-weight:700;font-size:40px;'
+                    f'letter-spacing:2px;color:#9FB3C8">{render.esc(sc.get("unite", "").upper())}</div>') if sc.get("unite") else ""
+            visual = big + unit
+        else:
+            ic = re.sub(r"<(path|rect|circle)", r'<\1 pathLength="1"', ICONS.get(sc.get("icone", ""), ICONS["eclair"]))
+            visual = (f'<div data-in="0.1" data-d="0.4" data-k="pop" style="opacity:0;width:230px;height:230px;border-radius:50%;background:#071423;'
+                      f'border:3px solid #24405F;display:flex;align-items:center;justify-content:center">'
+                      f'<svg data-in="0.25" data-d="0.8" data-k="draw" width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="{a}" '
+                      f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1">{ic}</svg></div>')
+        out.append(f'<div class="scene">{_background(kinds[i % 3], photo_uri, a, i + 2)}'
+                   f'<div style="position:absolute;left:64px;right:64px;top:520px;display:flex;flex-direction:column;gap:44px">'
+                   f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:44px;align-self:flex-start;'
+                   f'padding:12px 20px;background:#071423;color:{a}">{i + 1:02d}</div>'
+                   f'{visual}{_words(sc["texte"], 0.55)}</div></div>')
+
+    # 3) fin
+    arc = ('<svg width="260" height="260" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" fill="#071423" stroke="#24405F" stroke-width="1.5"/>'
+           '<path data-in="0.1" data-d="0.7" data-k="drawself" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1" '
+           'd="M55.2 69.3A20 20 0 1 1 69.3 55.2" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>'
+           f'<circle data-in="0.75" data-d="0.35" data-k="pop" style="opacity:0;transform-box:fill-box;transform-origin:center" cx="64.1" cy="64.1" r="6.5" fill="{a}"/></svg>')
+    out.append(f'<div class="scene">{_background("orbit", None, a, 9)}'
+               f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center;padding:0 80px">'
+               f'{arc}<div class="display" data-in="0.5" style="opacity:0;font-size:104px;line-height:0.95">TOUS LES DÉTAILS<br><span style="color:{a}">EN LÉGENDE</span></div>'
+               f'<div class="mono" data-in="0.8" style="opacity:0;font-weight:700;font-size:40px">{render.esc(cfg["handle"])}</div>'
+               f'<div data-in="1.0" style="opacity:0;font-size:36px;font-weight:600;padding:22px 40px;background:{a};color:#071423">'
+               f'Abonne-toi pour l\'actu tech, sans le bruit</div></div></div>')
+
+    html = (f'<div class="reel" style="--a:{a}">{"".join(out)}{hud}{prog}<div class="wipe"></div></div>'
+            f'<script>window.BOUNDS={bounds};window.ACCENT="{a}";</script>')
+
+    events = [(0.0, "impact")] + [(0.15 + i * 0.22, "tick") for i in range(len(lines))] + [(1.6, "impact")]
+    for b in bounds[1:-1]:
+        events += [(b, "whoosh"), (b + 0.12, "pop")]
+    events += [(bounds[-2] + 0.85, "chime")]
+    return html, bounds[-1], events
 
 
 def make_reel(post, out_path, cfg, photo=None):
@@ -109,8 +267,9 @@ def make_reel(post, out_path, cfg, photo=None):
 
     link, fonts = render.font_css()
     photo_uri = Path(photo).resolve().as_uri() if photo else None
+    body, duree, events = build(post, cfg, photo_uri)
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{link}<style>{fonts}{render.BASE_CSS}{CSS}</style>'
-            f'</head><body>{_page(post, cfg, photo_uri)}<script>{JS}</script></body></html>')
+            f'</head><body>{body}<script>{JS}</script></body></html>')
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         f = Path(tmp) / "reel.html"
         f.write_text(html, encoding="utf-8")
@@ -118,16 +277,15 @@ def make_reel(post, out_path, cfg, photo=None):
         pg = browser.new_page(viewport={"width": W, "height": H})
         pg.goto(f.as_uri(), wait_until="load")
         pg.evaluate("async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete || new Promise(r => i.onload = i.onerror = r))); }")
-        n = int(DUREE * FPS)
-        for i in range(n):
+        for i in range(int(duree * FPS)):
             pg.evaluate(f"setT({i / FPS})")
             pg.locator(".reel").screenshot(path=f"{tmp}/f_{i:04d}.jpg", type="jpeg", quality=90)
         browser.close()
+        wav = audio.make_audio(f"{tmp}/son.wav", duree, events)
         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
         subprocess.run([
-            "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f_%04d.jpg",
-            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+            "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f_%04d.jpg", "-i", wav,
             "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out_path,
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out_path,
         ], check=True)
     return out_path

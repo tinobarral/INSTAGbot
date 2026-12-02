@@ -1,0 +1,176 @@
+"""Bande-son originale des Reels, générée par le code (aucun droit d'auteur tiers).
+
+Une boucle électro/tech à 120 BPM (kick, charleston, basse, nappe, arpège) + bruitages
+calés sur le montage : impact d'ouverture, « tic » sur les lignes de titre, impact sur
+le mot-clé, whoosh aux transitions, « pop » à chaque info, carillon final.
+"""
+import wave
+
+import numpy as np
+from scipy.signal import butter, lfilter
+
+SR = 44100
+BPM = 120
+BEAT = 60 / BPM
+
+
+def _t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def _env(n, a=0.005, r=0.2):
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4))
+    return e
+
+
+def _lp(x, f):
+    b, a = butter(2, min(f / (SR / 2), 0.99), "low")
+    return lfilter(b, a, x)
+
+
+def _hp(x, f):
+    b, a = butter(2, min(f / (SR / 2), 0.99), "high")
+    return lfilter(b, a, x)
+
+
+def _bp(x, lo, hi):
+    b, a = butter(2, [lo / (SR / 2), min(hi / (SR / 2), 0.99)], "band")
+    return lfilter(b, a, x)
+
+
+def _add(buf, sig, at, gain=1.0):
+    i = int(at * SR)
+    if i >= len(buf):
+        return
+    j = min(len(buf), i + len(sig))
+    buf[i:j] += sig[: j - i] * gain
+
+
+def _note(n):  # numéro MIDI -> Hz
+    return 440 * 2 ** ((n - 69) / 12)
+
+
+def kick():
+    t = _t(0.35)
+    f = 45 + 110 * np.exp(-t * 28)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t * 9) + 0.15 * np.sin(ph * 2) * np.exp(-t * 30)
+
+
+def hat(rng):
+    n = rng.standard_normal(int(0.05 * SR))
+    return _hp(n, 7000) * _env(len(n), 0.001, 0.015)
+
+
+def pluck(freq, d=0.25):
+    t = _t(d)
+    s = np.sin(2 * np.pi * freq * t) + 0.35 * np.sin(4 * np.pi * freq * t) + 0.12 * np.sin(6 * np.pi * freq * t)
+    return s * _env(len(t), 0.002, 0.09)
+
+
+def saw(freq, d):
+    t = _t(d)
+    return 2 * ((t * freq) % 1) - 1
+
+
+def bass(freq, d):
+    s = _lp(saw(freq, d) + 0.5 * np.sin(2 * np.pi * freq / 2 * _t(d)), 600)
+    return s * _env(len(s), 0.005, d * 0.7)
+
+
+def pad(freqs, d):
+    s = sum(_lp(saw(f, d) + saw(f * 1.006, d), 1400) for f in freqs) / len(freqs)
+    t = _t(d)
+    return s * np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.3)
+
+
+def whoosh(rng, d=0.45, up=True):
+    n = rng.standard_normal(int(d * SR))
+    out = np.zeros_like(n)
+    steps = 12
+    seg = len(n) // steps
+    for k in range(steps):  # balayage de filtre passe-bande
+        f = 400 + 4600 * (k / steps) if up else 5000 - 4500 * (k / steps)
+        part = _bp(n[k * seg:(k + 1) * seg], max(f * 0.6, 80), f * 1.4)
+        out[k * seg:(k + 1) * seg] = part
+    t = np.arange(len(n)) / len(n)
+    return out * np.sin(np.pi * t) ** 1.5
+
+
+def impact(rng):
+    t = _t(0.9)
+    low = np.sin(2 * np.pi * (38 + 60 * np.exp(-t * 12)) * t) * np.exp(-t * 4)
+    noise = _lp(rng.standard_normal(len(t)), 1800) * np.exp(-t * 14)
+    return low * 0.9 + noise * 0.5
+
+
+def tick():
+    t = _t(0.06)
+    return np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 90)
+
+
+def pop():
+    t = _t(0.12)
+    f = 900 - 500 * t / 0.12
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 35)
+
+
+def make_audio(path, duree, events, seed=7):
+    """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime."""
+    rng = np.random.default_rng(seed)
+    n = int(duree * SR)
+    music = np.zeros(n)
+    sfx = np.zeros(n)
+
+    # Grille d'accords (la mineur) : Am - F - C - G, une mesure (4 temps) chacun
+    prog = [(57, [69, 72, 76]), (53, [69, 72, 77]), (48, [67, 72, 76]), (55, [67, 71, 74])]
+    bar = 4 * BEAT
+    nb_bars = int(np.ceil(duree / bar))
+    k_sig, h_sig = kick(), None
+    for b in range(nb_bars):
+        root, chord = prog[b % 4]
+        t0 = b * bar
+        _add(music, pad([_note(x - 12) for x in chord], bar + 0.3), t0, 0.16)
+        for beat in range(4):
+            tb = t0 + beat * BEAT
+            if b > 0 or beat >= 2:  # entrée progressive du kick
+                _add(music, k_sig, tb, 0.55)
+            _add(music, bass(_note(root - 12), BEAT * 0.9), tb + BEAT / 2, 0.32)
+            _add(music, hat(rng), tb + BEAT / 2, 0.18)
+            for s16 in range(4):  # arpège en doubles croches
+                note = chord[(beat * 4 + s16) % 3] + (12 if (beat + s16) % 4 == 3 else 0)
+                _add(music, pluck(_note(note)), tb + s16 * BEAT / 4, 0.07)
+
+    for at, kind in events:
+        if kind == "impact":
+            _add(sfx, impact(rng), at, 0.55)
+        elif kind == "tick":
+            _add(sfx, tick(), at, 0.25)
+        elif kind == "whoosh":
+            _add(sfx, whoosh(rng), max(at - 0.3, 0), 0.5)
+        elif kind == "pop":
+            _add(sfx, pop(), at, 0.35)
+        elif kind == "chime":
+            for i, m in enumerate([69, 76, 81]):
+                _add(sfx, pluck(_note(m), 1.2), at + i * 0.07, 0.22)
+
+    # fondu de fin + mixage + limiteur doux
+    fade = np.ones(n)
+    fl = int(1.2 * SR)
+    fade[-fl:] = np.linspace(1, 0, fl)
+    mix = music * fade + sfx
+    mix = np.tanh(mix * 1.4) / np.tanh(1.4)
+    mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
+    # léger élargissement stéréo : retard de quelques ms sur un canal pour la musique
+    d = int(0.012 * SR)
+    left = mix
+    right = np.concatenate([np.zeros(d), mix[:-d]]) * 0.5 + mix * 0.5
+    stereo = np.stack([left, right], axis=1)
+    data = (stereo * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(data.tobytes())
+    return path

@@ -61,8 +61,8 @@ COMMON_RULES = """- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉ
   COPIÉ EXACTEMENT du titre, mis en couleur (le chiffre ou le mot choc) ; "sous_titre" = ce que ça change pour
   le lecteur, 55 caractères max.
 - Si un fait n'apparaît que dans une source ou si les sources divergent, formule prudemment ou omets-le.
-- Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a une personne publique, un produit,
-  un lieu ou une organisation identifiable (sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
+- Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a un produit, un lieu ou un objet
+  identifiable en lien direct avec le sujet (jamais une personne, jamais un logo ; sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
   d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo."""
 
 POST_CAPTION_RULES = """- "caption" : la description contient TOUTE l'info (le visuel n'a que le titre). Structure, avec des lignes vides
