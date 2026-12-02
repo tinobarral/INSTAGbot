@@ -54,5 +54,15 @@
       "https://www.pymnts.com/news/artificial-intelligence/2026/apple-strikes-deals-with-over-25-news-publishers-to-feed-siri-ai/",
       "https://www.technology.org/2026/12/01/apple-siri-ai-news-publishers-ap-bbc-cnn-partnerships/"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "dir": "2026-12-02_amazon_ergo",
+    "sources": [
+      "https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips",
+      "https://thenewstack.io/aws-ergo-model/",
+      "https://www.anews.com.tr/world/2026/12/01/amazon-unveils-open-weight-ergo-ai-model-faster-inference-chip",
+      "https://www.how2shout.com/news/amazon-ergo-launched-a-free-open-weight-coding-model-built-for-ai-agents.html"
+    ]
   }
 ]
