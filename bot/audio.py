@@ -136,6 +136,25 @@ def roll(rng, d=1.5):
     return out
 
 
+def swell(rng, d=1.1):
+    """Souffle d'air qui monte puis retombe : transition douce entre deux étapes."""
+    n = int(d * SR)
+    x = _bp(rng.standard_normal(n), 300, 5000)
+    t = np.arange(n) / n
+    env = np.sin(np.pi * t) ** 2
+    return _lp(x * env, 2500) * 0.9
+
+
+def boom(rng, d=2.2):
+    """Grave cinématographique (sous-basse qui descend + souffle) : le plan large."""
+    tt = _t(d)
+    f = 62 * np.exp(-tt * 0.6) + 30
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    sub = np.sin(ph) * np.exp(-tt * 1.4)
+    air = _lp(rng.standard_normal(len(tt)), 900) * np.exp(-tt * 2.0) * 0.25
+    return sub + air
+
+
 def tick():
     t = _t(0.06)
     return np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 90)
@@ -180,7 +199,25 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
             _add(music, bass(_note(root - 12), bar * 0.9), t0, 0.12)
             for beat in range(4):
                 _add(music, pluck(_note(chord[beat % 3]), 0.9), t0 + beat * BEAT, 0.08)
-    for b in (range(nb_bars) if mood != "sobre" else []):
+    if mood == "motion":  # plan-séquence : nappe, basse pulsée, percussions qui entrent peu à peu
+        for b in range(nb_bars):
+            root, chord = prog[b % 4]
+            t0 = b * bar
+            _add(music, pad([_note(x - 12) for x in chord] + [_note(chord[0])], bar + 0.5), t0, 0.2)
+            for e8 in range(8):
+                tb = t0 + e8 * BEAT / 2
+                _add(music, bass(_note(root - 12), BEAT * 0.42), tb, 0.26 if e8 % 2 == 0 else 0.17)
+                if b >= 1:
+                    _add(music, hat(rng), tb + BEAT / 4, 0.08)
+            if b >= 2:
+                for beat in (0, 2):
+                    _add(music, k_sig, t0 + beat * BEAT, 0.42)
+            for beat in range(4):
+                _add(music, pluck(_note(chord[(b + beat) % 3] + 12), 0.6), t0 + beat * BEAT + BEAT / 2, 0.05)
+        lo = _lp(music, 700)
+        w = np.clip(np.arange(n) / SR / 6.0, 0, 1)   # le filtre s'ouvre sur les 6 premières secondes
+        music = lo * (1 - w) + music * w
+    for b in (range(nb_bars) if mood not in ("sobre", "motion") else []):
         root, chord = prog[b % 4]
         t0 = b * bar
         _add(music, pad([_note(x - 12) for x in chord], bar + 0.3), t0, 0.16)
@@ -212,6 +249,10 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
             _add(sfx, impact(rng), at, 0.8)
             for i, m in enumerate([69, 73, 76, 81]):
                 _add(sfx, pluck(_note(m), 1.4), at + 0.05 + i * 0.06, 0.2)
+        elif kind == "swell":
+            _add(sfx, swell(rng), max(at - 0.5, 0), 0.16)
+        elif kind == "boom":
+            _add(sfx, boom(rng), at, 0.55)
         elif kind == "chime":
             for i, m in enumerate([69, 76, 81]):
                 _add(sfx, pluck(_note(m), 1.2), at + i * 0.07, 0.22)
