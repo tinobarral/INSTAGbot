@@ -82,5 +82,14 @@
       "https://www.pymnts.com/news/artificial-intelligence/2026/apple-strikes-deals-with-over-25-news-publishers-to-feed-siri-ai/",
       "https://www.technology.org/2026/12/01/apple-siri-ai-news-publishers-ap-bbc-cnn-partnerships/"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "dir": "2026-12-02_google_ia_optout",
+    "sources": [
+      "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+      "https://gigantum.net/article/tech/ai/3a1f254c7882e8",
+      "https://news.ssbcrack.com/google-lets-users-opt-out-of-ai-training-while-keeping-search-history-on/"
+    ]
   }
 ]
