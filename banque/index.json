@@ -560,5 +560,30 @@
    "Take-Two",
    "Vice City"
   ]
+ },
+ {
+  "slug": "supercars",
+  "nom": "Supercars",
+  "role": "Thème : voitures réelles (dont celles qui ont inspiré les voitures de GTA 6)",
+  "images": [
+   "1.jpg",
+   "10.jpg",
+   "3.jpg",
+   "4.jpg",
+   "5.jpg",
+   "6.jpg",
+   "7.jpg",
+   "8.jpg",
+   "9.jpg"
+  ],
+  "noms": [],
+  "alias": [
+   "Bugatti",
+   "Lamborghini",
+   "Ferrari",
+   "McLaren",
+   "Porsche",
+   "Pininfarina"
+  ]
  }
 ]
