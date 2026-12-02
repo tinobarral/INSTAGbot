@@ -171,8 +171,17 @@ def check_instagram():
             js = {"raw": r.text[:200]}
         return r.status_code, js
 
+    raw = os.environ.get("IG_ACCESS_TOKEN", "")
+    res["jeton_diagnostic"] = {
+        "longueur": len(token),
+        "debut": token[:3],  # IGA = jeton Instagram, EAA = jeton Facebook
+        "espaces_ou_retours_a_la_ligne": raw != raw.strip() or any(c.isspace() for c in token),
+        "guillemets": token[:1] in "\"'" if token else False,
+    }
     if token:
         res["me"] = get("me", "user_id,username,account_type,media_count")
+        r = requests.get("https://graph.facebook.com/v21.0/me", params={"fields": "id,name", "access_token": token}, timeout=30)
+        res["test_jeton_facebook"] = [r.status_code, (r.json().get("error") or {}).get("message", "OK : jeton Facebook valide")]
         if uid:
             res["compte_IG_USER_ID"] = get(uid, "username,account_type")
             res["limite_publication"] = get(f"{uid}/content_publishing_limit", "quota_usage,config")
