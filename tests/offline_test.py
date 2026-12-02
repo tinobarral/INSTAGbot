@@ -80,7 +80,7 @@ def fake_get(url, params=None, headers=None, timeout=None):
         }}})
     if url == "https://up/thumb.jpg":
         return R(content=PHOTO)
-    if "graph.facebook.com" in url:
+    if "graph.facebook.com" in url or "graph.instagram.com" in url:
         return R(js={"status_code": "FINISHED"})
     return R(status=404, text="not found")
 
@@ -111,6 +111,7 @@ def run(fmt):
     backup = open(hist, encoding="utf-8").read() if os.path.exists(hist) else None
     if backup is not None:
         os.remove(hist)
+    out = None
     try:
         with mock.patch("requests.get", fake_get), mock.patch("requests.post", fake_post), \
                 mock.patch.object(main, "load_cfg", lambda: cfg):
@@ -124,7 +125,7 @@ def run(fmt):
         assert post["caption_final"].rstrip().split("\n")[-1].startswith("#"), "hashtags pas en dernier"
         assert "https://ex.fr/old" not in post["sources"]
         assert not any("logo" in c[1] for c in calls if c[0] == "GET"), "logo téléchargé !"
-        pub = [c for c in calls if c[0] == "POST" and "graph.facebook" in c[1]]
+        pub = [c for c in calls if c[0] == "POST" and ("graph.facebook" in c[1] or "graph.instagram" in c[1])]
         assert len(pub) == (2 if fmt == "post" else n + 2), pub
         assert pub[0][2]["image_url"] == f"https://raw.githubusercontent.com/moi/techflash-bot/main/posts/{os.path.basename(out)}/slide_1.jpg"
         if fmt == "post":
@@ -132,9 +133,10 @@ def run(fmt):
         dest = f"/tmp/test_{fmt}"
         shutil.rmtree(dest, ignore_errors=True)
         shutil.copytree(out, dest)
-        shutil.rmtree(out)
         print(f"OK : format {fmt}")
     finally:
+        if out and os.path.isdir(out):
+            shutil.rmtree(out)
         if os.path.exists(hist):
             os.remove(hist)
         if backup is not None:  # on remet l'historique réel
