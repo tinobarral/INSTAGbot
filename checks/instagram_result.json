@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02T10:52:04.827872+00:00",
+  "date": "2026-12-02T10:52:35.373512+00:00",
   "api": "https://graph.facebook.com/v21.0",
   "secret_IG_USER_ID": true,
   "secret_IG_ACCESS_TOKEN": true,
@@ -43,6 +43,13 @@
       ]
     }
   ],
+  "pages_et_comptes_instagram": [
+    200,
+    {
+      "data": []
+    }
+  ],
+  "depot_public": true,
   "validite_jeton": {
     "type": "USER",
     "expire_le": "2027-01-31T10:49:32+00:00",
@@ -57,7 +64,7 @@
         "code": 100,
         "type": "GraphMethodException",
         "error_subcode": 33,
-        "fbtrace_id": "AMcbNyuYkmEFyOTnYAJlCmu"
+        "fbtrace_id": "AGM12kODqy1ZOC--52gEimv"
       }
     }
   ],
@@ -69,7 +76,7 @@
         "code": 100,
         "type": "GraphMethodException",
         "error_subcode": 33,
-        "fbtrace_id": "A3b-BIxX9WeEQVpzLns2snk"
+        "fbtrace_id": "AF9WsvXZM-A778LFo3p7uHp"
       }
     }
   ]
