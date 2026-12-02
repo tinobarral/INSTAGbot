@@ -136,7 +136,7 @@ def publish(post_dir, reel=False):
     repo = os.environ["GITHUB_REPOSITORY"]
     branch = os.environ.get("GITHUB_REF_NAME", "main")
     rel = os.path.relpath(post_dir, ROOT).replace(os.sep, "/")
-    urls = [f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/{name}" for name in post["slides_files"]]
+    urls = [f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/{name}" for name in post.get("slides_files", [])]
     args = (post["caption_final"], os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_base"])
     if reel:
         video = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/reel.mp4"
