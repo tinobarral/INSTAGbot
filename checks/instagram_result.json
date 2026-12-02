@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02T10:34:34.083984+00:00",
+  "api": "https://graph.instagram.com/v21.0",
+  "secret_IG_USER_ID": true,
+  "secret_IG_ACCESS_TOKEN": true,
+  "me": [
+    400,
+    {
+      "error": {
+        "message": "Invalid OAuth access token - Cannot parse access token",
+        "type": "OAuthException",
+        "code": 190,
+        "fbtrace_id": "A-s5TgW33TdDcKFBp86fBlJ"
+      }
+    }
+  ],
+  "compte_IG_USER_ID": [
+    400,
+    {
+      "error": {
+        "message": "Invalid OAuth access token - Cannot parse access token",
+        "type": "OAuthException",
+        "code": 190,
+        "fbtrace_id": "ACWFrqZYtiQsT5ChDtZDlRL"
+      }
+    }
+  ],
+  "limite_publication": [
+    400,
+    {
+      "error": {
+        "message": "Invalid OAuth access token - Cannot parse access token",
+        "type": "OAuthException",
+        "code": 190,
+        "fbtrace_id": "AKfq5-T_Ij2Yppwm_ArZugk"
+      }
+    }
+  ]
+}
