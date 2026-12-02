@@ -116,7 +116,7 @@ def pop():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 35)
 
 
-def make_audio(path, duree, events, seed=7):
+def make_audio(path, duree, events, seed=7, mood="tech"):
     """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime."""
     rng = np.random.default_rng(seed)
     n = int(duree * SR)
@@ -127,8 +127,17 @@ def make_audio(path, duree, events, seed=7):
     prog = [(57, [69, 72, 76]), (53, [69, 72, 77]), (48, [67, 72, 76]), (55, [67, 71, 74])]
     bar = 4 * BEAT
     nb_bars = int(np.ceil(duree / bar))
-    k_sig, h_sig = kick(), None
-    for b in range(nb_bars):
+    k_sig = kick()
+    if mood == "sobre":  # nappe + piano doux, sans percussion
+        prog = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (52, [64, 68, 71])]
+        for b in range(nb_bars):
+            root, chord = prog[b % 4]
+            t0 = b * bar
+            _add(music, pad([_note(x - 12) for x in chord], bar + 0.4), t0, 0.22)
+            _add(music, bass(_note(root - 12), bar * 0.9), t0, 0.12)
+            for beat in range(4):
+                _add(music, pluck(_note(chord[beat % 3]), 0.9), t0 + beat * BEAT, 0.08)
+    for b in (range(nb_bars) if mood != "sobre" else []):
         root, chord = prog[b % 4]
         t0 = b * bar
         _add(music, pad([_note(x - 12) for x in chord], bar + 0.3), t0, 0.16)
@@ -151,6 +160,8 @@ def make_audio(path, duree, events, seed=7):
             _add(sfx, whoosh(rng), max(at - 0.3, 0), 0.22)
         elif kind == "pop":
             _add(sfx, pop(), at, 0.35)
+        elif kind == "softpop":
+            _add(sfx, pluck(_note(81), 0.5), at, 0.10)
         elif kind == "chime":
             for i, m in enumerate([69, 76, 81]):
                 _add(sfx, pluck(_note(m), 1.2), at + i * 0.07, 0.22)

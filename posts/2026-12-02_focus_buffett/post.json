@@ -1,0 +1,67 @@
+{
+  "format": "focus",
+  "ton": "sobre",
+  "slug": "focus_buffett",
+  "categorie": "FINANCE",
+  "source_media": "Reuters / Bloomberg / ABC News",
+  "cover": {
+    "titre": "Warren Buffett est mort à 96 ans",
+    "mot_cle": "96 ans",
+    "sous_titre": "Tous les détails en description"
+  },
+  "focus": {
+    "nom": "Warren Buffett",
+    "surtitre": "Hommage · 1930 – 2026",
+    "sous_titre": "L'Oracle d'Omaha est mort à 96 ans"
+  },
+  "reel": {
+    "scenes": [
+      {
+        "chiffre": "11 ans",
+        "unite": "son premier achat d'actions, en 1942",
+        "texte": "Il place en Bourse ses économies d'enfant"
+      },
+      {
+        "texte": "Son parcours",
+        "timeline": [
+          {
+            "annee": "1965",
+            "texte": "Prend le contrôle de Berkshire Hathaway, une usine textile en difficulté"
+          },
+          {
+            "annee": "1970",
+            "texte": "Devient président du groupe"
+          },
+          {
+            "annee": "2026",
+            "texte": "Passe la main à Greg Abel, puis à son fils Howard"
+          }
+        ]
+      },
+      {
+        "chiffre": "1 100",
+        "unite": "milliards de dollars",
+        "texte": "La valeur de Berkshire aujourd'hui"
+      },
+      {
+        "chiffre": "20 %",
+        "unite": "par an en moyenne",
+        "texte": "Le rendement de Berkshire sous sa direction"
+      }
+    ]
+  },
+  "caption": "🕊️ Warren Buffett est mort à 96 ans.\n\nCe qu'il faut savoir\n→ Berkshire Hathaway a annoncé sa disparition le 1er décembre : il est « parti paisiblement ».\n→ Surnommé « l'Oracle d'Omaha », il a acheté ses premières actions en 1942, à 11 ans.\n→ En 1965, il prend le contrôle de Berkshire Hathaway, une usine textile en difficulté, qu'il transforme en conglomérat valant plus de 1 000 milliards de dollars.\n→ Sous sa direction, Berkshire a affiché un rendement moyen d'environ 20 % par an.\n→ Il avait passé la main à Greg Abel début 2026, puis quitté la présidence en septembre, 74 jours avant sa mort.\n\nCe qu'il laisse\nUne méthode, investir sur le long terme dans des entreprises solides et sous-évaluées, qui a inspiré des générations d'investisseurs. Et une fortune estimée à plus de 150 milliards de dollars, que ses trois enfants devront reverser à des fondations familiales d'ici 2034.\n\nQuelle leçon de Buffett retiens-tu ? Dis-le en commentaire.\n\nSource : Reuters / Bloomberg / ABC News\n\n#warrenbuffett #bourse #investissement #finance #hommage",
+  "photo": {
+    "entite": "Omaha skyline",
+    "ambiance": "stock market"
+  },
+  "sources": [
+    "https://www.investing.com/news/stock-market-news/berkshire-hathaway-says-warren-buffett-has-passed-away-5059969",
+    "https://www.bloomberg.com/news/articles/2026-12-01/warren-buffett-oracle-to-generations-of-investors-dies-at-96",
+    "https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758",
+    "https://www.aljazeera.com/news/2026/12/2/what-happens-to-warren-buffetts-160bn-fortune-after-his-death",
+    "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-passes-just-74-002244443.html",
+    "https://www.nbcnews.com/news/amp/rcna251590"
+  ],
+  "caption_final": "🕊️ Warren Buffett est mort à 96 ans.\n\nCe qu'il faut savoir\n→ Berkshire Hathaway a annoncé sa disparition le 1er décembre : il est « parti paisiblement ».\n→ Surnommé « l'Oracle d'Omaha », il a acheté ses premières actions en 1942, à 11 ans.\n→ En 1965, il prend le contrôle de Berkshire Hathaway, une usine textile en difficulté, qu'il transforme en conglomérat valant plus de 1 000 milliards de dollars.\n→ Sous sa direction, Berkshire a affiché un rendement moyen d'environ 20 % par an.\n→ Il avait passé la main à Greg Abel début 2026, puis quitté la présidence en septembre, 74 jours avant sa mort.\n\nCe qu'il laisse\nUne méthode, investir sur le long terme dans des entreprises solides et sous-évaluées, qui a inspiré des générations d'investisseurs. Et une fortune estimée à plus de 150 milliards de dollars, que ses trois enfants devront reverser à des fondations familiales d'ici 2034.\n\nQuelle leçon de Buffett retiens-tu ? Dis-le en commentaire.\n\nSource : Reuters / Bloomberg / ABC News\n\n#warrenbuffett #bourse #investissement #finance #hommage"
+}

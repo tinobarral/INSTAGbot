@@ -104,6 +104,7 @@ window.setT = (t) => {
     if (kind === 'pop') { el.style.opacity = k; el.style.transform = `scale(${0.4 + 0.6 * back(x)})`; }
     if (kind === 'draw') el.querySelectorAll('path,rect,circle').forEach(p => { p.style.strokeDashoffset = 1 - k; });
     if (kind === 'drawself') el.style.strokeDashoffset = 1 - k;
+    if (kind === 'grow') el.style.height = (k * (el.parentElement.offsetHeight - 40)) + 'px';
     if (kind === 'count') { el.textContent = (el.dataset.pre || '') + fr(+el.dataset.to * k) + (el.dataset.suf || ''); el.style.opacity = Math.min(1, k * 3); }
   });
   sc.querySelectorAll('.words').forEach(box => box.querySelectorAll('.w').forEach((el, i) => {
@@ -188,14 +189,29 @@ def _background(kind, photo_uri, a, seed):
 def _scenes(post):
     r = post.get("reel") or {}
     scenes = r.get("scenes") or [{"texte": p} for p in r.get("points", [])]
-    return [s for s in scenes if s.get("texte")][:3]
+    maxi = 4 if post.get("format") == "focus" else 3
+    return [s for s in scenes if s.get("texte") or s.get("timeline")][:maxi]
+
+
+def _timeline(items, a):
+    rows = "".join(
+        f'<div data-in="{0.3 + i * 0.75}" data-d="0.45" style="opacity:0;display:flex;gap:36px;align-items:baseline">'
+        f'<div class="display" style="flex-shrink:0;width:250px;font-size:96px;line-height:1;color:{a}">{render.esc(it.get("annee", ""))}</div>'
+        f'<div style="font-size:46px;line-height:1.25;font-weight:600">{render.esc(it.get("texte", ""))}</div></div>'
+        for i, it in enumerate(items[:4]))
+    return (f'<div style="position:relative;display:flex;flex-direction:column;gap:56px;padding-left:44px">'
+            f'<div data-in="0.1" data-d="2.4" data-k="grow" style="position:absolute;left:0;top:20px;width:6px;height:0;background:rgba(61,139,255,.55)"></div>{rows}</div>')
 
 
 def build(post, cfg, photo_uri):
     a = cfg["accent"]
     c = post["cover"]
     scenes = _scenes(post)
-    bounds = [0, HOOK] + [HOOK + SCENE * (i + 1) for i in range(len(scenes))]
+    focus = post.get("format") == "focus"
+    sobre = post.get("ton") == "sobre"
+    bounds = [0, HOOK]
+    for sc in scenes:
+        bounds.append(bounds[-1] + (4.0 if sc.get("timeline") else SCENE))
     bounds.append(bounds[-1] + END)
 
     tag = render.esc(post.get("categorie", "").upper())
@@ -205,17 +221,38 @@ def build(post, cfg, photo_uri):
     prog = '<div class="prog">' + "".join("<div><i></i></div>" for _ in range(len(bounds) - 1)) + "</div>"
 
     # 1) accroche
-    lines = _title_lines(c["titre"], c.get("mot_cle", ""))
-    tl = "".join(f'<span class="tl" style="transform-origin:left center">{ln}</span>' for ln in lines)
-    out = [f'<div class="scene">{_background("zoom" if photo_uri else "grid", photo_uri, a, 1)}'
-           f'<div style="position:absolute;left:64px;right:64px;top:{1180 - 70 * len(lines)}px">'
-           f'<div class="display" style="font-size:136px;line-height:0.95">{tl}</div>'
-           f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
-           f'{render.esc(post.get("source_media", "").upper())} · {len(scenes)} INFOS ↓</div></div></div>']
+    if focus:
+        fz = post.get("focus") or {}
+        lines = [render.esc(w) for w in fz.get("nom", c["titre"]).split(" ")]
+        if lines:
+            lines[-1] = f'<span class="kw">{lines[-1]}</span>'
+        tl = "".join(f'<span class="tl" style="transform-origin:left center">{ln}</span>' for ln in lines)
+        out = [f'<div class="scene">{_background("zoom" if photo_uri else "orbit", photo_uri, a, 1)}'
+               f'<div style="position:absolute;left:64px;right:64px;top:{1120 - 90 * len(lines)}px">'
+               f'<div class="mono" data-in="0.1" data-d="0.4" style="opacity:0;margin-bottom:30px;font-weight:700;font-size:34px;letter-spacing:3px;color:#9FB3C8">'
+               f'{render.esc(fz.get("surtitre", "FOCUS").upper())}</div>'
+               f'<div class="display" style="font-size:190px;line-height:0.9">{tl}</div>'
+               f'<div data-in="1.9" data-d="0.5" style="opacity:0;margin-top:44px;font-size:46px;font-weight:600;color:#D5DEE8">{render.esc(fz.get("sous_titre", ""))}</div>'
+               f'</div></div>']
+    else:
+        lines = _title_lines(c["titre"], c.get("mot_cle", ""))
+        tl = "".join(f'<span class="tl" style="transform-origin:left center">{ln}</span>' for ln in lines)
+        out = [f'<div class="scene">{_background("zoom" if photo_uri else "grid", photo_uri, a, 1)}'
+               f'<div style="position:absolute;left:64px;right:64px;top:{1180 - 70 * len(lines)}px">'
+               f'<div class="display" style="font-size:136px;line-height:0.95">{tl}</div>'
+               f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
+               f'{render.esc(post.get("source_media", "").upper())} · {len(scenes)} INFOS ↓</div></div></div>']
 
     # 2) une scène par info, décor différent à chaque fois
     kinds = ["pan", "orbit", "grid"] if photo_uri else ["orbit", "grid", "orbit"]
     for i, sc in enumerate(scenes):
+        if sc.get("timeline"):
+            head = (f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:40px;letter-spacing:2px;color:#9FB3C8">'
+                    f'{render.esc((sc.get("texte") or "").upper())}</div>')
+            out.append(f'<div class="scene">{_background(kinds[i % 3], photo_uri, a, i + 2)}'
+                       f'<div style="position:absolute;left:64px;right:64px;top:460px;display:flex;flex-direction:column;gap:60px">'
+                       f'{head}{_timeline(sc["timeline"], a)}</div></div>')
+            continue
         if sc.get("chiffre"):
             num = _parse_number(sc["chiffre"])
             if num:
@@ -255,11 +292,14 @@ def build(post, cfg, photo_uri):
     html = (f'<div class="reel" style="--a:{a}">{"".join(out)}{hud}{prog}<div class="wipe"></div></div>'
             f'<script>window.BOUNDS={bounds};window.ACCENT="{a}";</script>')
 
-    events = [(0.0, "impact")] + [(0.15 + i * 0.22, "tick") for i in range(len(lines))] + [(1.6, "impact")]
-    for b in bounds[1:-1]:
-        events += [(b, "whoosh"), (b + 0.12, "pop")]
-    events += [(bounds[-2] + 0.85, "chime")]
-    return html, bounds[-1], events
+    if sobre:
+        events = [(0.2, "chime")] + [(b + 0.1, "softpop") for b in bounds[1:-1]] + [(bounds[-2] + 0.85, "chime")]
+    else:
+        events = [(0.0, "impact")] + [(0.15 + i * 0.22, "tick") for i in range(len(lines))] + [(1.6, "impact")]
+        for b in bounds[1:-1]:
+            events += [(b, "whoosh"), (b + 0.12, "pop")]
+        events += [(bounds[-2] + 0.85, "chime")]
+    return html, bounds[-1], events, ("sobre" if sobre else "tech")
 
 
 def make_reel(post, out_path, cfg, photo=None):
@@ -267,7 +307,7 @@ def make_reel(post, out_path, cfg, photo=None):
 
     link, fonts = render.font_css()
     photo_uri = Path(photo).resolve().as_uri() if photo else None
-    body, duree, events = build(post, cfg, photo_uri)
+    body, duree, events, mood = build(post, cfg, photo_uri)
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{link}<style>{fonts}{render.BASE_CSS}{CSS}</style>'
             f'</head><body>{body}<script>{JS}</script></body></html>')
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
@@ -281,7 +321,7 @@ def make_reel(post, out_path, cfg, photo=None):
             pg.evaluate(f"setT({i / FPS})")
             pg.locator(".reel").screenshot(path=f"{tmp}/f_{i:04d}.jpg", type="jpeg", quality=90)
         browser.close()
-        wav = audio.make_audio(f"{tmp}/son.wav", duree, events)
+        wav = audio.make_audio(f"{tmp}/son.wav", duree, events, mood=mood)
         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f_%04d.jpg", "-i", wav,
