@@ -1,0 +1,112 @@
+{
+  "slug": "reel_motion_demo",
+  "categorie": "ESPACE",
+  "source_media": "Nvidia / The Next Web",
+  "cover": {
+    "titre": "Nvidia et SpaceX veulent mettre l'IA en orbite",
+    "mots_cles": [
+      "en orbite"
+    ]
+  },
+  "format": "motion",
+  "motion": {
+    "accroche": {
+      "texte": "Et si l'IA tournait au-dessus de nos têtes ?",
+      "mots_cles": [
+        "au-dessus de nos têtes"
+      ],
+      "icone": "satellite"
+    },
+    "etapes": [
+      {
+        "texte": "L'IA réclame toujours plus d'énergie et de place",
+        "mots_cles": [
+          "énergie",
+          "place"
+        ],
+        "visuel": {
+          "type": "tendance",
+          "sens": "hausse",
+          "label": "Besoins de l'IA"
+        }
+      },
+      {
+        "texte": "Nvidia et SpaceX veulent envoyer des serveurs d'IA en orbite",
+        "mots_cles": [
+          "en orbite"
+        ],
+        "visuel": {
+          "type": "flux",
+          "de": {
+            "icone": "terre",
+            "label": "Terre"
+          },
+          "vers": {
+            "icone": "satellite",
+            "label": "Orbite basse"
+          }
+        }
+      },
+      {
+        "texte": "Leur serveur Kyber Galaxy embarque 72 puces graphiques",
+        "mots_cles": [
+          "Kyber Galaxy"
+        ],
+        "visuel": {
+          "type": "chiffre",
+          "valeur": "72",
+          "unite": "puces graphiques + 36 processeurs"
+        }
+      },
+      {
+        "texte": "La puissance d'un serveur au sol, en trois fois plus compact",
+        "mots_cles": [
+          "trois fois plus compact"
+        ],
+        "visuel": {
+          "type": "compare",
+          "items": [
+            {
+              "label": "Au sol",
+              "valeur": 3
+            },
+            {
+              "label": "Kyber Galaxy",
+              "valeur": 1
+            }
+          ],
+          "badge": "3× plus compact"
+        }
+      },
+      {
+        "texte": "Alimentés par le soleil, premiers lancements visés en 2027",
+        "mots_cles": [
+          "le soleil",
+          "2027"
+        ],
+        "visuel": {
+          "type": "orbite",
+          "objet": "satellite",
+          "soleil": true
+        }
+      },
+      {
+        "texte": "Mais SpaceX prévient : ce ne sera peut-être jamais rentable",
+        "mots_cles": [
+          "jamais rentable"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "euro",
+          "effet": "doute"
+        }
+      }
+    ],
+    "fin": {
+      "texte": "Génie ou pure folie ?",
+      "mots_cles": [
+        "pure folie"
+      ]
+    }
+  }
+}
