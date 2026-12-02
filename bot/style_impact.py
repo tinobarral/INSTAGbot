@@ -99,7 +99,7 @@ async () => {
         if (y) inner.appendChild(document.createTextNode(' '));
         const s = document.createElement('span');
         s.textContent = w[0];
-        if (w[1]) s.className = 'kw';
+        if (w[1]) s.className = w[1] === 2 ? 'kwc' : 'kw';
         inner.appendChild(s);
         if (w[2]) { const s2 = document.createElement('span'); s2.textContent = w[2]; inner.appendChild(s2); }
       });
@@ -146,7 +146,7 @@ def noms_banque():
     return out
 
 
-def words_json(titre, keywords, auto_noms=True):
+def words_json(titre, keywords, auto_noms=True, corail=()):
     """Découpe le titre en mots [texte, en_bleu], ponctuation française collée au mot précédent."""
     t = titre or ""
     spans = []
@@ -159,9 +159,16 @@ def words_json(titre, keywords, auto_noms=True):
             m = re.search(rf"(?<![\w-]){re.escape(nom)}(?![\w-])", t)
             if m:
                 spans.append((m.start(), m.end()))
+    rouges = []
+    for k in corail:   # mots de tension (rouge corail), utilisés par les films
+        m = re.search(re.escape(k), t, re.I)
+        if m:
+            rouges.append((m.start(), m.end()))
     words = []
     for m in re.finditer(r"\S+", t):
         k = any(a < m.end() and m.start() < b for a, b in spans)
+        if any(a < m.end() and m.start() < b for a, b in rouges):
+            k = 2
         w = m.group(0)
         if words and re.fullmatch(r"[:;!?»%]+", w):
             words[-1][2] += NBSP + w   # ponctuation : collée au mot, jamais en bleu

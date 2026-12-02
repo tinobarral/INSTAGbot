@@ -180,6 +180,12 @@ def make_reel_for(post_dir, voix=False):
     post_dir = os.path.join(ROOT, post_dir) if not os.path.isabs(post_dir) else post_dir
     with open(os.path.join(post_dir, "post.json"), encoding="utf-8") as f:
         post = json.load(f)
+    if post.get("motion") and not voix:
+        # Format validé le 02/12 : motion design en plan-séquence (aucune photo)
+        from . import motion
+        out = motion.make_motion(post, os.path.join(post_dir, "reel.mp4"), cfg)
+        print(f"[reel] {out} (motion design)")
+        return out
     with tempfile.TemporaryDirectory() as tmp:
         photo = images.find_photo(post.get("photo"), tmp, cfg, post=post)
         name = (f"reel_voix_{voix}.mp4" if isinstance(voix, str) else "reel_voix.mp4") if voix else "reel.mp4"

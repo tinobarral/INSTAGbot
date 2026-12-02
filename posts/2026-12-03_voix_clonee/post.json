@@ -1,0 +1,18 @@
+{
+  "slug": "voix_clonee",
+  "categorie": "CYBERSÉCU",
+  "source_media": "Bercy Infos / Ma Sécurité",
+  "format": "film",
+  "film": "bot.film_voix",
+  "cover": {
+    "titre": "Tu reconnais sa voix. Pourtant, ce n'est pas lui."
+  },
+  "caption_final": "🎧 Tu reconnais sa voix. Pourtant, ce n'est pas lui.\n\nCe qu'il faut savoir\n→ Un court extrait de voix publié en ligne (vidéo, note vocale) peut servir à imiter la voix d'un proche avec l'IA.\n→ L'escroc invente ensuite une urgence pour te pousser à payer vite, avant de vérifier.\n→ Une voix imitée n'est pas toujours parfaite, mais elle peut être très convaincante.\n\nLe bon réflexe\n→ Raccroche.\n→ Rappelle ton proche au numéro que tu connais déjà, pas celui de l'appel reçu.\n→ Vérifie l'histoire avant d'envoyer de l'argent.\n\nTu connais quelqu'un qui pourrait recevoir ce genre d'appel ? Envoie-lui cette vidéo.\n\nScénario fictif à but pédagogique. Voix de synthèse (Piper) : UPMC Pierre (CC BY-SA 4.0) et Gilles.\nSources : Bercy Infos (ministère de l'Économie, 05/11/2026) · Ma Sécurité (ministère de l'Intérieur)\n\n#arnaque #ia #deepfake #cybersécurité #prévention",
+  "sources": [
+    "https://www.economie.gouv.fr/node/3242789",
+    "https://www.masecurite.interieur.gouv.fr/",
+    "https://www.police.be/5998/fr/actualites/deepfakes-vocaux-attention-aux-logiciels-dia-qui-imitent-les-voix-de-vos-proches"
+  ],
+  "sous_titres": "sous-titres.srt",
+  "duree_s": 56.5
+}
