@@ -183,6 +183,16 @@ def check_instagram():
         res["permissions"] = get("me/permissions", "permission,status")
     elif token:
         res["me"] = get("me", "user_id,username,account_type,media_count")
+    if token and "graph.facebook.com" in base:
+        r = requests.get(f"{base}/debug_token", params={"input_token": token, "access_token": token}, timeout=30)
+        d = (r.json() or {}).get("data", {}) if r.ok else {"erreur": r.text[:200]}
+        exp = d.get("expires_at")
+        res["validite_jeton"] = {
+            "type": d.get("type"),
+            "expire_le": (datetime.fromtimestamp(exp, timezone.utc).isoformat() if exp else "jamais") if "expires_at" in d else d,
+            "acces_donnees_expire_le": datetime.fromtimestamp(d["data_access_expires_at"], timezone.utc).isoformat() if d.get("data_access_expires_at") else None,
+            "valide": d.get("is_valid"),
+        }
     if token and uid:
         res["compte_IG_USER_ID"] = get(uid, "username,account_type" if "graph.instagram" in base else "username,followers_count,media_count")
         res["limite_publication"] = get(f"{uid}/content_publishing_limit", "quota_usage,config")
