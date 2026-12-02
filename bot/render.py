@@ -133,8 +133,8 @@ def bottom_block(post, cfg, date):
 
 def cover_photo(post, cfg, photo_uri, credit, date):
     """Actu chaude : photo plein cadre + voile Nuit."""
-    credit_html = (f'<div class="mono" style="position:absolute;top:140px;right:56px;font-size:16px;color:{BRUME};'
-                   f'text-shadow:0 1px 6px rgba(7,20,35,0.8);max-width:560px;text-align:right">{esc(credit)}</div>') if credit else ""
+    credit_html = (f'<div class="mono" style="position:absolute;top:136px;right:56px;font-size:16px;color:#D5DEE8;'
+                   f'background:rgba(7,20,35,0.6);padding:6px 10px;max-width:640px;text-align:right">{esc(credit)}</div>') if credit else ""
     return f'''<div class="slide" style="background:{NUIT};color:#fff">
 <img src="{photo_uri}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
 <div style="position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(13,34,57,0) 0%,rgba(13,34,57,0.85) 38%,{NUIT} 62%)"></div>
