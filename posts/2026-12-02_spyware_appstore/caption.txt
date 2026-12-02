@@ -1,0 +1,24 @@
+🕵️ Une appli espion a passé 6 mois sur l'App Store sans être repérée.
+
+Ce qu'il faut savoir
+→ L'appli s'appelait MySupport et se présentait comme un test de réseau et de qualité d'appel.
+→ Elle cachait un logiciel espion baptisé UltraMob, repéré par l'ONG italienne Osservatorio Nessuno.
+→ Activé, il pouvait allumer le micro, suivre la position et accéder aux contacts, photos et vidéos.
+→ Le mode espion ne s'activait qu'avec un code envoyé à la personne visée.
+→ Apple a retiré l'appli après l'alerte des chercheurs.
+
+Ce que ça change pour toi
+Va dans Réglages > Confidentialité > Microphone et coupe l'accès aux applis que tu ne reconnais pas.
+
+Tu vérifies souvent les autorisations de tes applis ? Dis-le en commentaire.
+
+Source : 404 Media / Génération NT
+📸 Photo : Hannerdy / CC BY-SA 4.0 (Wikimedia Commons)
+
+#tech #cybersécurité #iphone #apple #appstore #vieprivée #spyware
+
+---
+Sources (à vérifier, ne pas publier) :
+https://www.generation-nt.com/actualites/spyware-ultramob-app-store-apple-2085306
+https://www.macrumors.com/2026/11/30/app-store-spyware-issue/
+https://www.engadget.com/2331602/a-government-spyware-app-was-reportedly-on-the-app-store-for-six-months/

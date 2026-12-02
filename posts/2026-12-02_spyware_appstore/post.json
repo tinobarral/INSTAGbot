@@ -8,10 +8,22 @@
     "sous_titre": "Tous les détails en description"
   },
   "caption": "🕵️ Une appli espion a passé 6 mois sur l'App Store sans être repérée.\n\nCe qu'il faut savoir\n→ L'appli s'appelait MySupport et se présentait comme un test de réseau et de qualité d'appel.\n→ Elle cachait un logiciel espion baptisé UltraMob, repéré par l'ONG italienne Osservatorio Nessuno.\n→ Activé, il pouvait allumer le micro, suivre la position et accéder aux contacts, photos et vidéos.\n→ Le mode espion ne s'activait qu'avec un code envoyé à la personne visée.\n→ Apple a retiré l'appli après l'alerte des chercheurs.\n\nCe que ça change pour toi\nVa dans Réglages > Confidentialité > Microphone et coupe l'accès aux applis que tu ne reconnais pas.\n\nTu vérifies souvent les autorisations de tes applis ? Dis-le en commentaire.\n\nSource : 404 Media / Génération NT\n\n#tech #cybersécurité #iphone #apple #appstore #vieprivée #spyware",
-  "photo": {"entite": "iPhone", "ambiance": "smartphone dark"},
+  "photo": {
+    "entite": "iPhone",
+    "ambiance": "smartphone dark"
+  },
   "sources": [
     "https://www.generation-nt.com/actualites/spyware-ultramob-app-store-apple-2085306",
     "https://www.macrumors.com/2026/11/30/app-store-spyware-issue/",
     "https://www.engadget.com/2331602/a-government-spyware-app-was-reportedly-on-the-app-store-for-six-months/"
+  ],
+  "caption_final": "🕵️ Une appli espion a passé 6 mois sur l'App Store sans être repérée.\n\nCe qu'il faut savoir\n→ L'appli s'appelait MySupport et se présentait comme un test de réseau et de qualité d'appel.\n→ Elle cachait un logiciel espion baptisé UltraMob, repéré par l'ONG italienne Osservatorio Nessuno.\n→ Activé, il pouvait allumer le micro, suivre la position et accéder aux contacts, photos et vidéos.\n→ Le mode espion ne s'activait qu'avec un code envoyé à la personne visée.\n→ Apple a retiré l'appli après l'alerte des chercheurs.\n\nCe que ça change pour toi\nVa dans Réglages > Confidentialité > Microphone et coupe l'accès aux applis que tu ne reconnais pas.\n\nTu vérifies souvent les autorisations de tes applis ? Dis-le en commentaire.\n\nSource : 404 Media / Génération NT\n📸 Photo : Hannerdy / CC BY-SA 4.0 (Wikimedia Commons)\n\n#tech #cybersécurité #iphone #apple #appstore #vieprivée #spyware",
+  "photo_info": {
+    "path": "/home/runner/work/INSTAGbot/INSTAGbot/posts/2026-12-02_spyware_appstore/background.jpg",
+    "credit": "Photo : Hannerdy / CC BY-SA 4.0 (Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Compare_iPhone_16_Pro_with_the_iPhone_15_Pro.jpg"
+  },
+  "slides_files": [
+    "slide_1.jpg"
   ]
 }
