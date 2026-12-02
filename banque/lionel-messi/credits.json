@@ -1,12 +1,4 @@
 {
- "1.jpg": {
-  "source": "wikimedia",
-  "titre": "File:DRV PNK Stadium Exterior Night (4).jpg",
-  "licence": "CC0",
-  "credit": "Photo : Cuban Boy / CC0 (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:DRV_PNK_Stadium_Exterior_Night_(4).jpg",
-  "requete": "Chase Stadium Fort Lauderdale"
- },
  "2.jpg": {
   "source": "wikimedia",
   "titre": "File:Miami night skyline by Don Ramey Logan.jpg",
@@ -14,13 +6,5 @@
   "credit": "Photo : Don Ramey Logan / CC BY 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Miami_night_skyline_by_Don_Ramey_Logan.jpg",
   "requete": "Miami skyline night"
- },
- "3.jpg": {
-  "source": "wikimedia",
-  "titre": "File:Miami Beach - Aerial view of Miami Beach.jpg",
-  "licence": "Public domain",
-  "credit": "Photo : Curt Teich & Co., Chicago (publisher) / Public domain (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Aerial_view_of_Miami_Beach.jpg",
-  "requete": "Miami Beach aerial"
  }
 }

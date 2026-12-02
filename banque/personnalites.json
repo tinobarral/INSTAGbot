@@ -234,7 +234,7 @@
   "nom": "Emmanuel Macron",
   "role": "Président de la République",
   "requetes": [
-   "Elysee Palace courtyard",
+   "Elysee Palace Paris facade",
    "Grand Palais Paris",
    "Paris Expo Porte de Versailles"
   ]
@@ -245,8 +245,8 @@
   "role": "Vice-présidente de la Commission européenne, chargée de la concurrence",
   "requetes": [
    "Berlaymont building",
-   "European Commission flags Brussels",
-   "Brussels European Quarter"
+   "Europa building Brussels",
+   "European Parliament Strasbourg"
   ]
  },
  {
@@ -256,7 +256,7 @@
   "requetes": [
    "Marriner S. Eccles Federal Reserve Board Building",
    "Federal Reserve Bank of New York",
-   "United States dollar banknotes"
+   "New York Stock Exchange facade"
   ]
  },
  {
@@ -265,7 +265,7 @@
   "role": "Présidente de la BCE",
   "requetes": [
    "European Central Bank headquarters Frankfurt",
-   "Euro coins",
+   "Euro banknotes",
    "Frankfurt skyline"
   ]
  },
@@ -286,7 +286,7 @@
   "requetes": [
    "Al-Awwal Park Riyadh",
    "Pestana CR7 Funchal",
-   "Funchal Madeira"
+   "Riyadh skyline night"
   ]
  },
  {
@@ -294,9 +294,9 @@
   "nom": "Lionel Messi",
   "role": "Footballeur, investisseur (Play Time)",
   "requetes": [
-   "Chase Stadium Fort Lauderdale",
+   "Miami Freedom Park",
    "Miami skyline night",
-   "Miami Beach aerial"
+   "Rosario Argentina skyline"
   ]
  }
 ]
