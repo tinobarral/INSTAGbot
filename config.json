@@ -6,6 +6,8 @@
   "fin_titre": "Abonne-toi pour l'actu tech sans le bruit",
   "fin_mot_cle": "sans le bruit",
   "format": "post",
+  "voix_off": false,
+  "voix": "pierre",
   "theme": "tech",
   "theme_description": "l'actualité tech grand public : smartphones, IA, cybersécurité et vie privée, jeux vidéo, réseaux sociaux, gadgets, chiffres insolites, ce qui change pour les utilisateurs",
   "language": "fr",

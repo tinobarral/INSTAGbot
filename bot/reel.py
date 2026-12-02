@@ -369,7 +369,7 @@ def make_reel(post, out_path, cfg, photo=None, voix=False):
     voices, vd = [], None
     if voix:
         lines = voice_lines(post, _scenes(post), cfg)
-        nom_voix = voix if isinstance(voix, str) else "siwis"
+        nom_voix = voix if isinstance(voix, str) else cfg.get("voix", "pierre")
         vd = [synth(t, f"{vtmp}/v{i}.wav", nom_voix) for i, t in enumerate(lines)]
     body, bounds, events, mood = build(post, cfg, photo_uri, vd)
     duree = bounds[-1]
