@@ -159,6 +159,21 @@ def free_test():
     print("[test] images :", paths)
 
 
+def make_reel_for(post_dir):
+    """Crée posts/<dossier>/reel.mp4 à partir du post (photo recherchée à nouveau)."""
+    import tempfile
+    from . import reel
+    cfg = load_cfg()
+    post_dir = os.path.join(ROOT, post_dir) if not os.path.isabs(post_dir) else post_dir
+    with open(os.path.join(post_dir, "post.json"), encoding="utf-8") as f:
+        post = json.load(f)
+    with tempfile.TemporaryDirectory() as tmp:
+        photo = images.find_photo(post.get("photo"), tmp, cfg)
+        out = reel.make_reel(post, os.path.join(post_dir, "reel.mp4"), cfg, photo["path"] if photo else None)
+    print(f"[reel] {out}")
+    return out
+
+
 def check_instagram():
     """Test de connexion en lecture seule (aucune publication). Résultat dans checks/instagram_result.json."""
     import requests
@@ -220,6 +235,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "generate"
     if cmd == "test":
         free_test()
+    elif cmd == "reel":
+        make_reel_for(sys.argv[2])
     elif cmd == "check":
         check_instagram()
     elif cmd == "queue":
