@@ -218,5 +218,85 @@
    "Omaha skyline night",
    "CHI Health Center Omaha"
   ]
+ },
+ {
+  "slug": "donald-trump",
+  "nom": "Donald Trump",
+  "role": "Président des États-Unis",
+  "requetes": [
+   "White House north facade",
+   "United States Capitol",
+   "Eisenhower Executive Office Building"
+  ]
+ },
+ {
+  "slug": "emmanuel-macron",
+  "nom": "Emmanuel Macron",
+  "role": "Président de la République",
+  "requetes": [
+   "Elysee Palace courtyard",
+   "Grand Palais Paris",
+   "Paris Expo Porte de Versailles"
+  ]
+ },
+ {
+  "slug": "teresa-ribera",
+  "nom": "Teresa Ribera",
+  "role": "Vice-présidente de la Commission européenne, chargée de la concurrence",
+  "requetes": [
+   "Berlaymont building",
+   "European Commission flags Brussels",
+   "Brussels European Quarter"
+  ]
+ },
+ {
+  "slug": "kevin-warsh",
+  "nom": "Kevin Warsh",
+  "role": "Président de la Réserve fédérale (Fed)",
+  "requetes": [
+   "Marriner S. Eccles Federal Reserve Board Building",
+   "Federal Reserve Bank of New York",
+   "United States dollar banknotes"
+  ]
+ },
+ {
+  "slug": "christine-lagarde",
+  "nom": "Christine Lagarde",
+  "role": "Présidente de la BCE",
+  "requetes": [
+   "European Central Bank headquarters Frankfurt",
+   "Euro coins",
+   "Frankfurt skyline"
+  ]
+ },
+ {
+  "slug": "kylian-mbappe",
+  "nom": "Kylian Mbappé",
+  "role": "Footballeur, investisseur (Coalition Capital)",
+  "requetes": [
+   "Santiago Bernabeu stadium",
+   "Stade Michel d'Ornano",
+   "Caen Abbaye aux Hommes"
+  ]
+ },
+ {
+  "slug": "cristiano-ronaldo",
+  "nom": "Cristiano Ronaldo",
+  "role": "Footballeur, investisseur (Perplexity, LiveModeTV)",
+  "requetes": [
+   "Al-Awwal Park Riyadh",
+   "Pestana CR7 Funchal",
+   "Funchal Madeira"
+  ]
+ },
+ {
+  "slug": "lionel-messi",
+  "nom": "Lionel Messi",
+  "role": "Footballeur, investisseur (Play Time)",
+  "requetes": [
+   "Chase Stadium Fort Lauderdale",
+   "Miami skyline night",
+   "Miami Beach aerial"
+  ]
  }
 ]
