@@ -96,6 +96,7 @@ window.setT = (t) => {
   const sc = document.querySelectorAll('.scene')[s];
   sc.querySelectorAll('[data-bg=zoom]').forEach(el => el.style.transform = `scale(${1.05 + 0.10 * lt / dur}) translateX(${-20 * lt / dur}px)`);
   sc.querySelectorAll('[data-bg=pan]').forEach(el => el.style.transform = `scale(1.25) translateX(${60 - 120 * lt / dur}px)`);
+  sc.querySelectorAll('[data-bg=kb]').forEach(el => el.style.transform = `scale(${1.18 - 0.10 * lt / dur}) translate(${-30 + 50 * lt / dur}px, ${20 - 30 * lt / dur}px)`);
   sc.querySelectorAll('[data-bg=orbit]').forEach((el, i) => el.style.transform = `rotate(${(i % 2 ? -1 : 1) * (14 + i * 6) * lt}deg)`);
   sc.querySelectorAll('[data-bg=grid]').forEach(el => el.style.backgroundPosition = `0 ${lt * 140}px`);
   sc.querySelectorAll('.dot').forEach(el => {
@@ -187,6 +188,12 @@ def _parse_number(chiffre):
 def _background(kind, photo_uri, a, seed):
     import random
     rnd = random.Random(seed)
+    if kind == "kb" and photo_uri:
+        # Image de la banque en plein écran, nette, assombrie là où se trouve le texte
+        veil = ("linear-gradient(180deg,rgba(7,20,35,.55) 0%,rgba(7,20,35,.82) 22%,rgba(7,20,35,.88) 62%,"
+                "rgba(7,20,35,.55) 85%,rgba(7,20,35,.75) 100%)")
+        return (f'<div class="bgimg" data-bg="kb" style="background-image:url(\'{photo_uri}\');filter:saturate(0.9) brightness(0.8)"></div>'
+                f'<div class="fill" style="background:{veil}"></div>')
     if kind in ("zoom", "pan") and photo_uri:
         extra = "filter:saturate(0.8) brightness(0.55) blur(2px);" if kind == "pan" else ""
         veil = ("linear-gradient(180deg,rgba(7,20,35,.6) 0%,rgba(13,34,57,.25) 28%,rgba(13,34,57,.9) 58%,#0D2239 82%)"
@@ -266,11 +273,15 @@ def _scenes(post):
 
 
 def _timeline(items, a):
+    items = items[:4]
+    longest = max((len(str(it.get("annee", ""))) for it in items), default=4)
+    size = 96 if longest <= 4 else 72          # « 2008 » ou « 12 NOV »
+    col = max(250, int(longest * 0.62 * size) + 10)
     rows = "".join(
         f'<div data-in="{0.3 + i * 0.75}" data-d="0.45" style="opacity:0;display:flex;gap:36px;align-items:baseline">'
-        f'<div class="display" style="flex-shrink:0;width:250px;font-size:96px;line-height:1;color:{a}">{render.esc(it.get("annee", ""))}</div>'
+        f'<div class="display" style="flex-shrink:0;width:{col}px;font-size:{size}px;line-height:1;color:{a}">{render.esc(it.get("annee", ""))}</div>'
         f'<div style="font-size:46px;line-height:1.25;font-weight:600">{render.esc(it.get("texte", ""))}</div></div>'
-        for i, it in enumerate(items[:4]))
+        for i, it in enumerate(items))
     return (f'<div style="position:relative;display:flex;flex-direction:column;gap:56px;padding-left:44px">'
             f'<div data-in="0.1" data-d="2.4" data-k="grow" style="position:absolute;left:0;top:20px;width:6px;height:0;background:rgba(61,139,255,.55)"></div>{rows}</div>')
 
@@ -318,11 +329,21 @@ def build(post, cfg, photo_uri, vd=None):
 
     # 2) une scène par info, décor différent à chaque fois
     kinds = ["pan", "orbit", "grid"] if photo_uri else ["orbit", "grid", "orbit"]
+
+    def decor(i, sc):
+        """Fond de la scène : image de la banque si la scène en désigne une, sinon le décor par défaut."""
+        ref = sc.get("photo")
+        if ref:
+            f = Path("banque") / ref
+            if f.exists():
+                return _background("kb", f.resolve().as_uri(), a, i + 2)
+        return _background(kinds[i % 3], photo_uri, a, i + 2)
+
     for i, sc in enumerate(scenes):
         if sc.get("timeline"):
             head = (f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:40px;letter-spacing:2px;color:#9FB3C8">'
                     f'{render.esc((sc.get("texte") or "").upper())}</div>')
-            out.append(f'<div class="scene">{_background(kinds[i % 3], photo_uri, a, i + 2)}'
+            out.append(f'<div class="scene">{decor(i, sc)}'
                        f'<div style="position:absolute;left:64px;right:64px;top:460px;display:flex;flex-direction:column;gap:60px">'
                        f'{head}{_timeline(sc["timeline"], a)}</div></div>')
             continue
@@ -344,7 +365,7 @@ def build(post, cfg, photo_uri, vd=None):
                       f'border:3px solid #24405F;display:flex;align-items:center;justify-content:center">'
                       f'<svg data-in="0.25" data-d="0.8" data-k="draw" width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="{a}" '
                       f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1">{ic}</svg></div>')
-        out.append(f'<div class="scene">{_background(kinds[i % 3], photo_uri, a, i + 2)}'
+        out.append(f'<div class="scene">{decor(i, sc)}'
                    f'<div style="position:absolute;left:64px;right:64px;top:520px;display:flex;flex-direction:column;gap:44px">'
                    f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:44px;align-self:flex-start;'
                    f'padding:12px 20px;background:#071423;color:{a}">{i + 1:02d}</div>'

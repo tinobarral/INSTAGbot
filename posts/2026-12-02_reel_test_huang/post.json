@@ -1,0 +1,59 @@
+{
+  "slug": "reel_test_huang",
+  "categorie": "NVIDIA",
+  "source_media": "TechCrunch / Daily Signal",
+  "cover": {
+    "titre": "Jensen Huang : 12 heures sur le gril du Congrès",
+    "mot_cle": "12 heures",
+    "sous_titre": "Tous les détails en description"
+  },
+  "caption": "🔥 Le patron de Nvidia a passé 12 heures face aux élus américains.\n\nCe qu'il faut savoir\n→ Le 12 novembre, Jensen Huang a démissionné de Nvidia avec effet immédiat, sur fond de scandale de sécurité nationale lié à la Chine.\n→ Le 17 novembre, le conseil d'administration excluait son retour… avant de le réintégrer comme PDG le 23 novembre.\n→ Le 1er décembre, il a été interrogé près de 12 heures à huis clos par deux commissions de la Chambre des représentants.\n→ Selon les élus, il a reconnu que des puces Nvidia avaient été détournées vers la Chine, mais n'a pas su répondre à plusieurs questions clés.\n→ Le directeur juridique de Nvidia est entendu à son tour.\n\nCe que ça change pour toi\nNvidia fabrique les puces qui font tourner la plupart des IA. Si Washington serre la vis sur leurs exportations, c'est toute la course à l'IA qui peut ralentir.\n\nTu penses qu'il va garder sa place ? Dis-le en commentaire.\n\nSource : TechCrunch / The Daily Signal / Nvidia\n\n#nvidia #jensenhuang #ia #tech #bourse",
+  "photo": {
+    "banque": "jensen-huang",
+    "image": "1.jpg",
+    "entite": "",
+    "ambiance": ""
+  },
+  "sources": [
+    "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+    "https://www.dailysignal.com/2026/12/02/nvidia-ceo-jensen-huang-questioned-for-nearly-12-hours-over-china-ties-chip-diversion/",
+    "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+    "https://www.wusf.org/2026-11-17/nvidia-board-says-it-does-not-intend-to-reinstate-jensen-huang-as-ceo",
+    "https://thenextweb.com/news/jensen-huang-resigns-as-nvidia-ceo-after-33-years-effective-immediately"
+  ],
+  "reel": {
+    "scenes": [
+      {
+        "texte": "Trois semaines de chaos chez Nvidia",
+        "photo": "jensen-huang/2.jpg",
+        "timeline": [
+          {
+            "annee": "12 NOV",
+            "texte": "Démission surprise"
+          },
+          {
+            "annee": "17 NOV",
+            "texte": "Le conseil refuse son retour"
+          },
+          {
+            "annee": "23 NOV",
+            "texte": "Réintégré à la tête de Nvidia"
+          }
+        ]
+      },
+      {
+        "texte": "À huis clos face au Congrès américain, le 1er décembre",
+        "chiffre": "12",
+        "unite": "heures d'audition",
+        "photo": "donald-trump/2.jpg"
+      },
+      {
+        "texte": "Il admet que des puces ont été détournées vers la Chine",
+        "icone": "alerte",
+        "photo": "jensen-huang/3.jpg"
+      }
+    ]
+  },
+  "test": true,
+  "caption_final": "🔥 Le patron de Nvidia a passé 12 heures face aux élus américains.\n\nCe qu'il faut savoir\n→ Le 12 novembre, Jensen Huang a démissionné de Nvidia avec effet immédiat, sur fond de scandale de sécurité nationale lié à la Chine.\n→ Le 17 novembre, le conseil d'administration excluait son retour… avant de le réintégrer comme PDG le 23 novembre.\n→ Le 1er décembre, il a été interrogé près de 12 heures à huis clos par deux commissions de la Chambre des représentants.\n→ Selon les élus, il a reconnu que des puces Nvidia avaient été détournées vers la Chine, mais n'a pas su répondre à plusieurs questions clés.\n→ Le directeur juridique de Nvidia est entendu à son tour.\n\nCe que ça change pour toi\nNvidia fabrique les puces qui font tourner la plupart des IA. Si Washington serre la vis sur leurs exportations, c'est toute la course à l'IA qui peut ralentir.\n\nTu penses qu'il va garder sa place ? Dis-le en commentaire.\n\nSource : TechCrunch / The Daily Signal / Nvidia\n📸 Photos : banque Savoir Paraître (Wikimedia Commons, licences libres)\n\n#nvidia #jensenhuang #ia #tech #bourse"
+}
