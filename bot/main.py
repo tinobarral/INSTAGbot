@@ -181,6 +181,11 @@ def check_instagram():
     if token and "graph.facebook.com" in base:
         res["me"] = get("me", "id,name")
         res["permissions"] = get("me/permissions", "permission,status")
+        res["pages_et_comptes_instagram"] = get("me/accounts", "name,instagram_business_account{id,username}")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if repo:  # Instagram doit pouvoir télécharger les images : le dépôt doit être public
+        url = f"https://raw.githubusercontent.com/{repo}/main/posts/history.json"
+        res["depot_public"] = requests.get(url, timeout=30).status_code == 200
     elif token:
         res["me"] = get("me", "user_id,username,account_type,media_count")
     if token and "graph.facebook.com" in base:
