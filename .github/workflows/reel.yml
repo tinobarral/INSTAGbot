@@ -24,6 +24,7 @@ jobs:
           cache: pip
       - name: Installer les dépendances
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
           curl -fsSL -o "fonts/Archivo-Variable.ttf" "https://github.com/google/fonts/raw/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf" || echo "Archivo via Google Fonts"
@@ -33,8 +34,13 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           for f in reels/*.txt; do
+            case "$f" in *.error.txt) continue;; esac
             d=$(basename "$f" .txt)
-            python -m bot.main reel "posts/$d" && git rm -q "$f"
+            if python -m bot.main reel "posts/$d" > "/tmp/$d.log" 2>&1; then
+              git rm -q "$f"; rm -f "reels/$d.error.txt"
+            else
+              tail -25 "/tmp/$d.log" > "reels/$d.error.txt"; git rm -q "$f"
+            fi
           done
       - name: Enregistrer
         run: |
