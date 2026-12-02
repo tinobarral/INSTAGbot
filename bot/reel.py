@@ -129,6 +129,17 @@ window.setT = (t) => {
 """
 
 
+def _fit_size(lines, base, width=952, ratio=0.56):
+    """Taille de police pour que la plus longue ligne tienne dans la largeur (caractères étroits comptés à moitié)."""
+    import re as _re
+
+    def eff(l):
+        t = render.html.unescape(_re.sub(r"<[^>]+>", "", l))
+        return sum(0.45 if ch.upper() in " I'’:.,;!-|1" else 1 for ch in t)
+    longest = max((eff(l) for l in lines), default=1)
+    return min(base, int(width / (max(longest, 1) * ratio)))
+
+
 def _title_lines(titre, kw, maxc=15):
     k0 = titre.lower().find(kw.lower()) if kw else -1
     k1 = k0 + len(kw) if k0 >= 0 else -1
@@ -289,7 +300,7 @@ def build(post, cfg, photo_uri, vd=None):
                f'<div style="position:absolute;left:64px;right:64px;top:{1120 - 90 * len(lines)}px">'
                f'<div class="mono" data-in="0.1" data-d="0.4" style="opacity:0;margin-bottom:30px;font-weight:700;font-size:34px;letter-spacing:3px;color:#9FB3C8">'
                f'{render.esc(fz.get("surtitre", "FOCUS").upper())}</div>'
-               f'<div class="display" style="font-size:190px;line-height:0.9">{tl}</div>'
+               f'<div class="display" style="font-size:{_fit_size(lines, 190)}px;line-height:0.9">{tl}</div>'
                f'<div data-in="1.9" data-d="0.5" style="opacity:0;margin-top:44px;font-size:46px;font-weight:600;color:#D5DEE8">{render.esc(fz.get("sous_titre", ""))}</div>'
                f'</div></div>']
     else:
@@ -297,7 +308,7 @@ def build(post, cfg, photo_uri, vd=None):
         tl = "".join(f'<span class="tl" style="transform-origin:left center">{ln}</span>' for ln in lines)
         out = [f'<div class="scene">{_background("zoom" if photo_uri else "grid", photo_uri, a, 1)}'
                f'<div style="position:absolute;left:64px;right:64px;top:{1180 - 70 * len(lines)}px">'
-               f'<div class="display" style="font-size:136px;line-height:0.95">{tl}</div>'
+               f'<div class="display" style="font-size:{_fit_size(lines, 136)}px;line-height:0.95">{tl}</div>'
                f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
                f'{render.esc(post.get("source_media", "").upper())} · {len(scenes)} INFOS ↓</div></div></div>']
 
