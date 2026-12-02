@@ -76,6 +76,7 @@ def finalize(post, cfg, history):
     caption = add_credit(post["caption"].strip(), photo["credit"] if photo else None)
     post["caption_final"] = caption
     post["photo_info"] = photo
+    post["photo_log"] = list(images.LAST_LOG)
     post["slides_files"] = [os.path.basename(p) for p in paths]
     post.setdefault("sources", [])
     with open(os.path.join(out, "post.json"), "w", encoding="utf-8") as f:

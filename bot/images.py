@@ -62,7 +62,8 @@ def unsplash(query, dest, key):
     h = {"Authorization": f"Client-ID {key}", "Accept-Version": "v1"}
     r = requests.get("https://api.unsplash.com/search/photos", headers=h, timeout=30,
                      params={"query": query, "orientation": "portrait", "per_page": 10, "content_filter": "high"})
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code} {r.text[:150]}")
     results = r.json().get("results", [])
     if not results:
         return None
@@ -81,7 +82,8 @@ def pexels(query, dest, key):
         return None
     r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key}, timeout=30,
                      params={"query": query, "orientation": "portrait", "per_page": 10})
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code} {r.text[:150]}")
     photos = r.json().get("photos", [])
     if not photos:
         return None
@@ -90,13 +92,21 @@ def pexels(query, dest, key):
     return {"path": dest, "credit": f"Photo : {ph['photographer']} / Pexels", "page": ph["url"]}
 
 
+LAST_LOG = []  # diagnostic de la dernière recherche (copié dans post.json)
+
+
 def find_photo(photo_req, out_dir, cfg):
     """Essaie les sources dans l'ordre de la config. Renvoie None si rien (fond graphique)."""
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "background.jpg")
     entite = (photo_req or {}).get("entite", "").strip()
     ambiance = (photo_req or {}).get("ambiance", "").strip()
+    LAST_LOG.clear()
     for src in cfg.get("image_sources_order", ["wikimedia", "unsplash", "pexels"]):
+        if src == "unsplash" and not os.environ.get("UNSPLASH_ACCESS_KEY"):
+            LAST_LOG.append("unsplash : secret UNSPLASH_ACCESS_KEY absent")
+        if src == "pexels" and not os.environ.get("PEXELS_API_KEY"):
+            LAST_LOG.append("pexels : secret PEXELS_API_KEY absent")
         try:
             if src == "wikimedia":
                 res = wikimedia(entite, dest, cfg["user_agent"])
@@ -108,7 +118,10 @@ def find_photo(photo_req, out_dir, cfg):
                 res = None
         except Exception as e:
             print(f"[images] {src} a échoué : {e}")
+            LAST_LOG.append(f"{src} : erreur {str(e)[:200]}")
             res = None
+        if not res:
+            LAST_LOG.append(f"{src} : aucun résultat")
         if res:
             print(f"[images] photo trouvée via {src} : {res['credit']}")
             return res
