@@ -163,7 +163,7 @@ def free_test():
     print("[test] images :", paths)
 
 
-def make_reel_for(post_dir):
+def make_reel_for(post_dir, voix=False):
     """Crée posts/<dossier>/reel.mp4 à partir du post (photo recherchée à nouveau)."""
     import tempfile
     from . import reel
@@ -173,7 +173,8 @@ def make_reel_for(post_dir):
         post = json.load(f)
     with tempfile.TemporaryDirectory() as tmp:
         photo = images.find_photo(post.get("photo"), tmp, cfg)
-        out = reel.make_reel(post, os.path.join(post_dir, "reel.mp4"), cfg, photo["path"] if photo else None)
+        name = "reel_voix.mp4" if voix else "reel.mp4"
+        out = reel.make_reel(post, os.path.join(post_dir, name), cfg, photo["path"] if photo else None, voix=voix)
     print(f"[reel] {out}")
     return out
 
@@ -240,7 +241,7 @@ if __name__ == "__main__":
     if cmd == "test":
         free_test()
     elif cmd == "reel":
-        make_reel_for(sys.argv[2])
+        make_reel_for(sys.argv[2], voix=len(sys.argv) > 3 and sys.argv[3] == "voix")
     elif cmd == "check":
         check_instagram()
     elif cmd == "queue":

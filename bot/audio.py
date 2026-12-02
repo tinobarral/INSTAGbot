@@ -116,7 +116,19 @@ def pop():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 35)
 
 
-def make_audio(path, duree, events, seed=7, mood="tech"):
+def _load_voice(path):
+    with wave.open(path) as w:
+        sr, n = w.getframerate(), w.getnframes()
+        x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(float) / 32768
+        if w.getnchannels() == 2:
+            x = x[::2]
+    if sr != SR:  # rééchantillonnage simple
+        x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+    x = _hp(x, 80)
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.9
+
+
+def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
     """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime."""
     rng = np.random.default_rng(seed)
     n = int(duree * SR)
@@ -170,7 +182,15 @@ def make_audio(path, duree, events, seed=7, mood="tech"):
     fade = np.ones(n)
     fl = int(1.2 * SR)
     fade[-fl:] = np.linspace(1, 0, fl)
-    mix = music * fade + sfx
+    vbuf = np.zeros(n)
+    for at, vpath in voices or []:
+        _add(vbuf, _load_voice(vpath), at, 1.0)
+    if voices:  # la musique et les bruitages s'effacent quand la voix parle
+        env = _lp(np.abs(vbuf), 4)
+        env = env / (np.max(env) + 1e-9)
+        duck = 1 - 0.7 * np.clip(env * 3, 0, 1)
+        music, sfx = music * duck, sfx * (0.4 + 0.6 * duck)
+    mix = music * fade + sfx + vbuf * (1.6 if voices else 0)
     mix = np.tanh(mix * 1.4) / np.tanh(1.4)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
     # léger élargissement stéréo : retard de quelques ms sur un canal pour la musique

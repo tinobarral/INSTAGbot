@@ -16,7 +16,16 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import sys
+import wave
+
 from . import audio, render
+
+ROOT = Path(__file__).resolve().parent.parent
+VOICE_MODEL = ROOT / "models" / "fr_FR-siwis-medium.onnx"  # voix SIWIS, licence CC BY 4.0 (à créditer)
+# Prononciation : quelques noms que la synthèse vocale lit mal
+PRONONCIATION = {"Nvidia": "Ènvidia", "SpaceX": "Spéïce X", "IA": "I.A.", "iPhone": "aïe-faune", "AWS": "A.W.S.",
+                 "Google": "Gougueule", "Apple": "Apeul", "Amazon": "Amazone", "Meta": "Méta", "Siri": "Siri"}
 
 W, H, FPS = 1080, 1920, 30
 HOOK, SCENE, END = 3.5, 3.0, 2.5
@@ -186,6 +195,41 @@ def _background(kind, photo_uri, a, seed):
     return '<div class="fill" style="background:radial-gradient(circle at 80% 20%,#1A3350,#0D2239 60%)"></div>'
 
 
+def voice_lines(post, scenes, cfg):
+    """Texte lu par la voix off : accroche, une phrase par scène, fin."""
+    c = post["cover"]
+    if post.get("format") == "focus":
+        fz = post.get("focus") or {}
+        hook = f'{fz.get("nom", "")}. {fz.get("sous_titre", "")}'
+    else:
+        hook = (post.get("reel") or {}).get("voix_accroche") or c["titre"]
+    lines = [hook]
+    for sc in scenes:
+        if sc.get("voix"):
+            lines.append(sc["voix"])
+        elif sc.get("timeline"):
+            lines.append(" ".join(f'En {it.get("annee")}, {it.get("texte", "").rstrip(".")}.' for it in sc["timeline"]))
+        elif sc.get("chiffre"):
+            lines.append(f'{sc["chiffre"]} {sc.get("unite", "")}. {sc["texte"]}')
+        else:
+            lines.append(sc["texte"])
+    lines.append("Tous les détails sont en légende. Abonne-toi pour l'actu tech, sans le bruit.")
+    return lines
+
+
+def _say(text):
+    for mot, dit in PRONONCIATION.items():
+        text = re.sub(rf"\b{re.escape(mot)}\b", dit, text)
+    return text.replace("%", " pour cent").replace("→", "")
+
+
+def synth(text, path):
+    subprocess.run([sys.executable, "-m", "piper", "-m", str(VOICE_MODEL), "-f", path],
+                   input=_say(text).encode("utf-8"), check=True, capture_output=True)
+    with wave.open(path) as w:
+        return w.getnframes() / w.getframerate()
+
+
 def _scenes(post):
     r = post.get("reel") or {}
     scenes = r.get("scenes") or [{"texte": p} for p in r.get("points", [])]
@@ -203,16 +247,17 @@ def _timeline(items, a):
             f'<div data-in="0.1" data-d="2.4" data-k="grow" style="position:absolute;left:0;top:20px;width:6px;height:0;background:rgba(61,139,255,.55)"></div>{rows}</div>')
 
 
-def build(post, cfg, photo_uri):
+def build(post, cfg, photo_uri, vd=None):
     a = cfg["accent"]
     c = post["cover"]
     scenes = _scenes(post)
     focus = post.get("format") == "focus"
     sobre = post.get("ton") == "sobre"
-    bounds = [0, HOOK]
-    for sc in scenes:
-        bounds.append(bounds[-1] + (4.0 if sc.get("timeline") else SCENE))
-    bounds.append(bounds[-1] + END)
+    bounds = [0, max(HOOK, vd[0] + 0.9) if vd else HOOK]
+    for i, sc in enumerate(scenes):
+        base = 4.0 if sc.get("timeline") else SCENE
+        bounds.append(bounds[-1] + (max(base, vd[i + 1] + 0.8) if vd else base))
+    bounds.append(bounds[-1] + (max(END, vd[-1] + 0.9) if vd else END))
 
     tag = render.esc(post.get("categorie", "").upper())
     hud = (f'<div style="position:absolute;top:120px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between;z-index:20">'
@@ -299,15 +344,24 @@ def build(post, cfg, photo_uri):
         for b in bounds[1:-1]:
             events += [(b, "whoosh"), (b + 0.12, "pop")]
         events += [(bounds[-2] + 0.85, "chime")]
-    return html, bounds[-1], events, ("sobre" if sobre else "tech")
+    return html, bounds, events, ("sobre" if sobre else "tech")
 
 
-def make_reel(post, out_path, cfg, photo=None):
+def make_reel(post, out_path, cfg, photo=None, voix=False):
     from playwright.sync_api import sync_playwright
 
     link, fonts = render.font_css()
     photo_uri = Path(photo).resolve().as_uri() if photo else None
-    body, duree, events, mood = build(post, cfg, photo_uri)
+    vtmp = tempfile.mkdtemp()
+    voices, vd = [], None
+    if voix:
+        lines = voice_lines(post, _scenes(post), cfg)
+        vd = [synth(t, f"{vtmp}/v{i}.wav") for i, t in enumerate(lines)]
+    body, bounds, events, mood = build(post, cfg, photo_uri, vd)
+    duree = bounds[-1]
+    if voix:  # la voix démarre juste après chaque transition
+        starts = [0.35] + [b + 0.3 for b in bounds[1:-1]]
+        voices = [(t, f"{vtmp}/v{i}.wav") for i, t in enumerate(starts)]
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{link}<style>{fonts}{render.BASE_CSS}{CSS}</style>'
             f'</head><body>{body}<script>{JS}</script></body></html>')
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
@@ -321,7 +375,7 @@ def make_reel(post, out_path, cfg, photo=None):
             pg.evaluate(f"setT({i / FPS})")
             pg.locator(".reel").screenshot(path=f"{tmp}/f_{i:04d}.jpg", type="jpeg", quality=90)
         browser.close()
-        wav = audio.make_audio(f"{tmp}/son.wav", duree, events, mood=mood)
+        wav = audio.make_audio(f"{tmp}/son.wav", duree, events, mood=mood, voices=voices)
         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f_%04d.jpg", "-i", wav,

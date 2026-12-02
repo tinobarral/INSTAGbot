@@ -32,17 +32,21 @@
     "scenes": [
       {
         "texte": "Un serveur d'IA conçu pour tourner dans l'espace",
-        "icone": "satellite"
+        "icone": "satellite",
+        "voix": "Nvidia vient de présenter un serveur d'IA conçu pour tourner dans l'espace."
       },
       {
         "texte": "puces graphiques, alimentées uniquement par le soleil",
         "chiffre": "72",
-        "unite": "puces"
+        "unite": "puces",
+        "voix": "Il embarque 72 puces graphiques, alimentées uniquement par l'énergie solaire."
       },
       {
         "texte": "Les premiers lancements sont visés pour 2027",
-        "icone": "fusee"
+        "icone": "fusee",
+        "voix": "Les premiers lancements sont visés pour 2027."
       }
-    ]
+    ],
+    "voix_accroche": "Nvidia et SpaceX veulent envoyer l'intelligence artificielle en orbite."
   }
 }
