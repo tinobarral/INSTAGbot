@@ -19,7 +19,13 @@ HISTORY = os.path.join(ROOT, "posts", "history.json")
 
 def load_cfg():
     with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
-        return json.load(f)
+        cfg = json.load(f)
+    # Jeton Instagram (IG…) -> graph.instagram.com ; jeton Facebook (EA…) -> graph.facebook.com
+    token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if token:
+        host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+        cfg["instagram_api_base"] = f"https://{host}/v21.0"
+    return cfg
 
 
 def load_history():
