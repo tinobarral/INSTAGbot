@@ -29,7 +29,7 @@ def _interdit(title, nom):
 
 
 def _visage(path):
-    """True si l'image montre un visage reconnaissable (OpenCV, si installé)."""
+    """Indice de visage (OpenCV). Trop de faux positifs : sert seulement à l'audit manuel."""
     try:
         import cv2
     except ImportError:
@@ -76,11 +76,6 @@ def _wikimedia(query, nom, deja, dest, ua):
             continue
         artist = re.sub(r"\s+", " ", _strip(meta.get("Artist", {}).get("value", "")) or "Wikimedia Commons")[:60]
         _download(info.get("thumburl") or info["url"], dest, h)
-        if _visage(dest):
-            print(f"[banque] visage détecté, rejet : {title}")
-            deja.add(title)
-            os.remove(dest)
-            continue
         return {"source": "wikimedia", "titre": title, "licence": lic,
                 "credit": f"Photo : {artist} / {lic} (Wikimedia Commons)",
                 "page": info.get("descriptionurl", "")}
@@ -143,4 +138,3 @@ def audit():
 if __name__ == "__main__":
     from .main import load_cfg
     build(load_cfg())
-    audit()
