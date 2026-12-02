@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02T10:35:47.932804+00:00",
+  "date": "2026-12-02T10:36:25.147783+00:00",
   "api": "https://graph.facebook.com/v21.0",
   "secret_IG_USER_ID": true,
   "secret_IG_ACCESS_TOKEN": true,
@@ -44,6 +44,29 @@
         {
           "permission": "public_profile",
           "status": "granted"
+        }
+      ]
+    }
+  ],
+  "compte_IG_USER_ID": [
+    200,
+    {
+      "id": "17841474558111446",
+      "followers_count": 0,
+      "media_count": 0,
+      "username": "savoirparaitre"
+    }
+  ],
+  "limite_publication": [
+    200,
+    {
+      "data": [
+        {
+          "quota_usage": 0,
+          "config": {
+            "quota_total": 100,
+            "quota_duration": 86400
+          }
         }
       ]
     }
