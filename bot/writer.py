@@ -72,7 +72,7 @@ POST_CAPTION_RULES = """- "caption" : la description contient TOUTE l'info (le v
     3. « Ce que ça change pour toi » puis 1 ou 2 phrases concrètes (conseil pratique si pertinent) ;
     4. une question pour faire réagir en commentaire ;
     5. « Source : <média(s)> » ;
-    6. 6 à 10 hashtags FR sur une seule ligne.
+    6. 3 à 5 hashtags FR sur une seule ligne (Instagram en autorise 5 maximum).
   1 800 caractères maximum au total, emojis avec parcimonie (3 maximum)."""
 
 
@@ -97,7 +97,7 @@ Règles :
   courtes, 200 caractères max). Optionnel : "chiffre" = {"valeur": "6 mois", "legende": "en ligne sur l'App Store"}
   SEULEMENT si un chiffre marquant est confirmé par les sources (valeur 10 caractères max, légende 45 max).
   Au plus 2 points avec un chiffre.
-- "caption" : accroche + 2 ou 3 phrases + une question pour faire commenter + 6 à 10 hashtags FR
+- "caption" : accroche + 2 ou 3 phrases + une question pour faire commenter + 3 à 5 hashtags FR (5 maximum)
   (emojis avec parcimonie).
 
 JSON attendu :
@@ -118,6 +118,18 @@ JSON attendu :
     return normalize(post, articles, carrousel)
 
 
+def limit_hashtags(caption, maximum=5):
+    """Instagram n'accepte plus que 5 hashtags par post : on garde les 5 premiers."""
+    seen = 0
+
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= maximum else ""
+    out = re.sub(r"(?<!\w)#[\wÀ-ÿ]+", keep, caption)
+    return "\n".join(re.sub(r"[ \t]{2,}", " ", line).rstrip() for line in out.split("\n"))
+
+
 def normalize(post, articles=(), carrousel=False):
     """Vérifie la forme de la réponse et corrige ce qui peut l'être."""
     cover = post.get("cover") or {}
@@ -132,7 +144,7 @@ def normalize(post, articles=(), carrousel=False):
         post["points"] = points[:5]
     if not post.get("caption"):
         raise RuntimeError("Réponse sans description")
-    post["caption"] = post["caption"].strip()[:2100]  # limite Instagram : 2 200 caractères
+    post["caption"] = limit_hashtags(post["caption"].strip())[:2100]  # limites Instagram
     post["categorie"] = (post.get("categorie") or "TECH").upper()[:18]
     if not post.get("source_media"):
         post["source_media"] = " / ".join(dict.fromkeys(a["source"] for a in articles)) or "presse tech"
