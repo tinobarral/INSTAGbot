@@ -1,0 +1,18 @@
+{
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Oracle Redwood City February 2013 panorama.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : King of Hearts / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Oracle_Redwood_City_February_2013_panorama.jpg",
+  "requete": "Oracle Redwood Shores"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:AT&T Park July 24, 2016.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : User Coasttocoast on en.wikipedia / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:AT%26T_Park_July_24,_2016.jpg",
+  "requete": "Oracle Park San Francisco"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Meta Platforms Headquarters Menlo Park California.jpg",
+  "licence": "CC0",
+  "credit": "Photo : LPS.1 / CC0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Meta_Platforms_Headquarters_Menlo_Park_California.jpg",
+  "requete": "Meta headquarters Menlo Park"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Visitor using a Meta Quest 3 VR headset at IPP Greifswald 2025.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Siarhei Besarab / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Visitor_using_a_Meta_Quest_3_VR_headset_at_IPP_Greifswald_2025.jpg",
+  "requete": "Meta Quest headset"
+ },
+ "3.jpg": {
+  "source": "unsplash",
+  "titre": "https://unsplash.com/photos/white-concrete-building-under-blue-sky-during-daytime-TbmXTgDpqzo",
+  "licence": "Licence Unsplash",
+  "credit": "Photo : FUJIDUDEZ / Unsplash",
+  "page": "https://unsplash.com/photos/white-concrete-building-under-blue-sky-during-daytime-TbmXTgDpqzo",
+  "requete": "Facebook MPK 20 building"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:San Francisco from Pier 7 September 2013 panorama edit.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : King of Hearts / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_from_Pier_7_September_2013_panorama_edit.jpg",
+  "requete": "San Francisco Financial District"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Nasdaq MarketSite (51494550508).jpg",
+  "licence": "CC BY 2.0",
+  "credit": "Photo : ajay_suresh / CC BY 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasdaq_MarketSite_(51494550508).jpg",
+  "requete": "Nasdaq MarketSite Times Square"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:San francisco in fog with rays.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : Brocken Inaglory / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:San_francisco_in_fog_with_rays.jpg",
+  "requete": "San Francisco skyline fog"
+ }
+}

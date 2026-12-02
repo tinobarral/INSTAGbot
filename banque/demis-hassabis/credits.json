@@ -1,0 +1,18 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:King's Cross Western Concourse.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : Colin / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:King%27s_Cross_Western_Concourse.jpg",
+  "requete": "King's Cross London"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:London King's Cross Station - Kings Cross Square.jpg",
+  "licence": "CC BY-SA 2.0",
+  "credit": "Photo : ell brown / CC BY-SA 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:London_King%27s_Cross_Station_-_Kings_Cross_Square.jpg",
+  "requete": "Kings Cross Google building"
+ }
+}

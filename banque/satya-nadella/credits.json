@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Building92microsoft.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Coolcaesar / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
+  "requete": "Microsoft Redmond campus"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Microsoft sign at the Microsoft Visitor Center Building 92.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Lectrician1 / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft_sign_at_the_Microsoft_Visitor_Center_Building_92.jpg",
+  "requete": "Microsoft Building 92"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Microsoft Data Center Middenmeer, the Netherlands - 2.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : Hay Kranen / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft_Data_Center_Middenmeer,_the_Netherlands_-_2.jpg",
+  "requete": "Microsoft data center"
+ }
+}

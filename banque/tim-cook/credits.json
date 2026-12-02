@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Aerial view of Apple Park dllu.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Daniel L. Lu (user:dllu) / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
+  "requete": "Apple Park"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Apple Store - Fifth Avenue (7181848534).jpg",
+  "licence": "CC BY 2.0",
+  "credit": "Photo : Jorge Láscar from Australia / CC BY 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_Store_-_Fifth_Avenue_(7181848534).jpg",
+  "requete": "Apple Fifth Avenue store"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:114 avenue des Champs-Élysées, Paris 8e.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Thank you to indicate this credit line next to the image in  / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:114_avenue_des_Champs-%C3%89lys%C3%A9es,_Paris_8e.jpg",
+  "requete": "Apple Store Champs-Elysees"
+ }
+}

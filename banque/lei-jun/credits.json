@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:(CHN-Shanghai) Private Xiaomi SU7 沪A7WE106 2024-11-24.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : S5A-0043 / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Private_Xiaomi_SU7_%E6%B2%AAA7WE106_2024-11-24.jpg",
+  "requete": "Xiaomi SU7"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Xiaomi Headquarters Store.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : Justin Sijbolts / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_Headquarters_Store.jpg",
+  "requete": "Xiaomi headquarters Beijing"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Xiaomi Store Portugal.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Justin Sijbolts / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_Store_Portugal.jpg",
+  "requete": "Xiaomi store"
+ }
+}

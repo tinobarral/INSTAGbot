@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:2485 Augustine Drive headquarters in Santa Clara, California.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Coolcaesar / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:2485_Augustine_Drive_headquarters_in_Santa_Clara,_California.jpg",
+  "requete": "AMD headquarters Santa Clara"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:AMD Ryzen 7 1800X.jpg",
+  "licence": "CC BY-SA 2.0",
+  "credit": "Photo : Brian Wong / CC BY-SA 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg",
+  "requete": "AMD Ryzen processor"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:AMD Epyc 9754 in Dual-CPU-Socket-Serversystem (极客湾Geekerwan) 29.png",
+  "licence": "CC BY 3.0",
+  "credit": "Photo : 极客湾Geekerwan / CC BY 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:AMD_Epyc_9754_in_Dual-CPU-Socket-Serversystem_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_29.png",
+  "requete": "AMD Epyc processor"
+ }
+}

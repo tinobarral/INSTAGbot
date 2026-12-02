@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:091407-OldMarket.jpg",
+  "licence": "CC BY 3.0",
+  "credit": "Photo : Bobak Ha'Eri / CC BY 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:091407-OldMarket.jpg",
+  "requete": "Omaha Old Market"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Downtown Omaha at Night.jpg",
+  "licence": "CC BY 3.0",
+  "credit": "Photo : Pat Hawks / CC BY 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Downtown_Omaha_at_Night.jpg",
+  "requete": "Omaha skyline night"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Qwest Center - Omaha, NE.jpg",
+  "licence": "CC BY-SA 2.0",
+  "credit": "Photo : Flickr user: hyku / CC BY-SA 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Qwest_Center_-_Omaha,_NE.jpg",
+  "requete": "CHI Health Center Omaha"
+ }
+}

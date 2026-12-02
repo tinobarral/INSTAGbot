@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Aerial view of Apple Park dllu.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Daniel L. Lu (user:dllu) / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
+  "requete": "Apple Park aerial"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Apple Park Interior.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Pixelatedfacealex / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_Park_Interior.jpg",
+  "requete": "Apple Park Visitor Center"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Steve Jobs Theater - external.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : Justin Ormont / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Theater_-_external.jpg",
+  "requete": "Steve Jobs Theater"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Tokyo Shiodome-20091015-RM-171707.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Ermell / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Shiodome-20091015-RM-171707.jpg",
+  "requete": "Tokyo Shiodome"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Tokyo Tower, Minato City.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : David Kernan / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+  "requete": "Tokyo skyline night"
+ }
+}

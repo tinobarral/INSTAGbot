@@ -1,0 +1,218 @@
+[
+ {
+  "slug": "jensen-huang",
+  "nom": "Jensen Huang",
+  "role": "PDG de Nvidia",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "warren-buffett",
+  "nom": "Warren Buffett",
+  "role": "Investisseur, Berkshire Hathaway (1930-2026)",
+  "images": [
+   "1.jpg",
+   "2.jpg"
+  ]
+ },
+ {
+  "slug": "elon-musk",
+  "nom": "Elon Musk",
+  "role": "PDG de SpaceX et Tesla",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "sam-altman",
+  "nom": "Sam Altman",
+  "role": "PDG d'OpenAI",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "dario-amodei",
+  "nom": "Dario Amodei",
+  "role": "PDG d'Anthropic",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "mark-zuckerberg",
+  "nom": "Mark Zuckerberg",
+  "role": "PDG de Meta",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "john-ternus",
+  "nom": "John Ternus",
+  "role": "PDG d'Apple",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "tim-cook",
+  "nom": "Tim Cook",
+  "role": "Président exécutif d'Apple",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "satya-nadella",
+  "nom": "Satya Nadella",
+  "role": "PDG de Microsoft",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "sundar-pichai",
+  "nom": "Sundar Pichai",
+  "role": "PDG d'Alphabet et Google",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "demis-hassabis",
+  "nom": "Demis Hassabis",
+  "role": "PDG de Google DeepMind",
+  "images": [
+   "1.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "andy-jassy",
+  "nom": "Andy Jassy",
+  "role": "PDG d'Amazon",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "jeff-bezos",
+  "nom": "Jeff Bezos",
+  "role": "Fondateur d'Amazon et Blue Origin",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "lisa-su",
+  "nom": "Lisa Su",
+  "role": "PDG d'AMD",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "larry-ellison",
+  "nom": "Larry Ellison",
+  "role": "Fondateur d'Oracle",
+  "images": [
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "alex-karp",
+  "nom": "Alex Karp",
+  "role": "PDG de Palantir",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "arthur-mensch",
+  "nom": "Arthur Mensch",
+  "role": "PDG de Mistral AI",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "xavier-niel",
+  "nom": "Xavier Niel",
+  "role": "Fondateur de Free (Iliad)",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "lei-jun",
+  "nom": "Lei Jun",
+  "role": "PDG de Xiaomi",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "he-xiaopeng",
+  "nom": "He Xiaopeng",
+  "role": "PDG de XPeng",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "masayoshi-son",
+  "nom": "Masayoshi Son",
+  "role": "PDG de SoftBank",
+  "images": [
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "greg-abel",
+  "nom": "Greg Abel",
+  "role": "PDG de Berkshire Hathaway",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ }
+]

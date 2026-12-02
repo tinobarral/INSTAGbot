@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:San Francisco (CA, USA), Pioneer Park, Blick auf Russian Hill -- 2022 -- 3085.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Dietmar Rabich / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Pioneer_Park,_Blick_auf_Russian_Hill_--_2022_--_3085.jpg",
+  "requete": "Pioneer Building San Francisco"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Memorial Day 2020 - San Francisco Under Quarantine (49935629483).jpg",
+  "licence": "CC BY 2.0",
+  "credit": "Photo : Christopher Michel from San Francisco, USA / CC BY 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Memorial_Day_2020_-_San_Francisco_Under_Quarantine_(49935629483).jpg",
+  "requete": "Mission District San Francisco"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Golden Gate Bridge and San Francisco skyline from Hawk Hill at Blue Hour dllu.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Daniel L. Lu (user:dllu) Camera location37° 49′ 39.52″ N, 12 / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_San_Francisco_skyline_from_Hawk_Hill_at_Blue_Hour_dllu.jpg",
+  "requete": "San Francisco skyline night"
+ }
+}
