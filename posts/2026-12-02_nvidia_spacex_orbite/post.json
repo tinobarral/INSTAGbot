@@ -29,10 +29,20 @@
     "slide_1.jpg"
   ],
   "reel": {
-    "points": [
-      "Un serveur d'IA conçu pour fonctionner dans l'espace",
-      "72 puces graphiques, alimentées uniquement par le soleil",
-      "Premiers lancements visés pour 2027"
+    "scenes": [
+      {
+        "texte": "Un serveur d'IA conçu pour tourner dans l'espace",
+        "icone": "satellite"
+      },
+      {
+        "texte": "puces graphiques, alimentées uniquement par le soleil",
+        "chiffre": "72",
+        "unite": "puces"
+      },
+      {
+        "texte": "Les premiers lancements sont visés pour 2027",
+        "icone": "fusee"
+      }
     ]
   }
 }
