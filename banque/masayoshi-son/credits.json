@@ -14,5 +14,13 @@
   "credit": "Photo : Alexandar Vujadinovic / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:A_sunrise_and_skyscrapers_as_seen_from_Shiodome,_Tokyo.jpg",
   "requete": "Shiodome skyscrapers Tokyo"
+ },
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Tokyo Tower at night 2.JPG",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : kakidai / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_2.JPG",
+  "requete": "Tokyo Tower night"
  }
 }

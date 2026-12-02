@@ -14,5 +14,13 @@
   "credit": "Photo : Nolabob / CC0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Nighttime_Denver_Skyline.jpg",
   "requete": "Denver skyline night"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Denver capitol.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : Hustvedt / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Denver_capitol.jpg",
+  "requete": "Colorado State Capitol Denver"
  }
 }

@@ -14,5 +14,13 @@
   "credit": "Photo : Kim Shiflett / Public domain (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:New_Shepard_capsule_01_(cropped).jpg",
   "requete": "New Shepard capsule"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Blue Origin Canaveral Rocket Factory - Sadik Hakan Guris - 2017.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Sadik hakan / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Origin_Canaveral_Rocket_Factory_-_Sadik_Hakan_Guris_-_2017.jpg",
+  "requete": "Blue Origin rocket factory Florida"
  }
 }
