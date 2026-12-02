@@ -54,5 +54,29 @@
   "credit": "Photo : Bernard Spragg. NZ from Christchurch, New Zealand / CC0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Dirt_bike_riders._(20177425090).jpg",
   "requete": "Motocross dirt bike"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Paris Motor Show 2018, Paris (1Y7A1632).jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Matti Blume / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_Motor_Show_2018,_Paris_(1Y7A1632).jpg",
+  "requete": "Bugatti Divo Paris Motor Show"
+ },
+ "4.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Pininfarina Battista, GIMS 2019, Le Grand-Saconnex (GIMS9970).jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Matti Blume / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista,_GIMS_2019,_Le_Grand-Saconnex_(GIMS9970).jpg",
+  "requete": "Pininfarina Battista Geneva Motor Show"
+ },
+ "6.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Porsche 911 Turbo 3.3 Cabriolet Flachbau in the Porsche-Museum (2009) IMG 2762.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Alexander Migl / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Porsche_911_Turbo_3.3_Cabriolet_Flachbau_in_the_Porsche-Museum_(2009)_IMG_2762.jpg",
+  "requete": "Porsche 930 Turbo museum"
  }
 }
