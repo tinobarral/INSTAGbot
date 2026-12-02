@@ -148,7 +148,7 @@ def make_audio(path, duree, events, seed=7):
         elif kind == "tick":
             _add(sfx, tick(), at, 0.25)
         elif kind == "whoosh":
-            _add(sfx, whoosh(rng), max(at - 0.3, 0), 0.5)
+            _add(sfx, whoosh(rng), max(at - 0.3, 0), 0.22)
         elif kind == "pop":
             _add(sfx, pop(), at, 0.35)
         elif kind == "chime":

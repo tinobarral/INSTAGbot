@@ -12,7 +12,7 @@ def _post(url, data):
     return js
 
 
-def _wait_ready(base, container_id, token, tries=30):
+def _wait_ready(base, container_id, token, tries=30, pause=5):
     for _ in range(tries):
         r = requests.get(f"{base}/{container_id}", params={"fields": "status_code", "access_token": token}, timeout=30)
         status = r.json().get("status_code")
@@ -20,7 +20,7 @@ def _wait_ready(base, container_id, token, tries=30):
             return
         if status == "ERROR":
             raise RuntimeError(f"Conteneur {container_id} en erreur")
-        time.sleep(5)
+        time.sleep(pause)
     raise RuntimeError(f"Conteneur {container_id} pas prêt à temps")
 
 
@@ -44,5 +44,14 @@ def publish_single(image_url, caption, ig_user_id, token, base):
     """Publie une seule image (URL publique JPEG) avec sa description. Renvoie l'id du post."""
     js = _post(f"{base}/{ig_user_id}/media", {"image_url": image_url, "caption": caption, "access_token": token})
     _wait_ready(base, js["id"], token)
+    res = _post(f"{base}/{ig_user_id}/media_publish", {"creation_id": js["id"], "access_token": token})
+    return res["id"]
+
+
+def publish_reel(video_url, caption, ig_user_id, token, base):
+    """Publie une vidéo (URL publique MP4) en Reel, aussi visible dans la grille. Renvoie l'id du post."""
+    js = _post(f"{base}/{ig_user_id}/media", {"media_type": "REELS", "video_url": video_url, "caption": caption,
+                                               "share_to_feed": "true", "access_token": token})
+    _wait_ready(base, js["id"], token, tries=60, pause=10)  # le traitement vidéo peut prendre quelques minutes
     res = _post(f"{base}/{ig_user_id}/media_publish", {"creation_id": js["id"], "access_token": token})
     return res["id"]

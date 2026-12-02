@@ -30,7 +30,9 @@ jobs:
           for f in publish/*.txt; do
             case "$f" in *.done.txt|*.error.txt) continue;; esac
             d=$(basename "$f" .txt)
-            if out=$(python -m bot.main publish "posts/$d" 2>&1); then
+            mode=""
+            case "$d" in *.reel) mode="reel"; dir="${d%.reel}";; *) dir="$d";; esac
+            if out=$(python -m bot.main publish "posts/$dir" $mode 2>&1); then
               echo "$out" | tail -1 > "publish/$d.done.txt"
             else
               echo "$out" | tail -5 > "publish/$d.error.txt"

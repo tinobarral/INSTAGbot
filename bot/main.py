@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 
 from . import images, news, render, writer
-from .publish import publish_carousel, publish_single
+from .publish import publish_carousel, publish_reel, publish_single
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "posts", "history.json")
@@ -128,7 +128,7 @@ def from_queue():
     return outs
 
 
-def publish(post_dir):
+def publish(post_dir, reel=False):
     cfg = load_cfg()
     post_dir = os.path.join(ROOT, post_dir) if not os.path.isabs(post_dir) else post_dir
     with open(os.path.join(post_dir, "post.json"), encoding="utf-8") as f:
@@ -138,7 +138,11 @@ def publish(post_dir):
     rel = os.path.relpath(post_dir, ROOT).replace(os.sep, "/")
     urls = [f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/{name}" for name in post["slides_files"]]
     args = (post["caption_final"], os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_base"])
-    media_id = publish_single(urls[0], *args) if len(urls) == 1 else publish_carousel(urls, *args)
+    if reel:
+        video = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}/reel.mp4"
+        media_id = publish_reel(video, *args)
+    else:
+        media_id = publish_single(urls[0], *args) if len(urls) == 1 else publish_carousel(urls, *args)
     print(f"[main] publié sur Instagram : {media_id}")
 
 
@@ -244,6 +248,6 @@ if __name__ == "__main__":
     elif cmd == "generate":
         generate()
     elif cmd == "publish":
-        publish(sys.argv[2])
+        publish(sys.argv[2], reel=len(sys.argv) > 3 and sys.argv[3] == "reel")
     else:
         raise SystemExit(__doc__)
