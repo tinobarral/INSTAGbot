@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-02T10:52:35.373512+00:00",
+  "date": "2026-12-02T12:14:44.472774+00:00",
   "api": "https://graph.facebook.com/v21.0",
   "secret_IG_USER_ID": true,
   "secret_IG_ACCESS_TOKEN": true,
   "jeton_diagnostic": {
-    "longueur": 193,
+    "longueur": 194,
     "debut": "EAG",
     "espaces_ou_retours_a_la_ligne": false,
     "guillemets": false
@@ -25,6 +25,10 @@
           "status": "granted"
         },
         {
+          "permission": "business_management",
+          "status": "granted"
+        },
+        {
           "permission": "instagram_basic",
           "status": "granted"
         },
@@ -39,6 +43,22 @@
         {
           "permission": "public_profile",
           "status": "granted"
+        },
+        {
+          "permission": "ads_management",
+          "status": "declined"
+        },
+        {
+          "permission": "ads_read",
+          "status": "declined"
+        },
+        {
+          "permission": "instagram_manage_comments",
+          "status": "declined"
+        },
+        {
+          "permission": "instagram_manage_messages",
+          "status": "declined"
         }
       ]
     }
@@ -46,38 +66,52 @@
   "pages_et_comptes_instagram": [
     200,
     {
-      "data": []
+      "data": [
+        {
+          "name": "Savoir paraître ",
+          "instagram_business_account": {
+            "id": "17841474558111446",
+            "username": "savoirparaitre"
+          },
+          "id": "1549642514889752"
+        }
+      ],
+      "paging": {
+        "cursors": {
+          "before": "QVFIVFNXS0FWQU9oTXRRRG1WNlpWS0kxeENLa1A1WFRmMHIzTmxJZAllMQUV0YVdlcUs4LVJDaEhxRlFKSzBfSk5IdTh5WEhvTW1GOHFyeXFOZAi1PSFljTDd3",
+          "after": "QVFIVFNXS0FWQU9oTXRRRG1WNlpWS0kxeENLa1A1WFRmMHIzTmxJZAllMQUV0YVdlcUs4LVJDaEhxRlFKSzBfSk5IdTh5WEhvTW1GOHFyeXFOZAi1PSFljTDd3"
+        }
+      }
     }
   ],
   "depot_public": true,
   "validite_jeton": {
     "type": "USER",
     "expire_le": "2027-01-31T10:49:32+00:00",
-    "acces_donnees_expire_le": "2027-03-02T10:48:38+00:00",
+    "acces_donnees_expire_le": "2027-03-02T12:13:25+00:00",
     "valide": true
   },
   "compte_IG_USER_ID": [
-    400,
+    200,
     {
-      "error": {
-        "message": "Unsupported get request. Object with ID '17841474558111446' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "code": 100,
-        "type": "GraphMethodException",
-        "error_subcode": 33,
-        "fbtrace_id": "AGM12kODqy1ZOC--52gEimv"
-      }
+      "id": "17841474558111446",
+      "followers_count": 0,
+      "media_count": 0,
+      "username": "savoirparaitre"
     }
   ],
   "limite_publication": [
-    400,
+    200,
     {
-      "error": {
-        "message": "Unsupported get request. Object with ID '17841474558111446' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "code": 100,
-        "type": "GraphMethodException",
-        "error_subcode": 33,
-        "fbtrace_id": "AF9WsvXZM-A778LFo3p7uHp"
-      }
+      "data": [
+        {
+          "quota_usage": 0,
+          "config": {
+            "quota_total": 100,
+            "quota_duration": 86400
+          }
+        }
+      ]
     }
   ]
 }
