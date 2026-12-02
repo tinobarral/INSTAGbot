@@ -1,0 +1,61 @@
+name: Outils vidéo
+
+# FFmpeg, yt-dlp, Whisper et Hyperframes (installés par outils/installer.sh).
+# - Un fichier medias/demandes/<nom>.txt = une commande à exécuter (voir medias/demandes/README.md),
+#   ex. « transcrire posts/<dossier>/reel.mp4 ». Le résultat est enregistré dans le dépôt.
+# - Lancement manuel (Run workflow) = essai complet des 4 outils, sans rien enregistrer.
+on:
+  push:
+    branches: [main]
+    paths: ["medias/demandes/*.txt"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: outils-video
+  cancel-in-progress: false
+
+jobs:
+  outils:
+    runs-on: ubuntu-latest
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      HYPERFRAMES_NO_UPDATE_CHECK: "1"
+      HYPERFRAMES_SKIP_SKILLS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-outils.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Modèles Whisper (gardés d'un run à l'autre)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ runner.os }}-v1
+      - name: Installer FFmpeg, yt-dlp, Whisper et Hyperframes
+        run: |
+          bash outils/installer.sh
+          npx hyperframes browser ensure
+      - name: Essai des outils (lancement manuel)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python -m bot.outils essai
+      - name: Traiter les demandes
+        if: ${{ github.event_name == 'push' }}
+        run: python -m bot.outils lot medias/demandes
+      - name: Enregistrer
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          git config user.name "savoirparaitre-bot"
+          git config user.email "savoirparaitre-bot@users.noreply.github.com"
+          git add -A medias posts
+          git commit -m "Outils vidéo : demandes traitées" || exit 0
+          git pull --rebase
+          git push

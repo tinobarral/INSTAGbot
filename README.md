@@ -85,6 +85,32 @@ Onglet **Actions → « Post du jour » → Run workflow**. Au bout de 2 à 3 mi
   `fin_titre` / `fin_mot_cle`. Les gabarits sont dans `bot/render.py` (palette Nuit, Encre, Brume, Papier ;
   titres Archivo condensé, texte Inter, tags JetBrains Mono).
 
+## Outils de production vidéo
+Quatre outils complètent la chaîne des Reels :
+
+| Outil | Rôle |
+|---|---|
+| **FFmpeg** | Montage, encodage, extraction audio (déjà utilisé par les Reels et les films) |
+| **yt-dlp** | Téléchargement d'une vidéo ou d'un son depuis une URL (contenus libres de droits ou à nous) |
+| **Whisper** (faster-whisper) | Transcription : sous-titres `.srt` et horodatage mot à mot |
+| **Hyperframes** | Vidéos écrites en HTML + GSAP, rendues en MP4 (motion design, sous-titres animés) |
+
+Installation (une commande, sans risque à relancer) : `bash outils/installer.sh`, puis vérification avec
+`python -m bot.outils verifier`, ou essai complet avec `python -m bot.outils essai`.
+
+Usage :
+```
+python -m bot.outils transcrire posts/<dossier>/reel.mp4      # reel.srt + reel.mots.json
+python -m bot.outils telecharger <url> [--audio]              # dans medias/
+python -m bot.outils hyperframes <projet> [--sortie x.mp4]    # rendu d'une composition
+```
+Sur GitHub : déposer la commande dans `medias/demandes/<nom>.txt` (workflow « Outils vidéo », voir
+`medias/demandes/README.md`). Lancer ce workflow à la main (Run workflow) fait un essai complet des 4 outils.
+
+Whisper utilise le modèle `small` par défaut (466 Mo, téléchargé une fois depuis Hugging Face) ; `--modele medium`
+est plus précis. Le fichier `.mots.json` s'importe tel quel dans un projet Hyperframes
+(`npx hyperframes transcribe reel.mots.json`) pour des sous-titres animés mot à mot.
+
 ## Garde-fous intégrés
 - Le bot ne garde que les photos sous licence libre (CC0, CC BY, CC BY-SA, domaine public), écarte les logos et crédite chaque photo sur la couverture et dans la légende.
 - Il respecte les règles d'Unsplash (signalement du téléchargement, crédit du photographe).

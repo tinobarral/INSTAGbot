@@ -1,0 +1,5 @@
+# Outils de production vidéo (installés par outils/installer.sh, en plus de requirements.txt)
+# yt-dlp : à garder à jour, les sites changent souvent ([default] = moteur JS pour YouTube)
+yt-dlp[default]>=2026.11.23
+# Whisper (modèles OpenAI) sur le moteur CTranslate2 : 4× plus rapide sur CPU, sans PyTorch
+faster-whisper>=1.2.1,<2

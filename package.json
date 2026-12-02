@@ -1,0 +1,14 @@
+{
+  "name": "instagbot",
+  "private": true,
+  "description": "Outils Node du bot Savoir Paraître : Hyperframes (vidéos écrites en HTML, rendues en MP4).",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "hyperframes": "hyperframes"
+  },
+  "dependencies": {
+    "hyperframes": "0.10.10"
+  }
+}
