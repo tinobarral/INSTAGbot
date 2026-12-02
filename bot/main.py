@@ -153,10 +153,44 @@ def free_test():
     print("[test] images :", paths)
 
 
+def check_instagram():
+    """Test de connexion en lecture seule (aucune publication). Résultat dans checks/instagram_result.json."""
+    import requests
+    cfg = load_cfg()
+    base = cfg["instagram_api_base"]
+    token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    res = {"date": datetime.now(timezone.utc).isoformat(), "api": base,
+           "secret_IG_USER_ID": bool(uid), "secret_IG_ACCESS_TOKEN": bool(token)}
+
+    def get(path, fields):
+        r = requests.get(f"{base}/{path}", params={"fields": fields, "access_token": token}, timeout=30)
+        try:
+            js = r.json()
+        except ValueError:
+            js = {"raw": r.text[:200]}
+        return r.status_code, js
+
+    if token:
+        res["me"] = get("me", "user_id,username,account_type,media_count")
+        if uid:
+            res["compte_IG_USER_ID"] = get(uid, "username,account_type")
+            res["limite_publication"] = get(f"{uid}/content_publishing_limit", "quota_usage,config")
+    text = json.dumps(res, ensure_ascii=False, indent=2)
+    if token:
+        text = text.replace(token, "***")  # le jeton ne doit jamais apparaître
+    os.makedirs(os.path.join(ROOT, "checks"), exist_ok=True)
+    with open(os.path.join(ROOT, "checks", "instagram_result.json"), "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    print(text)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "generate"
     if cmd == "test":
         free_test()
+    elif cmd == "check":
+        check_instagram()
     elif cmd == "queue":
         from_queue()
     elif cmd == "generate":
