@@ -267,7 +267,13 @@ def synth(text, path, voix="siwis"):
         return w.getnframes() / w.getframerate()
 
 
+TOP_SCENE = 2.8   # durée d'un élément du Top
+
+
 def _scenes(post):
+    if post.get("format") == "top":
+        items = (post.get("top") or {}).get("items", [])[:10]
+        return [it for it in items if it.get("texte")]
     r = post.get("reel") or {}
     scenes = r.get("scenes") or [{"texte": p} for p in r.get("points", [])]
     maxi = 4 if post.get("format") == "focus" else 3
@@ -293,10 +299,11 @@ def build(post, cfg, photo_uri, vd=None):
     c = post["cover"]
     scenes = _scenes(post)
     focus = post.get("format") == "focus"
+    top = post.get("format") == "top"
     sobre = post.get("ton") == "sobre"
     bounds = [0, max(HOOK, vd[0] + 0.9) if vd else HOOK]
     for i, sc in enumerate(scenes):
-        base = 4.0 if sc.get("timeline") else SCENE
+        base = 4.0 if sc.get("timeline") else (TOP_SCENE if top else SCENE)
         bounds.append(bounds[-1] + (max(base, vd[i + 1] + 0.8) if vd else base))
     bounds.append(bounds[-1] + (max(END, vd[-1] + 0.9) if vd else END))
 
@@ -327,7 +334,8 @@ def build(post, cfg, photo_uri, vd=None):
                f'<div style="position:absolute;left:64px;right:64px;top:{1180 - 70 * len(lines)}px">'
                f'<div class="display" style="font-size:{_fit_size(lines, 136)}px;line-height:0.95">{tl}</div>'
                f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
-               f'{render.esc(post.get("source_media", "").upper())} · {len(scenes)} INFOS ↓</div></div></div>']
+               f'{render.esc(post.get("source_media", "").upper())} · '
+               f'{("TOP " + str(len(scenes))) if top else (str(len(scenes)) + " INFOS")} ↓</div></div></div>']
 
     # 2) une scène par info, décor différent à chaque fois
     kinds = ["pan", "orbit", "grid"] if photo_uri else ["orbit", "grid", "orbit"]
@@ -341,7 +349,41 @@ def build(post, cfg, photo_uri, vd=None):
                 return _background("kb", f.resolve().as_uri(), a, i + 2)
         return _background(kinds[i % 3], photo_uri, a, i + 2)
 
+    n_top = len(scenes)
     for i, sc in enumerate(scenes):
+        if top:
+            rang = sc.get("rang", n_top - i)
+            # échelle 10 → 1 sur le côté, rang courant en couleur
+            ladder = "".join(
+                f'<div class="mono" style="font-weight:700;font-size:{40 if r == rang else 30}px;'
+                f'color:{a if r == rang else "rgba(255,255,255,.28)"};text-align:right">{r}</div>'
+                for r in range(n_top, 0, -1))
+            num = _parse_number(sc.get("chiffre", "")) if sc.get("chiffre") else None
+            if num:
+                val, pre, suf = num
+                big = (f'<div class="display" data-in="0.35" data-d="0.8" data-k="count" data-to="{val}" data-pre="{render.esc(pre)}" '
+                       f'data-suf="{render.esc(suf)}" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], 190, 800)}px;line-height:0.9;color:#fff">0</div>')
+            elif sc.get("chiffre"):
+                big = (f'<div class="display" data-in="0.35" data-d="0.45" data-k="pop" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], 190, 800)}px;'
+                       f'line-height:0.9;color:#fff;transform-origin:left bottom">{render.esc(sc["chiffre"])}</div>')
+            else:
+                ic = re.sub(r"<(path|rect|circle)", r'<\1 pathLength="1"', ICONS.get(sc.get("icone", ""), ICONS["eclair"]))
+                big = (f'<div data-in="0.3" data-d="0.4" data-k="pop" style="opacity:0;width:200px;height:200px;border-radius:50%;background:#071423;'
+                       f'border:3px solid #24405F;display:flex;align-items:center;justify-content:center">'
+                       f'<svg data-in="0.4" data-d="0.7" data-k="draw" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="{a}" '
+                       f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1">{ic}</svg></div>')
+            unit = (f'<div class="mono" data-in="0.6" data-d="0.35" style="opacity:0;margin-top:-6px;font-weight:700;font-size:38px;'
+                    f'letter-spacing:2px;color:#9FB3C8">{render.esc(sc.get("unite", "").upper())}</div>') if sc.get("unite") else ""
+            out.append(
+                f'<div class="scene">{decor(i, sc)}'
+                f'<div style="position:absolute;right:56px;top:470px;display:flex;flex-direction:column;gap:14px">{ladder}</div>'
+                f'<div style="position:absolute;left:64px;right:170px;top:430px;display:flex;flex-direction:column;gap:34px">'
+                f'<div class="mono" data-in="0.02" data-d="0.25" style="opacity:0;font-weight:700;font-size:34px;letter-spacing:3px;color:#9FB3C8">'
+                f'{render.esc((post.get("top") or {}).get("titre", "TOP").upper())}</div>'
+                f'<div class="display" data-in="0.08" data-d="0.35" data-k="pop" style="opacity:0;font-size:230px;line-height:0.8;color:transparent;'
+                f'-webkit-text-stroke:5px {a};transform-origin:left bottom">#{rang}</div>'
+                f'{big}{unit}{_words(sc["texte"], 0.9)}</div></div>')
+            continue
         if sc.get("timeline"):
             head = (f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:40px;letter-spacing:2px;color:#9FB3C8">'
                     f'{render.esc((sc.get("texte") or "").upper())}</div>')
