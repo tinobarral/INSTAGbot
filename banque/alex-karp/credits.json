@@ -1,20 +1,4 @@
 {
- "1.jpg": {
-  "source": "wikimedia",
-  "titre": "File:Denver Skyline - Illustration.jpg",
-  "licence": "CC BY 2.0",
-  "credit": "Photo : Familydestinationsguide.com Images / CC BY 2.0 (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:Denver_Skyline_-_Illustration.jpg",
-  "requete": "Denver skyline"
- },
- "2.jpg": {
-  "source": "wikimedia",
-  "titre": "File:Fairmont Le Montreux-Palace.jpg",
-  "licence": "CC BY-SA 4.0",
-  "credit": "Photo : Markus Schweizer / CC BY-SA 4.0 (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Le_Montreux-Palace.jpg",
-  "requete": "Palantir Technologies office"
- },
  "3.jpg": {
   "source": "wikimedia",
   "titre": "File:Denver union station.jpg",

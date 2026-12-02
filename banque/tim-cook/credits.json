@@ -1,12 +1,4 @@
 {
- "1.jpg": {
-  "source": "wikimedia",
-  "titre": "File:Aerial view of Apple Park dllu.jpg",
-  "licence": "CC BY-SA 4.0",
-  "credit": "Photo : Daniel L. Lu (user:dllu) / CC BY-SA 4.0 (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
-  "requete": "Apple Park"
- },
  "2.jpg": {
   "source": "wikimedia",
   "titre": "File:Apple Store - Fifth Avenue (7181848534).jpg",

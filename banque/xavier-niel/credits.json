@@ -1,12 +1,4 @@
 {
- "1.jpg": {
-  "source": "wikimedia",
-  "titre": "File:Gare du Nord night Paris FRA 001.JPG",
-  "licence": "CC BY-SA 3.0",
-  "credit": "Photo : ignis / CC BY-SA 3.0 (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:Gare_du_Nord_night_Paris_FRA_001.JPG",
-  "requete": "Station F Paris interior"
- },
  "2.jpg": {
   "source": "wikimedia",
   "titre": "File:Halle Freyssinet, Paris 13e.jpg",
@@ -14,13 +6,5 @@
   "credit": "Photo : Celette / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Halle_Freyssinet,_Paris_13e.jpg",
   "requete": "Station F Halle Freyssinet"
- },
- "3.jpg": {
-  "source": "wikimedia",
-  "titre": "File:Petit Palais from Northeast, 8th arrondissement, Paris.jpg",
-  "licence": "Public domain",
-  "credit": "Photo : Julian Lupyan / Public domain (Wikimedia Commons)",
-  "page": "https://commons.wikimedia.org/wiki/File:Petit_Palais_from_Northeast,_8th_arrondissement,_Paris.jpg",
-  "requete": "Paris 8th arrondissement"
  }
 }

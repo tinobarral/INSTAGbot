@@ -28,6 +28,28 @@ def _interdit(title, nom):
     return False
 
 
+def _visage(path):
+    """True si l'image montre un visage reconnaissable (OpenCV, si installé)."""
+    try:
+        import cv2
+    except ImportError:
+        return False
+    img = cv2.imread(path)
+    if img is None:
+        return False
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    h, w = g.shape
+    m = max(24, int(min(h, w) * 0.035))
+    for casc in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml"):
+        det = cv2.CascadeClassifier(os.path.join(getattr(getattr(cv2, "data", None), "haarcascades", ""), casc))
+        if det.empty():
+            print("[banque] détecteur de visages indisponible")
+            return False
+        if len(det.detectMultiScale(g, scaleFactor=1.1, minNeighbors=6, minSize=(m, m))):
+            return True
+    return False
+
+
 def _wikimedia(query, nom, deja, dest, ua):
     params = {
         "action": "query", "format": "json", "generator": "search",
@@ -49,10 +71,16 @@ def _wikimedia(query, nom, deja, dest, ua):
             continue
         if not any(lic.lower().startswith(k) for k in FREE_LICENSES):
             continue
-        if info.get("width", 0) < 1200 or info.get("height", 0) < 800:
+        w, hh = info.get("width", 0), info.get("height", 0)
+        if w < 1200 or hh < 800 or w / max(hh, 1) > 2.0:  # trop petit ou panorama
             continue
         artist = re.sub(r"\s+", " ", _strip(meta.get("Artist", {}).get("value", "")) or "Wikimedia Commons")[:60]
         _download(info.get("thumburl") or info["url"], dest, h)
+        if _visage(dest):
+            print(f"[banque] visage détecté, rejet : {title}")
+            deja.add(title)
+            os.remove(dest)
+            continue
         return {"source": "wikimedia", "titre": title, "licence": lic,
                 "credit": f"Photo : {artist} / {lic} (Wikimedia Commons)",
                 "page": info.get("descriptionurl", "")}
@@ -62,13 +90,15 @@ def _wikimedia(query, nom, deja, dest, ua):
 def build(cfg):
     with open(os.path.join(ROOT, "personnalites.json"), encoding="utf-8") as f:
         personnes = json.load(f)
+    rpath = os.path.join(ROOT, "rejets.json")
+    rejets = set(json.load(open(rpath, encoding="utf-8"))) if os.path.exists(rpath) else set()
     index = []
     for p in personnes:
         d = os.path.join(ROOT, p["slug"])
         os.makedirs(d, exist_ok=True)
         cpath = os.path.join(d, "credits.json")
         credits = json.load(open(cpath, encoding="utf-8")) if os.path.exists(cpath) else {}
-        deja = {c.get("titre") for c in credits.values()}
+        deja = {c.get("titre") for c in credits.values()} | rejets
         for i, q in enumerate(p["requetes"], 1):
             name = f"{i}.jpg"
             if name in credits and os.path.exists(os.path.join(d, name)):
@@ -102,6 +132,15 @@ def build(cfg):
     print(f"[banque] {sum(len(x['images']) for x in index)} images pour {len(index)} personnalités")
 
 
+def audit():
+    """Signale (sans supprimer) les images gardées où un visage est détecté."""
+    import glob
+    for f in sorted(glob.glob(os.path.join(ROOT, "*", "*.jpg"))):
+        if _visage(f):
+            print(f"[audit] visage possible : {f}")
+
+
 if __name__ == "__main__":
     from .main import load_cfg
     build(load_cfg())
+    audit()
