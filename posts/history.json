@@ -16,5 +16,43 @@
       "https://www.macrumors.com/2026/11/30/app-store-spyware-issue/",
       "https://www.engadget.com/2331602/a-government-spyware-app-was-reportedly-on-the-app-store-for-six-months/"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "dir": "2026-12-02_nvidia_spacex_orbite",
+    "sources": [
+      "https://thenextweb.com/news/nvidia-spacex-kyber-galaxy-vera-rubin-orbit",
+      "https://www.trendingtopics.eu/nvidia-kyber-galaxy-spacex-orbital-data-centers/",
+      "https://datacentremagazine.com/news/spacex-codesigns-nvidia-kyber-galaxy-orbital-data-centre",
+      "https://en.sedaily.com/world/2026/12/02/nvidia-teams-with-spacex-to-put-data-centers-in-orbit"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "dir": "2026-12-02_google_ia_optout",
+    "sources": [
+      "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+      "https://gigantum.net/article/tech/ai/3a1f254c7882e8",
+      "https://news.ssbcrack.com/google-lets-users-opt-out-of-ai-training-while-keeping-search-history-on/"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "dir": "2026-12-02_amazon_ergo",
+    "sources": [
+      "https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips",
+      "https://thenewstack.io/aws-ergo-model/",
+      "https://www.anews.com.tr/world/2026/12/01/amazon-unveils-open-weight-ergo-ai-model-faster-inference-chip",
+      "https://www.how2shout.com/news/amazon-ergo-launched-a-free-open-weight-coding-model-built-for-ai-agents.html"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "dir": "2026-12-02_siri_medias",
+    "sources": [
+      "https://deadline.com/2026/11/apple-cnn-ai-partnership-1237235295/",
+      "https://www.pymnts.com/news/artificial-intelligence/2026/apple-strikes-deals-with-over-25-news-publishers-to-feed-siri-ai/",
+      "https://www.technology.org/2026/12/01/apple-siri-ai-news-publishers-ap-bbc-cnn-partnerships/"
+    ]
   }
 ]

@@ -1,0 +1,25 @@
+🚀 Nvidia et SpaceX préparent des centres de données… dans l'espace.
+
+Ce qu'il faut savoir
+→ Nvidia a présenté le 1er décembre Kyber Galaxy, un serveur d'IA conçu avec SpaceX pour fonctionner en orbite.
+→ Il réunit 72 puces graphiques et 36 processeurs : la puissance d'un serveur au sol, dans un format trois fois plus compact.
+→ Il équipera les satellites Starmind de SpaceX, en orbite basse et alimentés uniquement par le soleil.
+→ Pour évacuer la chaleur, des radiateurs se déploient une fois dans l'espace.
+→ Les premiers lancements sont visés pour 2027.
+
+Ce que ça change pour toi
+Rien dans l'immédiat. Mais l'IA réclame toujours plus d'énergie et de place, et l'espace devient une piste sérieuse. SpaceX prévient toutefois que ces centres de données pourraient ne jamais être rentables.
+
+Des serveurs d'IA dans l'espace : idée de génie ou pure folie ? Dis-le en commentaire.
+
+Source : Nvidia / The Next Web
+📸 Photo : SpaceX / CC0 (Wikimedia Commons)
+
+#tech #ia #nvidia #spacex #espace #datacenter #innovation
+
+---
+Sources (à vérifier, ne pas publier) :
+https://thenextweb.com/news/nvidia-spacex-kyber-galaxy-vera-rubin-orbit
+https://www.trendingtopics.eu/nvidia-kyber-galaxy-spacex-orbital-data-centers/
+https://datacentremagazine.com/news/spacex-codesigns-nvidia-kyber-galaxy-orbital-data-centre
+https://en.sedaily.com/world/2026/12/02/nvidia-teams-with-spacex-to-put-data-centers-in-orbit

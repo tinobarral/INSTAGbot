@@ -1,0 +1,23 @@
+🔒 Google fait marche arrière sur l'entraînement de son IA.
+
+Ce qu'il faut savoir
+→ Un nouveau réglage va te permettre d'empêcher Google d'utiliser ton activité pour entraîner ses IA génératives.
+→ Tu pourras le faire tout en gardant ton historique (suggestions, recherches passées).
+→ Jusqu'ici, pour dire non, il fallait couper tout l'historique des services de recherche.
+→ Sont concernés : la Recherche, Maps, Shopping, Flights, Hotels, Traduction et Actualités.
+→ L'option arrive progressivement dans le monde au cours des prochains mois et ne vaut que pour ton activité future.
+
+Ce que ça change pour toi
+Garde un œil sur la page « Historique des services de recherche » de ton compte Google (myactivity.google.com). Dès que l'option apparaît, tu pourras couper l'entraînement de l'IA sans rien perdre.
+
+Tu laisses les IA apprendre de tes données, ou tu dis non ? Dis-le en commentaire.
+
+Source : BleepingComputer / The Verge
+
+#tech #google #ia #vieprivée #donnéespersonnelles #confidentialité #astuce
+
+---
+Sources (à vérifier, ne pas publier) :
+https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/
+https://gigantum.net/article/tech/ai/3a1f254c7882e8
+https://news.ssbcrack.com/google-lets-users-opt-out-of-ai-training-while-keeping-search-history-on/
