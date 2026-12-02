@@ -339,7 +339,7 @@ def build(post, cfg, photo_uri, vd=None):
                f'<div style="position:absolute;left:64px;right:64px;top:{1180 - 70 * len(lines)}px">'
                f'<div class="display" style="font-size:{_fit_size(lines, 136)}px;line-height:0.95">{tl}</div>'
                f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
-               f'{render.esc(post.get("source_media", "").upper())} · '
+               f'{(render.esc(post.get("source_media", "").upper()) + " · ") if post.get("source_media") else ""}'
                f'{render.esc((post.get("top") or {}).get("sous_accroche", "TOP " + str(len(scenes))).upper()) if top else (str(len(scenes)) + " INFOS")} ↓</div></div></div>']
 
     # 2) une scène par info, décor différent à chaque fois
@@ -388,9 +388,9 @@ def build(post, cfg, photo_uri, vd=None):
             if num:
                 val, pre, suf = num
                 big = (f'<div class="display" data-in="0.3" data-d="{1.5 if first else 0.8}" data-k="count" data-to="{val}" data-pre="{render.esc(pre)}" '
-                       f'data-suf="{render.esc(suf)}" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], size_max, 800)}px;line-height:0.9;color:{color}">0</div>')
+                       f'data-suf="{render.esc(suf)}" style="opacity:0;white-space:nowrap;font-size:{_fit_size([sc["chiffre"]], size_max, 800, 0.74)}px;line-height:0.9;color:{color}">0</div>')
             elif sc.get("chiffre"):
-                big = (f'<div class="display" data-in="0.3" data-d="0.45" data-k="pop" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], size_max, 800)}px;'
+                big = (f'<div class="display" data-in="0.3" data-d="0.45" data-k="pop" style="opacity:0;white-space:nowrap;font-size:{_fit_size([sc["chiffre"]], size_max, 800, 0.74)}px;'
                        f'line-height:0.9;color:{color};transform-origin:left bottom">{render.esc(sc["chiffre"])}</div>')
             else:
                 ic = re.sub(r"<(path|rect|circle)", r'<\1 pathLength="1"', ICONS.get(sc.get("icone", ""), ICONS["eclair"]))
