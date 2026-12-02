@@ -27,6 +27,6 @@
     "pexels"
   ],
   "photo_dans_slides": true,
-  "instagram_api_base": "https://graph.instagram.com/v21.0",
+  "instagram_api_base": "https://graph.facebook.com/v21.0",
   "user_agent": "SavoirParaitreBot/1.0 (bot Instagram d'actu tech; contact: a-remplacer@exemple.fr)"
 }

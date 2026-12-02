@@ -178,7 +178,10 @@ def check_instagram():
         "espaces_ou_retours_a_la_ligne": raw != raw.strip() or any(c.isspace() for c in token),
         "guillemets": token[:1] in "\"'" if token else False,
     }
-    if token:
+    if token and "graph.facebook.com" in base:
+        res["me"] = get("me", "id,name")
+        res["permissions"] = get("me/permissions", "permission,status")
+    elif token:
         res["me"] = get("me", "user_id,username,account_type,media_count")
         r = requests.get("https://graph.facebook.com/v21.0/me", params={"fields": "id,name", "access_token": token}, timeout=30)
         res["test_jeton_facebook"] = [r.status_code, (r.json().get("error") or {}).get("message", "OK : jeton Facebook valide")]
