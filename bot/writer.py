@@ -55,6 +55,18 @@ JSON attendu : {{"sujet": "résumé en une phrase", "articles": [indices], "pour
     return [news[i] for i in idx]
 
 
+def _banque_slugs():
+    import json
+    import os
+    try:
+        with open(os.path.join("banque", "index.json"), encoding="utf-8") as f:
+            return [p["slug"] for p in json.load(f) if p["images"]]
+    except Exception:
+        return []
+
+
+_BANQUE = _banque_slugs() or ["(banque vide)"]
+
 COMMON_RULES = """- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉCU", "SMARTPHONE", "JEUX VIDÉO", "RÉSEAUX").
 - "source_media" : le nom du média principal (ex. "Numerama"), ou deux noms séparés par " / ".
 - Visuel : "titre" = le fait clé en 60 caractères max (deux lignes), "mot_cle" = UN mot ou groupe de mots
@@ -63,7 +75,9 @@ COMMON_RULES = """- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉ
 - Si un fait n'apparaît que dans une source ou si les sources divergent, formule prudemment ou omets-le.
 - Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a un produit, un lieu ou un objet
   identifiable en lien direct avec le sujet (jamais une personne, jamais un logo ; sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
-  d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo."""
+  d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo.
+- Si le sujet tourne autour d'une de ces personnalités, ajoute dans "photo" la clé "banque" avec son identifiant
+  (image de son univers déjà vérifiée, prioritaire) : """ + ", ".join(_BANQUE) + "."
 
 POST_CAPTION_RULES = """- "caption" : la description contient TOUTE l'info (le visuel n'a que le titre). Structure, avec des lignes vides
   entre les blocs :

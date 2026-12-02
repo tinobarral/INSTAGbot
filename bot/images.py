@@ -92,6 +92,34 @@ def pexels(query, dest, key):
     return {"path": dest, "credit": f"Photo : {ph['photographer']} / Pexels", "page": ph["url"]}
 
 
+def from_banque(photo_req, dest):
+    """Image de la banque banque/<slug>/ (univers d'une personnalité, jamais de portrait).
+
+    photo = {"banque": "sam-altman", "image": "2.jpg"?}. Sans image précisée : rotation selon le jour.
+    """
+    import datetime
+    import json
+    import shutil
+    slug = (photo_req or {}).get("banque", "").strip()
+    d = os.path.join("banque", slug)
+    cpath = os.path.join(d, "credits.json")
+    if not slug or not os.path.exists(cpath):
+        if slug:
+            LAST_LOG.append(f"banque : {slug} introuvable")
+        return None
+    credits = json.load(open(cpath, encoding="utf-8"))
+    noms = sorted(n for n in credits if os.path.exists(os.path.join(d, n)))
+    if not noms:
+        return None
+    nom = photo_req.get("image") if photo_req.get("image") in noms else \
+        noms[datetime.date.today().toordinal() % len(noms)]
+    shutil.copyfile(os.path.join(d, nom), dest)
+    c = credits[nom]
+    LAST_LOG.append(f"banque : {slug}/{nom}")
+    print(f"[images] photo de la banque : {slug}/{nom}")
+    return {"path": dest, "credit": c["credit"], "page": c.get("page", "")}
+
+
 LAST_LOG = []  # diagnostic de la dernière recherche (copié dans post.json)
 
 
@@ -102,6 +130,9 @@ def find_photo(photo_req, out_dir, cfg):
     entite = (photo_req or {}).get("entite", "").strip()
     ambiance = (photo_req or {}).get("ambiance", "").strip()
     LAST_LOG.clear()
+    res = from_banque(photo_req, dest)
+    if res:
+        return res
     for src in cfg.get("image_sources_order", ["wikimedia", "unsplash", "pexels"]):
         if src == "unsplash" and not os.environ.get("UNSPLASH_ACCESS_KEY"):
             LAST_LOG.append("unsplash : secret UNSPLASH_ACCESS_KEY absent")

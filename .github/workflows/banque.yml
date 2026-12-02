@@ -1,0 +1,40 @@
+name: Banque d'images
+
+# Modifier banque/personnalites.json (ou pousser banque/run.txt) = compléter banque/<slug>/ (images d'univers, jamais de portrait).
+on:
+  push:
+    branches: [main]
+    paths: ["banque/personnalites.json", "banque/run.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banque
+  cancel-in-progress: false
+
+jobs:
+  banque:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests
+      - name: Télécharger les images
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          python -m bot.banque 2>&1 | tee /tmp/banque.log
+          cp /tmp/banque.log banque/dernier_run.log
+          git rm -q --ignore-unmatch banque/run.txt
+      - name: Enregistrer
+        run: |
+          git config user.name "savoirparaitre-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add banque
+          git commit -qm "Banque d'images : mise à jour" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
