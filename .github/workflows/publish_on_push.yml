@@ -1,0 +1,47 @@
+name: Publier les posts validés
+
+# Validation dans la conversation Claude : un fichier publish/<dossier>.txt = publier ce post.
+on:
+  push:
+    branches: [main]
+    paths: ["publish/*.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publier
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          for f in publish/*.txt; do
+            case "$f" in *.done.txt|*.error.txt) continue;; esac
+            d=$(basename "$f" .txt)
+            if out=$(python -m bot.main publish "posts/$d" 2>&1); then
+              echo "$out" | tail -1 > "publish/$d.done.txt"
+            else
+              echo "$out" | tail -5 > "publish/$d.error.txt"
+            fi
+            git rm -q "$f"
+          done
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name "savoirparaitre-bot"
+          git config user.email "savoirparaitre-bot@users.noreply.github.com"
+          git add -A publish
+          git commit -m "Résultat de publication"
+          git pull --rebase
+          git push
