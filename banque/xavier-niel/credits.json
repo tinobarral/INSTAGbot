@@ -6,5 +6,21 @@
   "credit": "Photo : Celette / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Halle_Freyssinet,_Paris_13e.jpg",
   "requete": "Station F Halle Freyssinet"
+ },
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Halle Freyssinet -17.JPG",
+  "licence": "CC BY 3.0",
+  "credit": "Photo : MOSSOT / CC BY 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Halle_Freyssinet_-17.JPG",
+  "requete": "Halle Freyssinet"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Freebox Pop Server V8.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : AmineDu60 / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Freebox_Pop_Server_V8.jpg",
+  "requete": "Freebox"
  }
 }

@@ -15,7 +15,8 @@
   "role": "Investisseur, Berkshire Hathaway (1930-2026)",
   "images": [
    "1.jpg",
-   "2.jpg"
+   "2.jpg",
+   "3.jpg"
   ]
  },
  {
@@ -34,7 +35,6 @@
   "role": "PDG d'OpenAI",
   "images": [
    "1.jpg",
-   "2.jpg",
    "3.jpg"
   ]
  },
@@ -104,6 +104,7 @@
   "role": "PDG de Google DeepMind",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -142,6 +143,7 @@
   "nom": "Larry Ellison",
   "role": "Fondateur d'Oracle",
   "images": [
+   "1.jpg",
    "2.jpg",
    "3.jpg"
   ]
@@ -201,6 +203,7 @@
   "nom": "Masayoshi Son",
   "role": "PDG de SoftBank",
   "images": [
+   "1.jpg",
    "2.jpg",
    "3.jpg"
   ]

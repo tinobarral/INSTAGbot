@@ -14,5 +14,13 @@
   "credit": "Photo : Adamajreynolds / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Day_1_Tower_Seattle_WA_Jan_17.jpg",
   "requete": "Amazon Day 1 building Seattle"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Kuiper 3 Launches from Cape Canaveral Space Force Station (9339805).jpg",
+  "licence": "Public domain",
+  "credit": "Photo : U.S. Space Force photo by Gwendolyn Kurzen / Public domain (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuiper_3_Launches_from_Cape_Canaveral_Space_Force_Station_(9339805).jpg",
+  "requete": "Project Kuiper satellite"
  }
 }

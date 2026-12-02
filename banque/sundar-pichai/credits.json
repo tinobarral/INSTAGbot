@@ -14,5 +14,13 @@
   "credit": "Photo : Lambtron / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Google_data_center.jpg",
   "requete": "Google data center"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Edward Lamson Henry - Library Interior - Google Art Project.jpg",
+  "licence": "Public domain",
+  "credit": "Photo : Edward Lamson Henry / Public domain (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Edward_Lamson_Henry_-_Library_Interior_-_Google_Art_Project.jpg",
+  "requete": "Google Charleston East building"
  }
 }

@@ -14,5 +14,13 @@
   "credit": "Photo : User Coasttocoast on en.wikipedia / CC BY-SA 3.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:AT%26T_Park_July_24,_2016.jpg",
   "requete": "Oracle Park San Francisco"
+ },
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Oracle Campus in Austin 2018.jpg",
+  "licence": "CC0",
+  "credit": "Photo : DronePhotographer / CC0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Oracle_Campus_in_Austin_2018.jpg",
+  "requete": "Oracle Corporation building"
  }
 }

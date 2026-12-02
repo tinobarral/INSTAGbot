@@ -14,5 +14,13 @@
   "credit": "Photo : Brocken Inaglory / CC BY-SA 3.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:San_francisco_in_fog_with_rays.jpg",
   "requete": "San Francisco skyline fog"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Duga-1 radar data center inside empty server racks 2018.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Joël van der Loo / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Duga-1_radar_data_center_inside_empty_server_racks_2018.jpg",
+  "requete": "data center server racks"
  }
 }

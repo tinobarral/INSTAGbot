@@ -14,5 +14,13 @@
   "credit": "Photo : Brian Wong / CC BY-SA 2.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg",
   "requete": "AMD Ryzen processor"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Больше не майнинговые Играем на AMD BC-160 и Instinct Mi50 (Мой Компьютер) 50.png",
+  "licence": "CC BY 3.0",
+  "credit": "Photo : Мой Компьютер / CC BY 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B5_%D0%BD%D0%B5_%D0%BC%D0%B0%D0%B9%D0%BD%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5_%D0%98%D0%B3%D1%80%D0%B0%D0%B5%D0%BC_%D0%BD%D0%B0_AMD_BC-160_%D0%B8_Instinct_Mi50_(%D0%9C%D0%BE%D0%B9_%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80)_50.png",
+  "requete": "AMD Instinct accelerator"
  }
 }
