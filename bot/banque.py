@@ -121,7 +121,8 @@ def build(cfg):
                 print(f"[banque] {p['slug']}/{name} : rien pour {q!r}")
         with open(cpath, "w", encoding="utf-8") as f:
             json.dump(credits, f, ensure_ascii=False, indent=1)
-        index.append({"slug": p["slug"], "nom": p["nom"], "role": p["role"], "images": sorted(credits)})
+        index.append({"slug": p["slug"], "nom": p["nom"], "role": p["role"], "images": sorted(credits),
+                      "noms": p.get("noms", [p["nom"]]), "alias": p.get("alias", [])})
     with open(os.path.join(ROOT, "index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
     print(f"[banque] {sum(len(x['images']) for x in index)} images pour {len(index)} personnalités")

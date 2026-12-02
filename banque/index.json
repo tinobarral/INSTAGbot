@@ -7,6 +7,12 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Jensen Huang"
+  ],
+  "alias": [
+   "Nvidia"
   ]
  },
  {
@@ -17,7 +23,12 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
-  ]
+  ],
+  "noms": [
+   "Warren Buffett",
+   "Buffett"
+  ],
+  "alias": []
  },
  {
   "slug": "elon-musk",
@@ -27,6 +38,17 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Elon Musk",
+   "Musk"
+  ],
+  "alias": [
+   "SpaceX",
+   "Tesla",
+   "Starship",
+   "xAI",
+   "Neuralink"
   ]
  },
  {
@@ -36,6 +58,13 @@
   "images": [
    "1.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Sam Altman",
+   "Altman"
+  ],
+  "alias": [
+   "OpenAI"
   ]
  },
  {
@@ -46,6 +75,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Dario Amodei",
+   "Amodei"
+  ],
+  "alias": [
+   "Anthropic"
   ]
  },
  {
@@ -56,6 +92,14 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Mark Zuckerberg",
+   "Zuckerberg"
+  ],
+  "alias": [
+   "Meta",
+   "Facebook"
   ]
  },
  {
@@ -66,6 +110,14 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "John Ternus",
+   "Ternus"
+  ],
+  "alias": [
+   "Apple",
+   "Apple Park"
   ]
  },
  {
@@ -76,6 +128,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Tim Cook"
+  ],
+  "alias": [
+   "Apple",
+   "Apple Store"
   ]
  },
  {
@@ -86,6 +145,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Satya Nadella",
+   "Nadella"
+  ],
+  "alias": [
+   "Microsoft"
   ]
  },
  {
@@ -96,6 +162,14 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Sundar Pichai",
+   "Pichai"
+  ],
+  "alias": [
+   "Google",
+   "Alphabet"
   ]
  },
  {
@@ -106,6 +180,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Demis Hassabis",
+   "Hassabis"
+  ],
+  "alias": [
+   "DeepMind"
   ]
  },
  {
@@ -116,6 +197,16 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Andy Jassy",
+   "Jassy"
+  ],
+  "alias": [
+   "Amazon",
+   "AWS",
+   "Kuiper",
+   "Amazon Leo"
   ]
  },
  {
@@ -126,6 +217,15 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Jeff Bezos",
+   "Bezos"
+  ],
+  "alias": [
+   "Blue Origin",
+   "New Glenn",
+   "New Shepard"
   ]
  },
  {
@@ -136,6 +236,12 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Lisa Su"
+  ],
+  "alias": [
+   "AMD"
   ]
  },
  {
@@ -146,6 +252,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Larry Ellison",
+   "Ellison"
+  ],
+  "alias": [
+   "Oracle"
   ]
  },
  {
@@ -156,6 +269,12 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Alex Karp"
+  ],
+  "alias": [
+   "Palantir"
   ]
  },
  {
@@ -166,6 +285,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Arthur Mensch"
+  ],
+  "alias": [
+   "Mistral AI",
+   "Mistral"
   ]
  },
  {
@@ -176,6 +302,15 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Xavier Niel"
+  ],
+  "alias": [
+   "Iliad",
+   "Free Mobile",
+   "Freebox",
+   "Station F"
   ]
  },
  {
@@ -186,6 +321,12 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Lei Jun"
+  ],
+  "alias": [
+   "Xiaomi"
   ]
  },
  {
@@ -196,6 +337,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "He Xiaopeng"
+  ],
+  "alias": [
+   "XPeng",
+   "Xpeng"
   ]
  },
  {
@@ -206,6 +354,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Masayoshi Son"
+  ],
+  "alias": [
+   "SoftBank",
+   "Stargate"
   ]
  },
  {
@@ -216,6 +371,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Greg Abel"
+  ],
+  "alias": [
+   "Berkshire Hathaway",
+   "Berkshire"
   ]
  },
  {
@@ -226,6 +388,15 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Donald Trump",
+   "Trump"
+  ],
+  "alias": [
+   "Maison-Blanche",
+   "Maison Blanche",
+   "White House"
   ]
  },
  {
@@ -236,6 +407,14 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Emmanuel Macron",
+   "Macron"
+  ],
+  "alias": [
+   "Élysée",
+   "Elysée"
   ]
  },
  {
@@ -246,6 +425,16 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Teresa Ribera",
+   "Ribera"
+  ],
+  "alias": [
+   "Commission européenne",
+   "Bruxelles",
+   "DMA",
+   "DSA"
   ]
  },
  {
@@ -256,6 +445,16 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Kevin Warsh",
+   "Warsh"
+  ],
+  "alias": [
+   "Fed",
+   "Réserve fédérale",
+   "Federal Reserve",
+   "Wall Street"
   ]
  },
  {
@@ -266,6 +465,15 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Christine Lagarde",
+   "Lagarde"
+  ],
+  "alias": [
+   "BCE",
+   "Banque centrale européenne",
+   "euro numérique"
   ]
  },
  {
@@ -276,6 +484,16 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Kylian Mbappé",
+   "Mbappé",
+   "Mbappe"
+  ],
+  "alias": [
+   "Coalition Capital",
+   "SM Caen",
+   "Real Madrid"
   ]
  },
  {
@@ -286,6 +504,15 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Cristiano Ronaldo",
+   "Ronaldo",
+   "CR7"
+  ],
+  "alias": [
+   "Al-Nassr",
+   "Al Nassr"
   ]
  },
  {
@@ -296,6 +523,13 @@
    "1.jpg",
    "2.jpg",
    "3.jpg"
+  ],
+  "noms": [
+   "Lionel Messi",
+   "Messi"
+  ],
+  "alias": [
+   "Inter Miami"
   ]
  }
 ]

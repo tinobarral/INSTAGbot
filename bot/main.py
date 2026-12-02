@@ -71,7 +71,11 @@ def finalize(post, cfg, history):
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     slug = "".join(c for c in post.get("slug", "post").lower() if c.isalnum() or c == "_")[:30] or "post"
     out = os.path.join(ROOT, "posts", f"{day}_{slug}")
-    photo = images.find_photo(post.get("photo"), out, cfg)
+    photo = images.find_photo(post.get("photo"), out, cfg, post=post)
+    if photo and photo.get("banque"):
+        # Le Reel réutilisera exactement la même image
+        slug_b, img_b = photo["banque"].split("/")
+        post.setdefault("photo", {}).update({"banque": slug_b, "image": img_b})
 
     paths = render.render(
         post, out, cfg,
@@ -92,7 +96,8 @@ def finalize(post, cfg, history):
     if photo and os.path.exists(photo["path"]):
         os.remove(photo["path"])  # on ne garde que les visuels finaux
 
-    history.append({"date": day, "dir": os.path.basename(out), "sources": post["sources"]})
+    history.append({"date": day, "dir": os.path.basename(out), "sources": post["sources"],
+                    "banque": (photo or {}).get("banque")})
     with open(HISTORY, "w", encoding="utf-8") as f:
         json.dump(history[-200:], f, ensure_ascii=False, indent=2)
 
@@ -172,7 +177,7 @@ def make_reel_for(post_dir, voix=False):
     with open(os.path.join(post_dir, "post.json"), encoding="utf-8") as f:
         post = json.load(f)
     with tempfile.TemporaryDirectory() as tmp:
-        photo = images.find_photo(post.get("photo"), tmp, cfg)
+        photo = images.find_photo(post.get("photo"), tmp, cfg, post=post)
         name = (f"reel_voix_{voix}.mp4" if isinstance(voix, str) else "reel_voix.mp4") if voix else "reel.mp4"
         out = reel.make_reel(post, os.path.join(post_dir, name), cfg, photo["path"] if photo else None, voix=voix)
     print(f"[reel] {out}")

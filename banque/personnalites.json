@@ -7,6 +7,12 @@
    "Nvidia Endeavor headquarters Santa Clara",
    "Nvidia DGX server",
    "Nvidia GeForce graphics card"
+  ],
+  "noms": [
+   "Jensen Huang"
+  ],
+  "alias": [
+   "Nvidia"
   ]
  },
  {
@@ -17,7 +23,12 @@
    "Omaha skyline",
    "Kiewit Plaza Omaha",
    "See's Candies store"
-  ]
+  ],
+  "noms": [
+   "Warren Buffett",
+   "Buffett"
+  ],
+  "alias": []
  },
  {
   "slug": "elon-musk",
@@ -27,6 +38,17 @@
    "SpaceX Starship launch",
    "Falcon 9 launch",
    "Tesla Gigafactory Texas"
+  ],
+  "noms": [
+   "Elon Musk",
+   "Musk"
+  ],
+  "alias": [
+   "SpaceX",
+   "Tesla",
+   "Starship",
+   "xAI",
+   "Neuralink"
   ]
  },
  {
@@ -37,6 +59,13 @@
    "Pioneer Building San Francisco",
    "Stargate data center Abilene",
    "San Francisco skyline night"
+  ],
+  "noms": [
+   "Sam Altman",
+   "Altman"
+  ],
+  "alias": [
+   "OpenAI"
   ]
  },
  {
@@ -47,6 +76,13 @@
    "San Francisco Financial District",
    "data center server racks",
    "San Francisco skyline fog"
+  ],
+  "noms": [
+   "Dario Amodei",
+   "Amodei"
+  ],
+  "alias": [
+   "Anthropic"
   ]
  },
  {
@@ -57,6 +93,14 @@
    "Meta headquarters Menlo Park",
    "Meta Quest 3 headset",
    "Facebook data center Prineville"
+  ],
+  "noms": [
+   "Mark Zuckerberg",
+   "Zuckerberg"
+  ],
+  "alias": [
+   "Meta",
+   "Facebook"
   ]
  },
  {
@@ -67,6 +111,14 @@
    "Apple Park aerial",
    "Apple Park Visitor Center",
    "Steve Jobs Theater"
+  ],
+  "noms": [
+   "John Ternus",
+   "Ternus"
+  ],
+  "alias": [
+   "Apple",
+   "Apple Park"
   ]
  },
  {
@@ -77,6 +129,13 @@
    "Apple Marina Bay Sands",
    "Apple Fifth Avenue store",
    "Apple Store Champs-Elysees"
+  ],
+  "noms": [
+   "Tim Cook"
+  ],
+  "alias": [
+   "Apple",
+   "Apple Store"
   ]
  },
  {
@@ -87,6 +146,13 @@
    "Microsoft Redmond campus",
    "Microsoft Building 92",
    "Microsoft data center"
+  ],
+  "noms": [
+   "Satya Nadella",
+   "Nadella"
+  ],
+  "alias": [
+   "Microsoft"
   ]
  },
  {
@@ -97,6 +163,14 @@
    "Googleplex Mountain View",
    "Google Charleston East building",
    "Google data center"
+  ],
+  "noms": [
+   "Sundar Pichai",
+   "Pichai"
+  ],
+  "alias": [
+   "Google",
+   "Alphabet"
   ]
  },
  {
@@ -107,6 +181,13 @@
    "King's Cross London",
    "Go board game stones",
    "Kings Cross Google building"
+  ],
+  "noms": [
+   "Demis Hassabis",
+   "Hassabis"
+  ],
+  "alias": [
+   "DeepMind"
   ]
  },
  {
@@ -117,6 +198,16 @@
    "Amazon Spheres Seattle",
    "Project Kuiper satellite",
    "Amazon Day 1 building Seattle"
+  ],
+  "noms": [
+   "Andy Jassy",
+   "Jassy"
+  ],
+  "alias": [
+   "Amazon",
+   "AWS",
+   "Kuiper",
+   "Amazon Leo"
   ]
  },
  {
@@ -127,6 +218,15 @@
    "Blue Origin New Glenn",
    "Blue Origin rocket factory Florida",
    "New Shepard capsule"
+  ],
+  "noms": [
+   "Jeff Bezos",
+   "Bezos"
+  ],
+  "alias": [
+   "Blue Origin",
+   "New Glenn",
+   "New Shepard"
   ]
  },
  {
@@ -137,6 +237,12 @@
    "AMD headquarters Santa Clara",
    "AMD Ryzen processor",
    "AMD Instinct accelerator"
+  ],
+  "noms": [
+   "Lisa Su"
+  ],
+  "alias": [
+   "AMD"
   ]
  },
  {
@@ -147,6 +253,13 @@
    "Oracle Corporation building",
    "Oracle Redwood Shores",
    "Oracle Park San Francisco"
+  ],
+  "noms": [
+   "Larry Ellison",
+   "Ellison"
+  ],
+  "alias": [
+   "Oracle"
   ]
  },
  {
@@ -157,6 +270,12 @@
    "Denver skyline night",
    "Colorado State Capitol Denver",
    "Union Station Denver"
+  ],
+  "noms": [
+   "Alex Karp"
+  ],
+  "alias": [
+   "Palantir"
   ]
  },
  {
@@ -167,6 +286,13 @@
    "Station F Paris",
    "La Defense business district Paris",
    "Paris rooftops"
+  ],
+  "noms": [
+   "Arthur Mensch"
+  ],
+  "alias": [
+   "Mistral AI",
+   "Mistral"
   ]
  },
  {
@@ -177,6 +303,15 @@
    "Halle Freyssinet",
    "Station F Halle Freyssinet",
    "Freebox"
+  ],
+  "noms": [
+   "Xavier Niel"
+  ],
+  "alias": [
+   "Iliad",
+   "Free Mobile",
+   "Freebox",
+   "Station F"
   ]
  },
  {
@@ -187,6 +322,12 @@
    "Xiaomi SU7",
    "Xiaomi headquarters Beijing",
    "Xiaomi store"
+  ],
+  "noms": [
+   "Lei Jun"
+  ],
+  "alias": [
+   "Xiaomi"
   ]
  },
  {
@@ -197,6 +338,13 @@
    "XPeng P7",
    "XPeng G9",
    "Canton Tower Guangzhou"
+  ],
+  "noms": [
+   "He Xiaopeng"
+  ],
+  "alias": [
+   "XPeng",
+   "Xpeng"
   ]
  },
  {
@@ -207,6 +355,13 @@
    "Tokyo Tower night",
    "Shiodome skyscrapers Tokyo",
    "Tokyo skyline night"
+  ],
+  "noms": [
+   "Masayoshi Son"
+  ],
+  "alias": [
+   "SoftBank",
+   "Stargate"
   ]
  },
  {
@@ -217,6 +372,13 @@
    "Omaha Old Market",
    "Omaha skyline night",
    "CHI Health Center Omaha"
+  ],
+  "noms": [
+   "Greg Abel"
+  ],
+  "alias": [
+   "Berkshire Hathaway",
+   "Berkshire"
   ]
  },
  {
@@ -227,6 +389,15 @@
    "White House north facade",
    "United States Capitol",
    "Eisenhower Executive Office Building"
+  ],
+  "noms": [
+   "Donald Trump",
+   "Trump"
+  ],
+  "alias": [
+   "Maison-Blanche",
+   "Maison Blanche",
+   "White House"
   ]
  },
  {
@@ -237,6 +408,14 @@
    "Palais de l'Élysée",
    "Grand Palais Paris",
    "Paris Expo Porte de Versailles"
+  ],
+  "noms": [
+   "Emmanuel Macron",
+   "Macron"
+  ],
+  "alias": [
+   "Élysée",
+   "Elysée"
   ]
  },
  {
@@ -247,6 +426,16 @@
    "Berlaymont building",
    "Europa building Brussels",
    "European Parliament Strasbourg"
+  ],
+  "noms": [
+   "Teresa Ribera",
+   "Ribera"
+  ],
+  "alias": [
+   "Commission européenne",
+   "Bruxelles",
+   "DMA",
+   "DSA"
   ]
  },
  {
@@ -257,6 +446,16 @@
    "Marriner S. Eccles Federal Reserve Board Building",
    "Federal Reserve Bank of New York",
    "New York Stock Exchange facade"
+  ],
+  "noms": [
+   "Kevin Warsh",
+   "Warsh"
+  ],
+  "alias": [
+   "Fed",
+   "Réserve fédérale",
+   "Federal Reserve",
+   "Wall Street"
   ]
  },
  {
@@ -267,6 +466,15 @@
    "European Central Bank headquarters Frankfurt",
    "Euro banknotes",
    "Frankfurt skyline"
+  ],
+  "noms": [
+   "Christine Lagarde",
+   "Lagarde"
+  ],
+  "alias": [
+   "BCE",
+   "Banque centrale européenne",
+   "euro numérique"
   ]
  },
  {
@@ -277,6 +485,16 @@
    "Santiago Bernabeu stadium",
    "Stade Michel d'Ornano",
    "Caen Abbaye aux Hommes"
+  ],
+  "noms": [
+   "Kylian Mbappé",
+   "Mbappé",
+   "Mbappe"
+  ],
+  "alias": [
+   "Coalition Capital",
+   "SM Caen",
+   "Real Madrid"
   ]
  },
  {
@@ -287,6 +505,15 @@
    "Al-Awwal Park Riyadh",
    "Pestana CR7 Funchal",
    "Riyadh skyline night"
+  ],
+  "noms": [
+   "Cristiano Ronaldo",
+   "Ronaldo",
+   "CR7"
+  ],
+  "alias": [
+   "Al-Nassr",
+   "Al Nassr"
   ]
  },
  {
@@ -297,6 +524,13 @@
    "Miami Freedom Park",
    "Miami skyline night",
    "Rosario Argentina skyline"
+  ],
+  "noms": [
+   "Lionel Messi",
+   "Messi"
+  ],
+  "alias": [
+   "Inter Miami"
   ]
  }
 ]

@@ -92,45 +92,127 @@ def pexels(query, dest, key):
     return {"path": dest, "credit": f"Photo : {ph['photographer']} / Pexels", "page": ph["url"]}
 
 
-def from_banque(photo_req, dest):
+BANQUE = "banque"
+
+
+def _index_banque():
+    import json
+    try:
+        with open(os.path.join(BANQUE, "index.json"), encoding="utf-8") as f:
+            return [p for p in json.load(f) if p.get("images")]
+    except Exception:
+        return []
+
+
+def _contient(texte, mot):
+    """Mot entier, sensible à la casse (« Mistral » l'entreprise ≠ « le mistral » le vent).
+    Accepte aussi la variante avec majuscule initiale (« Euro numérique » en début de titre)."""
+    for m in {mot, mot[:1].upper() + mot[1:]}:
+        if re.search(rf"(?<![\w-]){re.escape(m)}(?![\w-])", texte or ""):
+            return True
+    return False
+
+
+def banque_auto(post):
+    """Choisit la ou les entrées de la banque qui correspondent au SUJET PRINCIPAL du post.
+
+    On ne regarde que le titre, le sous-titre, le mot clé, l'accroche et le nom du Focus :
+    une simple mention en bas de description ne suffit pas (règle « si pertinent »).
+    Renvoie une liste de slugs (plusieurs si une même entreprise a deux entrées, ex. Apple), ou [].
+    """
+    accroche = (post.get("caption") or "").strip().split("\n")[0]
+    focus = (post.get("focus") or {}).get("nom", "")
+    zones = [(post.get("titre", ""), 3), (focus, 3), (post.get("mot_cle", ""), 2),
+             (post.get("sous_titre", ""), 2), (accroche, 1)]
+    scores = {}
+    for p in _index_banque():
+        sc = 0
+        for texte, poids in zones:
+            if any(_contient(texte, n) for n in p.get("noms", [])):
+                sc += poids + 1          # la personne elle-même : prioritaire
+            elif any(_contient(texte, a) for a in p.get("alias", [])):
+                sc += poids
+        if sc:
+            scores[p["slug"]] = sc
+    if not scores:
+        return []
+    best = max(scores.values())
+    if best < 2:  # seulement évoqué dans l'accroche via une marque : pas assez central
+        return []
+    return [s for s, v in scores.items() if v == best]
+
+
+def _deja_utilisees(limite=12):
+    """Images de la banque utilisées par les derniers posts (posts/history.json)."""
+    import json
+    try:
+        with open(os.path.join("posts", "history.json"), encoding="utf-8") as f:
+            hist = json.load(f)
+    except Exception:
+        return []
+    return [h["banque"] for h in hist[-limite:] if h.get("banque")]
+
+
+def from_banque(photo_req, dest, post=None):
     """Image de la banque banque/<slug>/ (univers d'une personnalité, jamais de portrait).
 
-    photo = {"banque": "sam-altman", "image": "2.jpg"?}. Sans image précisée : rotation selon le jour.
+    photo = {"banque": "sam-altman" | ["tim-cook", "john-ternus"], "image": "2.jpg"?}.
+    "banque": false désactive la banque pour ce post. Sans "banque", détection automatique
+    sur le sujet du post. L'image choisie est la moins récemment utilisée.
     """
-    import datetime
     import json
     import shutil
-    slug = (photo_req or {}).get("banque", "").strip()
-    d = os.path.join("banque", slug)
-    cpath = os.path.join(d, "credits.json")
-    if not slug or not os.path.exists(cpath):
-        if slug:
+    req = photo_req or {}
+    if req.get("banque") is False or req.get("banque") == "non":
+        LAST_LOG.append("banque : désactivée pour ce post")
+        return None
+    slugs = req.get("banque") or []
+    if isinstance(slugs, str):
+        slugs = [slugs]
+    auto = False
+    if not slugs and post:
+        slugs = banque_auto(post)
+        auto = bool(slugs)
+    pool = []
+    for slug in slugs:
+        d = os.path.join(BANQUE, slug)
+        cpath = os.path.join(d, "credits.json")
+        if not os.path.exists(cpath):
             LAST_LOG.append(f"banque : {slug} introuvable")
+            continue
+        credits = json.load(open(cpath, encoding="utf-8"))
+        pool += [(slug, n, credits[n]) for n in sorted(credits) if os.path.exists(os.path.join(d, n))]
+    if not pool:
         return None
-    credits = json.load(open(cpath, encoding="utf-8"))
-    noms = sorted(n for n in credits if os.path.exists(os.path.join(d, n)))
-    if not noms:
-        return None
-    nom = photo_req.get("image") if photo_req.get("image") in noms else \
-        noms[datetime.date.today().toordinal() % len(noms)]
-    shutil.copyfile(os.path.join(d, nom), dest)
-    c = credits[nom]
-    LAST_LOG.append(f"banque : {slug}/{nom}")
+    voulu = req.get("image")
+    choix = next((x for x in pool if voulu and f"{x[0]}/{x[1]}" in (voulu, f"{x[0]}/{voulu}")), None)
+    if not choix:
+        recentes = _deja_utilisees()  # de la plus ancienne à la plus récente
+
+        def anciennete(x):
+            k = f"{x[0]}/{x[1]}"
+            if k not in recentes:
+                return (0, 0)  # jamais utilisée récemment : en premier
+            return (1, max(i for i, v in enumerate(recentes) if v == k))
+        choix = min(pool, key=anciennete)
+    slug, nom, c = choix
+    shutil.copyfile(os.path.join(BANQUE, slug, nom), dest)
+    LAST_LOG.append(f"banque{' (auto)' if auto else ''} : {slug}/{nom}")
     print(f"[images] photo de la banque : {slug}/{nom}")
-    return {"path": dest, "credit": c["credit"], "page": c.get("page", "")}
+    return {"path": dest, "credit": c["credit"], "page": c.get("page", ""), "banque": f"{slug}/{nom}"}
 
 
 LAST_LOG = []  # diagnostic de la dernière recherche (copié dans post.json)
 
 
-def find_photo(photo_req, out_dir, cfg):
-    """Essaie les sources dans l'ordre de la config. Renvoie None si rien (fond graphique)."""
+def find_photo(photo_req, out_dir, cfg, post=None):
+    """Banque d'abord (si le sujet s'y prête), puis les sources de la config. None = fond graphique."""
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "background.jpg")
     entite = (photo_req or {}).get("entite", "").strip()
     ambiance = (photo_req or {}).get("ambiance", "").strip()
     LAST_LOG.clear()
-    res = from_banque(photo_req, dest)
+    res = from_banque(photo_req, dest, post)
     if res:
         return res
     for src in cfg.get("image_sources_order", ["wikimedia", "unsplash", "pexels"]):

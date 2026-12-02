@@ -76,8 +76,10 @@ COMMON_RULES = """- "categorie" : 1 ou 2 mots en majuscules (ex. "IA", "CYBERSÉ
 - Photo : "entite" = nom précis à chercher sur Wikimedia Commons s'il y a un produit, un lieu ou un objet
   identifiable en lien direct avec le sujet (jamais une personne, jamais un logo ; sinon ""). "ambiance" = 2 à 4 mots-clés ANGLAIS pour une photo
   d'illustration générique sur Unsplash/Pexels (ex. "smartphone dark hacker"). Jamais de logo.
-- Si le sujet tourne autour d'une de ces personnalités, ajoute dans "photo" la clé "banque" avec son identifiant
-  (image de son univers déjà vérifiée, prioritaire) : """ + ", ".join(_BANQUE) + "."
+- PRIORITÉ À LA BANQUE D'IMAGES : si le sujet principal est une de ces personnalités ou son entreprise/institution,
+  mets dans "photo" la clé "banque" avec son identifiant (images d'univers déjà vérifiées, jamais de portrait).
+  Si une photo du produit précis est plus pertinente (nouveau téléphone, console...), mets "banque": false.
+  Identifiants : """ + ", ".join(_BANQUE) + "."
 
 POST_CAPTION_RULES = """- "caption" : la description contient TOUTE l'info (le visuel n'a que le titre). Structure, avec des lignes vides
   entre les blocs :
