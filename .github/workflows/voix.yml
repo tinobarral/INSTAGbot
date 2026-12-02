@@ -1,0 +1,48 @@
+name: Voix off
+
+# Un fichier voix/<film>.json = synthèse des répliques dans voix/<film>/ (voix de synthèse Piper).
+on:
+  push:
+    branches: [main]
+    paths: ["voix/*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voix
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer Piper et les voix
+        run: |
+          pip install -r requirements.txt piper-tts
+          mkdir -p models
+          HF=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR
+          for v in siwis/medium/fr_FR-siwis-medium upmc/medium/fr_FR-upmc-medium gilles/low/fr_FR-gilles-low; do
+            for ext in onnx onnx.json; do
+              curl -fsSL -o "models/$(basename $v).$ext" "$HF/$v.$ext" || echo "voix indisponible : $v"
+            done
+          done
+      - name: Synthétiser
+        run: |
+          for f in voix/*.json; do
+            python -m bot.voix "$f" > "/tmp/$(basename $f .json).log" 2>&1 || cp "/tmp/$(basename $f .json).log" "${f%.json}.error.txt"
+            cat "/tmp/$(basename $f .json).log"
+          done
+      - name: Enregistrer
+        run: |
+          git config user.name "savoirparaitre-bot"
+          git config user.email "savoirparaitre-bot@users.noreply.github.com"
+          git add -A voix
+          git commit -m "Voix off synthétisées" || exit 0
+          git pull --rebase
+          git push
