@@ -2,88 +2,95 @@
   "slug": "reel_test_top10_gta6",
   "format": "top",
   "categorie": "JEUX VIDÉO",
-  "source_media": "Take-Two · Alinea · Guinness",
+  "source_media": "",
   "cover": {
-    "titre": "GTA 6 : le top 10 des chiffres fous",
-    "mot_cle": "chiffres fous",
+    "titre": "La voiture la plus chère de GTA 6 coûte…",
+    "mot_cle": "la plus chère",
     "sous_titre": "Tous les détails en description"
   },
   "top": {
-    "titre": "Top 10 · GTA 6",
+    "titre": "GTA 6 · prix des voitures",
+    "sous_accroche": "Du moins cher au plus cher",
     "items": [
       {
         "rang": 10,
-        "chiffre": "13",
-        "unite": "ans d'attente",
-        "texte": "Depuis GTA 5, sorti en septembre 2013",
-        "photo": "gta-6/5.jpg"
-      },
-      {
-        "rang": 9,
-        "chiffre": "2",
-        "unite": "reports",
-        "texte": "Prévu fin 2025, puis mai 2026, sorti le 19 novembre",
-        "photo": "gta-6/4.jpg"
-      },
-      {
-        "rang": 8,
-        "icone": "globe",
-        "texte": "Retour à Vice City, dans un État inspiré de la Floride",
-        "photo": "gta-6/2.jpg"
-      },
-      {
-        "rang": 7,
-        "chiffre": "99",
-        "unite": "/100 sur Metacritic",
-        "texte": "La note moyenne de la presse spécialisée",
+        "chiffre": "800 $",
+        "unite": "Maibatsu Tropical Manchez",
+        "texte": "Une moto tout-terrain : la moins chère à garder",
         "photo": "gta-6/3.jpg"
       },
       {
-        "rang": 6,
-        "chiffre": "90 M",
-        "unite": "vues en 24 h",
-        "texte": "Pour le 1er trailer en 2023, un record Guinness",
-        "photo": "gta-6/8.jpg"
-      },
-      {
-        "rang": 5,
-        "chiffre": "75,7 %",
-        "unite": "des ventes sur PS5",
-        "texte": "Selon une estimation d'Alinea Analytics",
-        "photo": "gta-6/6.jpg"
-      },
-      {
-        "rang": 4,
-        "chiffre": "32,5 M",
-        "unite": "copies avant la sortie",
-        "texte": "Les ventes anticipées annoncées par Take-Two",
-        "photo": "gta-6/7.jpg"
-      },
-      {
-        "rang": 3,
-        "chiffre": "53 M",
-        "unite": "copies en une semaine",
-        "texte": "Estimation d'Alinea, pas encore confirmée par Take-Two",
+        "rang": 9,
+        "chiffre": "21 900 $",
+        "unite": "Vapid Hustler '32",
+        "texte": "Un hot rod des années 30, déjà 27 fois plus cher",
         "photo": "gta-6/2.jpg"
       },
       {
-        "rang": 2,
-        "chiffre": "×5",
-        "unite": "GTA 5 au 1er jour",
-        "texte": "GTA 5 avait fait environ 800 M$ le jour de sa sortie",
+        "rang": 8,
+        "chiffre": "29 900 $",
+        "unite": "Progen Emerus",
+        "texte": "La première supercar du classement",
+        "photo": "gta-6/11.jpg"
+      },
+      {
+        "rang": 7,
+        "chiffre": "32 750 $",
+        "unite": "Grotti Cheetah '95",
+        "texte": "Une supercar des années 90, avec traceur avancé",
+        "photo": "gta-6/4.jpg"
+      },
+      {
+        "rang": 6,
+        "chiffre": "34 250 $",
+        "unite": "Pfister Comet '88",
+        "texte": "Seulement 500 $ de moins que la suivante",
         "photo": "gta-6/5.jpg"
       },
       {
-        "rang": 1,
-        "chiffre": "3,79",
-        "unite": "milliards de $ en 24 h",
-        "texte": "Le plus gros lancement de l'histoire du divertissement",
+        "rang": 5,
+        "chiffre": "34 750 $",
+        "unite": "Pegassi Infernus '96",
+        "texte": "Plus que 4 marches avant le n°1…",
         "photo": "gta-6/1.jpg"
+      },
+      {
+        "rang": 4,
+        "chiffre": "66 250 $",
+        "unite": "Piccia Furia",
+        "texte": "Le prix double presque d'un coup",
+        "photo": "gta-6/10.jpg"
+      },
+      {
+        "rang": 3,
+        "chiffre": "70 000 $",
+        "unite": "Thrax d'Andrew Node",
+        "texte": "Et ce n'est même pas la version la plus chère…",
+        "photo": "gta-6/9.jpg"
+      },
+      {
+        "rang": 2,
+        "chiffre": "87 400 $",
+        "unite": "Granforma Zorrusso",
+        "texte": "Il ne reste qu'une voiture au-dessus",
+        "photo": "gta-6/11.jpg"
+      },
+      {
+        "teaser": true,
+        "texte": "Et le n°1 coûte…"
+      },
+      {
+        "rang": 1,
+        "chiffre": "100 000 $",
+        "unite": "Truffade Thrax",
+        "texte": "La plus rapide du jeu : 125 fois le prix de la moto du n°10",
+        "photo": "gta-6/10.jpg"
       }
     ]
   },
-  "caption": "🎮 GTA 6 est sorti il y a moins de deux semaines et il pulvérise déjà tout.\n\nCe qu'il faut savoir\n→ Sorti le 19 novembre 2026 sur PS5 et Xbox Series, après deux reports et 13 ans d'attente depuis GTA 5.\n→ 3,79 milliards de dollars de ventes le premier jour, selon Take-Two : environ cinq fois GTA 5 en 2013.\n→ 32,5 millions d'exemplaires vendus avant même la sortie.\n→ Une semaine après, Alinea Analytics estime les ventes à 53 millions de copies, dont 75,7 % sur PS5 (chiffres non confirmés par Take-Two).\n→ 99/100 sur Metacritic, et un premier trailer vu plus de 90 millions de fois en 24 h en 2023.\n\nCe que ça change pour toi\nSi tu attends la version PC, il faudra encore patienter : aucune date officielle pour l'instant.\n\nLequel de ces chiffres t'a le plus surpris ? Dis-le en commentaire.\n\nSource : Take-Two / Alinea Analytics / Guinness World Records\n\n#gta6 #gtavi #rockstargames #jeuxvideo #ps5",
-  "caption_final": "🎮 GTA 6 est sorti il y a moins de deux semaines et il pulvérise déjà tout.\n\nCe qu'il faut savoir\n→ Sorti le 19 novembre 2026 sur PS5 et Xbox Series, après deux reports et 13 ans d'attente depuis GTA 5.\n→ 3,79 milliards de dollars de ventes le premier jour, selon Take-Two : environ cinq fois GTA 5 en 2013.\n→ 32,5 millions d'exemplaires vendus avant même la sortie.\n→ Une semaine après, Alinea Analytics estime les ventes à 53 millions de copies, dont 75,7 % sur PS5 (chiffres non confirmés par Take-Two).\n→ 99/100 sur Metacritic, et un premier trailer vu plus de 90 millions de fois en 24 h en 2023.\n\nCe que ça change pour toi\nSi tu attends la version PC, il faudra encore patienter : aucune date officielle pour l'instant.\n\nLequel de ces chiffres t'a le plus surpris ? Dis-le en commentaire.\n\nSource : Take-Two / Alinea Analytics / Guinness World Records\n📸 Photos : banque Savoir Paraître (Wikimedia Commons, licences libres)\n\n#gta6 #gtavi #rockstargames #jeuxvideo #ps5",
+  "question_fin": "Tu l'aurais gardée, toi ?",
+  "caption": "🚗 Dans GTA 6, la voiture la plus chère coûte 125 fois plus que la moins chère. Classement complet 👇\n\nCe qu'il faut savoir\n→ Pas de concessionnaire dans GTA 6 : pour garder une voiture volée, il faut la faire immatriculer (la première est gratuite).\n→ La moins chère relevée par les joueurs : la moto Maibatsu Tropical Manchez, à 800 $.\n→ Le haut du classement : Piccia Furia (66 250 $), Thrax d'Andrew Node (70 000 $), Granforma Zorrusso (87 400 $).\n→ Le n°1 : la Truffade Thrax, à 100 000 $, la voiture la plus rapide du jeu.\n→ Prix en dollars du jeu, relevés par les joueurs depuis la sortie : la liste peut encore évoluer.\n\nCe que ça change pour toi\nAvant de dépenser ton argent, scanne la voiture avec l'appli WAiNK du jeu : elle affiche le prix d'immatriculation.\n\nTu l'aurais gardée, toi ? Dis-le en commentaire.\n\nSource : The Tab / GTABase / KeenGamer\n\n#gta6 #gtavi #jeuxvideo #voitures #rockstargames",
+  "caption_final": "🚗 Dans GTA 6, la voiture la plus chère coûte 125 fois plus que la moins chère. Classement complet 👇\n\nCe qu'il faut savoir\n→ Pas de concessionnaire dans GTA 6 : pour garder une voiture volée, il faut la faire immatriculer (la première est gratuite).\n→ La moins chère relevée par les joueurs : la moto Maibatsu Tropical Manchez, à 800 $.\n→ Le haut du classement : Piccia Furia (66 250 $), Thrax d'Andrew Node (70 000 $), Granforma Zorrusso (87 400 $).\n→ Le n°1 : la Truffade Thrax, à 100 000 $, la voiture la plus rapide du jeu.\n→ Prix en dollars du jeu, relevés par les joueurs depuis la sortie : la liste peut encore évoluer.\n\nCe que ça change pour toi\nAvant de dépenser ton argent, scanne la voiture avec l'appli WAiNK du jeu : elle affiche le prix d'immatriculation.\n\nTu l'aurais gardée, toi ? Dis-le en commentaire.\n\nSource : The Tab / GTABase / KeenGamer\n📸 Photos : banque Savoir Paraître (Wikimedia Commons, licences libres)\n\n#gta6 #gtavi #jeuxvideo #voitures #rockstargames",
   "photo": {
     "banque": "gta-6",
     "image": "1.jpg",
@@ -91,14 +98,14 @@
     "ambiance": ""
   },
   "sources": [
-    "https://jeux.ca/lancement-gta-6-chiffres-records/",
-    "https://www.notebookcheck.biz/GTA-6-pulverise-les-records-avec-3-79-milliards-de-dollars-de-ventes-des-le-premier-jour-depassant-de-loin-les-premieres-previsions.1457360.0.html",
-    "https://www.20min.ch/fr/story/ventes-record-gta-vi-explose-les-compteurs-des-le-jour-de-sa-sortie-103671031",
-    "https://maketecheasier.com/alinea-analytics-gta-6-53-million-first-week/",
-    "https://rockstarreport.com/news/gta-6-estimated-53-million-sales-first-week",
-    "https://pushsquare.com/news/2023/12/gta-6-trailer-pulls-90-million-views-in-24-hours-sets-new-world-records",
-    "https://www.europe1.fr/technologies/gta-vi-rockstar-games-annonce-un-nouveau-report-de-la-sortie-du-jeu-video-les-fans-decus-870465",
-    "https://www.gamewave.fr/gta-6/comment-le-patron-de-take-two-a-reagi-au-second-report-de-gta-6/"
+    "https://thetab.com/2026/11/25/the-25-cheapest-and-25-most-expensive-cars-to-register-as-your-personal-vehicle-in-gta",
+    "https://www.gtabase.com/articles/gta-6/most-expensive-vehicles-to-steal-and-sell-in-gta-6",
+    "https://www.gta6walk.com/guides/most-expensive-cars/",
+    "https://www.keengamer.com/articles/guides/gta-6-truffade-thrax-location-and-andrew-node-quest/",
+    "https://leonidaracing.com/cars/rankings/most-expensive/",
+    "https://alcasthq.com/gta-6-register-cars/",
+    "https://metaforge.app/gta-6/database/vehicles/maibatsu-tropical-manchez",
+    "https://meowdb.com/gta6/owning-cars"
   ],
   "test": true
 }

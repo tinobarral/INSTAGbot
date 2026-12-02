@@ -105,6 +105,37 @@ def impact(rng):
     return low * 0.9 + noise * 0.5
 
 
+def riser(rng, d=1.5):
+    """Montée de tension avant la révélation : souffle qui s'ouvre + note qui grimpe."""
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    out = np.zeros(n)
+    steps = 16
+    seg = n // steps
+    for k in range(steps):
+        f = 300 + 5200 * (k / steps) ** 1.6
+        out[k * seg:(k + 1) * seg] = _bp(noise[k * seg:(k + 1) * seg], max(f * 0.7, 80), f * 1.3)
+    f0 = 110 * (2 ** (2.0 * t / d))          # deux octaves de montée
+    tone = np.sin(2 * np.pi * np.cumsum(f0) / SR)
+    env = (t / d) ** 2
+    return (out * 0.8 + tone * 0.35) * env
+
+
+def roll(rng, d=1.5):
+    """Roulement de caisse claire qui accélère."""
+    n = int(d * SR)
+    out = np.zeros(n)
+    at, gap = 0.0, 0.11
+    while at < d - 0.02:
+        hit = _bp(rng.standard_normal(int(0.05 * SR)), 900, 5000) * np.exp(-np.arange(int(0.05 * SR)) / SR * 70)
+        i = int(at * SR)
+        out[i:i + len(hit)] += hit[: max(0, n - i)] * (0.4 + 0.6 * at / d)
+        at += gap
+        gap = max(0.028, gap * 0.92)
+    return out
+
+
 def tick():
     t = _t(0.06)
     return np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 90)
@@ -174,6 +205,13 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
             _add(sfx, pop(), at, 0.35)
         elif kind == "softpop":
             _add(sfx, pluck(_note(81), 0.5), at, 0.10)
+        elif kind == "riser":
+            _add(sfx, riser(rng), at, 0.30)
+            _add(sfx, roll(rng), at, 0.32)
+        elif kind == "reveal":
+            _add(sfx, impact(rng), at, 0.8)
+            for i, m in enumerate([69, 73, 76, 81]):
+                _add(sfx, pluck(_note(m), 1.4), at + 0.05 + i * 0.06, 0.2)
         elif kind == "chime":
             for i, m in enumerate([69, 76, 81]):
                 _add(sfx, pluck(_note(m), 1.2), at + i * 0.07, 0.22)

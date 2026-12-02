@@ -267,12 +267,14 @@ def synth(text, path, voix="siwis"):
         return w.getnframes() / w.getframerate()
 
 
-TOP_SCENE = 3.4   # durée d'un élément du Top (≈ 2 s de lecture une fois la phrase affichée)
+TOP_SCENE = 2.7   # durée d'un élément du Top (le n°1 et le teaser ont leur propre durée)
+TOP_TEASER = 1.7
+TOP_FIRST = 4.4
 
 
 def _scenes(post):
     if post.get("format") == "top":
-        items = (post.get("top") or {}).get("items", [])[:10]
+        items = (post.get("top") or {}).get("items", [])[:12]  # 10 rangs + teaser
         return [it for it in items if it.get("texte")]
     r = post.get("reel") or {}
     scenes = r.get("scenes") or [{"texte": p} for p in r.get("points", [])]
@@ -303,7 +305,10 @@ def build(post, cfg, photo_uri, vd=None):
     sobre = post.get("ton") == "sobre"
     bounds = [0, max(HOOK, vd[0] + 0.9) if vd else HOOK]
     for i, sc in enumerate(scenes):
-        base = 4.0 if sc.get("timeline") else (TOP_SCENE if top else SCENE)
+        if top:
+            base = sc.get("duree") or (TOP_TEASER if sc.get("teaser") else TOP_FIRST if sc.get("rang") == 1 else TOP_SCENE)
+        else:
+            base = 4.0 if sc.get("timeline") else SCENE
         bounds.append(bounds[-1] + (max(base, vd[i + 1] + 0.8) if vd else base))
     bounds.append(bounds[-1] + (max(END, vd[-1] + 0.9) if vd else END))
 
@@ -335,7 +340,7 @@ def build(post, cfg, photo_uri, vd=None):
                f'<div class="display" style="font-size:{_fit_size(lines, 136)}px;line-height:0.95">{tl}</div>'
                f'<div class="mono" data-in="2.1" data-d="0.4" style="opacity:0;margin-top:40px;font-weight:700;font-size:30px;letter-spacing:2px;color:#9FB3C8">'
                f'{render.esc(post.get("source_media", "").upper())} · '
-               f'{("TOP " + str(len(scenes))) if top else (str(len(scenes)) + " INFOS")} ↓</div></div></div>']
+               f'{render.esc((post.get("top") or {}).get("sous_accroche", "TOP " + str(len(scenes))).upper()) if top else (str(len(scenes)) + " INFOS")} ↓</div></div></div>']
 
     # 2) une scène par info, décor différent à chaque fois
     kinds = ["pan", "orbit", "grid"] if photo_uri else ["orbit", "grid", "orbit"]
@@ -349,40 +354,62 @@ def build(post, cfg, photo_uri, vd=None):
                 return _background("kb", f.resolve().as_uri(), a, i + 2)
         return _background(kinds[i % 3], photo_uri, a, i + 2)
 
-    n_top = len(scenes)
+    rangs = [sc["rang"] for sc in scenes if sc.get("rang")]
+    n_top = max(rangs) if rangs else len(scenes)
+    revealed = False
+
+    def ladder(cur):
+        rows = ""
+        for r in range(n_top, 0, -1):
+            label = "?" if (r == 1 and not revealed) else str(r)
+            on = (r == cur) or (cur is None and r == 1)
+            rows += (f'<div class="mono" style="font-weight:700;font-size:{44 if on else 30}px;'
+                     f'color:{a if on else "rgba(255,255,255,.28)"};text-align:right">{label}</div>')
+        return f'<div style="position:absolute;right:56px;top:470px;display:flex;flex-direction:column;gap:14px">{rows}</div>'
+
     for i, sc in enumerate(scenes):
+        if top and sc.get("teaser"):
+            # Suspense avant le n°1 : écran presque vide, « ? » géant, roulement de tambour
+            out.append(
+                f'<div class="scene">{_background("orbit", None, a, i + 2)}{ladder(None)}'
+                f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;padding:0 140px 0 80px">'
+                f'<div class="display" data-in="0.05" data-d="0.5" data-k="pop" style="opacity:0;font-size:420px;line-height:0.8;color:transparent;-webkit-text-stroke:6px {a}">?</div>'
+                f'<div class="display" data-in="0.25" data-d="0.4" style="opacity:0;font-size:96px;line-height:0.95">{render.esc(sc["texte"])}</div>'
+                f'</div></div>')
+            continue
         if top:
             rang = sc.get("rang", n_top - i)
-            # échelle 10 → 1 sur le côté, rang courant en couleur
-            ladder = "".join(
-                f'<div class="mono" style="font-weight:700;font-size:{40 if r == rang else 30}px;'
-                f'color:{a if r == rang else "rgba(255,255,255,.28)"};text-align:right">{r}</div>'
-                for r in range(n_top, 0, -1))
+            first = rang == 1
+            if first:
+                revealed = True
+            size_max = 230 if first else 190
             num = _parse_number(sc.get("chiffre", "")) if sc.get("chiffre") else None
+            color = a if first else "#fff"
             if num:
                 val, pre, suf = num
-                big = (f'<div class="display" data-in="0.35" data-d="0.8" data-k="count" data-to="{val}" data-pre="{render.esc(pre)}" '
-                       f'data-suf="{render.esc(suf)}" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], 190, 800)}px;line-height:0.9;color:#fff">0</div>')
+                big = (f'<div class="display" data-in="0.3" data-d="{1.5 if first else 0.8}" data-k="count" data-to="{val}" data-pre="{render.esc(pre)}" '
+                       f'data-suf="{render.esc(suf)}" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], size_max, 800)}px;line-height:0.9;color:{color}">0</div>')
             elif sc.get("chiffre"):
-                big = (f'<div class="display" data-in="0.35" data-d="0.45" data-k="pop" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], 190, 800)}px;'
-                       f'line-height:0.9;color:#fff;transform-origin:left bottom">{render.esc(sc["chiffre"])}</div>')
+                big = (f'<div class="display" data-in="0.3" data-d="0.45" data-k="pop" style="opacity:0;font-size:{_fit_size([sc["chiffre"]], size_max, 800)}px;'
+                       f'line-height:0.9;color:{color};transform-origin:left bottom">{render.esc(sc["chiffre"])}</div>')
             else:
                 ic = re.sub(r"<(path|rect|circle)", r'<\1 pathLength="1"', ICONS.get(sc.get("icone", ""), ICONS["eclair"]))
                 big = (f'<div data-in="0.3" data-d="0.4" data-k="pop" style="opacity:0;width:200px;height:200px;border-radius:50%;background:#071423;'
                        f'border:3px solid #24405F;display:flex;align-items:center;justify-content:center">'
                        f'<svg data-in="0.4" data-d="0.7" data-k="draw" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="{a}" '
                        f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1">{ic}</svg></div>')
-            unit = (f'<div class="mono" data-in="0.6" data-d="0.35" style="opacity:0;margin-top:-6px;font-weight:700;font-size:38px;'
-                    f'letter-spacing:2px;color:#9FB3C8">{render.esc(sc.get("unite", "").upper())}</div>') if sc.get("unite") else ""
+            unit = (f'<div class="mono" data-in="{0.9 if first else 0.5}" data-d="0.35" style="opacity:0;margin-top:-6px;font-weight:700;font-size:{44 if first else 38}px;'
+                    f'letter-spacing:2px;color:{"#fff" if first else "#9FB3C8"}">{render.esc(sc.get("unite", "").upper())}</div>') if sc.get("unite") else ""
+            glow = (f'<div class="fill" data-in="0.25" data-d="0.6" style="opacity:0;background:radial-gradient(circle at 30% 45%,{a}55,transparent 60%)"></div>'
+                    if first else "")
             out.append(
-                f'<div class="scene">{decor(i, sc)}'
-                f'<div style="position:absolute;right:56px;top:470px;display:flex;flex-direction:column;gap:14px">{ladder}</div>'
+                f'<div class="scene">{decor(i, sc)}{glow}{ladder(rang)}'
                 f'<div style="position:absolute;left:64px;right:170px;top:430px;display:flex;flex-direction:column;gap:34px">'
                 f'<div class="mono" data-in="0.02" data-d="0.25" style="opacity:0;font-weight:700;font-size:34px;letter-spacing:3px;color:#9FB3C8">'
                 f'{render.esc((post.get("top") or {}).get("titre", "TOP").upper())}</div>'
-                f'<div class="display" data-in="0.08" data-d="0.35" data-k="pop" style="opacity:0;font-size:230px;line-height:0.8;color:transparent;'
-                f'-webkit-text-stroke:5px {a};transform-origin:left bottom">#{rang}</div>'
-                f'{big}{unit}{_words(sc["texte"], 0.7)}</div></div>')
+                f'<div class="display" data-in="0.08" data-d="0.35" data-k="pop" style="opacity:0;font-size:{300 if first else 230}px;line-height:0.8;'
+                f'color:{a if first else "transparent"};-webkit-text-stroke:5px {a};transform-origin:left bottom">#{rang}</div>'
+                f'{big}{unit}{_words(sc["texte"], 1.3 if first else 0.6)}</div></div>')
             continue
         if sc.get("timeline"):
             head = (f'<div class="mono" data-in="0.05" data-d="0.3" style="opacity:0;font-weight:700;font-size:40px;letter-spacing:2px;color:#9FB3C8">'
@@ -423,6 +450,7 @@ def build(post, cfg, photo_uri, vd=None):
     out.append(f'<div class="scene">{_background("orbit", None, a, 9)}'
                f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center;padding:0 80px">'
                f'{arc}<div class="display" data-in="0.5" style="opacity:0;font-size:104px;line-height:0.95">TOUS LES DÉTAILS<br><span style="color:{a}">EN LÉGENDE</span></div>'
+               + (f'<div data-in="0.65" style="opacity:0;font-size:50px;font-weight:700;line-height:1.2">{render.esc(post["question_fin"])}</div>' if post.get("question_fin") else '') +
                f'<div class="mono" data-in="0.8" style="opacity:0;font-weight:700;font-size:40px">{render.esc(cfg["handle"])}</div>'
                f'<div data-in="1.0" style="opacity:0;font-size:36px;font-weight:600;padding:22px 40px;background:{a};color:#071423">'
                f'Abonne-toi pour l\'actu tech, sans le bruit</div></div></div>')
@@ -434,8 +462,14 @@ def build(post, cfg, photo_uri, vd=None):
         events = [(0.2, "chime")] + [(b + 0.1, "softpop") for b in bounds[1:-1]] + [(bounds[-2] + 0.85, "chime")]
     else:
         events = [(0.0, "impact")] + [(0.15 + i * 0.22, "tick") for i in range(len(lines))] + [(1.6, "impact")]
-        for b in bounds[1:-1]:
-            events += [(b, "whoosh"), (b + 0.12, "pop")]
+        for k, b in enumerate(bounds[1:-1]):
+            sc = scenes[k] if k < len(scenes) else {}
+            if top and sc.get("teaser"):
+                events += [(b, "riser")]
+            elif top and sc.get("rang") == 1:
+                events += [(b + 0.05, "reveal")]
+            else:
+                events += [(b, "whoosh"), (b + 0.12, "pop")]
         events += [(bounds[-2] + 0.85, "chime")]
     return html, bounds, events, ("sobre" if sobre else "tech")
 
