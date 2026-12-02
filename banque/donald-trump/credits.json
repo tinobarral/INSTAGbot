@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:The White House June 2024.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : DJTechYT / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:The_White_House_June_2024.jpg",
+  "requete": "White House north facade"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:US Capitol west side.JPG",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : Martin Falbisoner / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:US_Capitol_west_side.JPG",
+  "requete": "United States Capitol"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Eisenhower Executive Office Building 20240601.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : 颐园居 / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Eisenhower_Executive_Office_Building_20240601.jpg",
+  "requete": "Eisenhower Executive Office Building"
+ }
+}

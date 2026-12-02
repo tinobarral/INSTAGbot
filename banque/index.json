@@ -15,7 +15,8 @@
   "role": "Investisseur, Berkshire Hathaway (1930-2026)",
   "images": [
    "1.jpg",
-   "2.jpg"
+   "2.jpg",
+   "3.jpg"
   ]
  },
  {
@@ -43,6 +44,7 @@
   "role": "PDG d'Anthropic",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -52,6 +54,7 @@
   "role": "PDG de Meta",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -91,6 +94,7 @@
   "role": "PDG d'Alphabet et Google",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -100,6 +104,7 @@
   "role": "PDG de Google DeepMind",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -119,6 +124,7 @@
   "role": "Fondateur d'Amazon et Blue Origin",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -148,6 +154,7 @@
   "role": "PDG de Palantir",
   "images": [
    "1.jpg",
+   "2.jpg",
    "3.jpg"
   ]
  },
@@ -196,6 +203,7 @@
   "nom": "Masayoshi Son",
   "role": "PDG de SoftBank",
   "images": [
+   "1.jpg",
    "2.jpg",
    "3.jpg"
   ]
@@ -204,6 +212,86 @@
   "slug": "greg-abel",
   "nom": "Greg Abel",
   "role": "PDG de Berkshire Hathaway",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "donald-trump",
+  "nom": "Donald Trump",
+  "role": "Président des États-Unis",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "emmanuel-macron",
+  "nom": "Emmanuel Macron",
+  "role": "Président de la République",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "teresa-ribera",
+  "nom": "Teresa Ribera",
+  "role": "Vice-présidente de la Commission européenne, chargée de la concurrence",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "kevin-warsh",
+  "nom": "Kevin Warsh",
+  "role": "Président de la Réserve fédérale (Fed)",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "christine-lagarde",
+  "nom": "Christine Lagarde",
+  "role": "Présidente de la BCE",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "kylian-mbappe",
+  "nom": "Kylian Mbappé",
+  "role": "Footballeur, investisseur (Coalition Capital)",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "cristiano-ronaldo",
+  "nom": "Cristiano Ronaldo",
+  "role": "Footballeur, investisseur (Perplexity, LiveModeTV)",
+  "images": [
+   "1.jpg",
+   "2.jpg",
+   "3.jpg"
+  ]
+ },
+ {
+  "slug": "lionel-messi",
+  "nom": "Lionel Messi",
+  "role": "Footballeur, investisseur (Play Time)",
   "images": [
    "1.jpg",
    "2.jpg",

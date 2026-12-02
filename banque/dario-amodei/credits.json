@@ -14,5 +14,13 @@
   "credit": "Photo : Brocken Inaglory / CC BY-SA 3.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:San_francisco_in_fog_with_rays.jpg",
   "requete": "San Francisco skyline fog"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Racks Amravati Data Center.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : PiDatacenters / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
+  "requete": "data center server racks"
  }
 }

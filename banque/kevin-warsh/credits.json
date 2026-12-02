@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Marriner S. Eccles Federal Reserve Board Building.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : AgnosticPreachersKid / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+  "requete": "Marriner S. Eccles Federal Reserve Board Building"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:2015 Federal Reserve Bank of New York from west.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Beyond My Ken / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
+  "requete": "Federal Reserve Bank of New York"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:5 United States dollar banknotes (83434).jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Hamster28 / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:5_United_States_dollar_banknotes_(83434).jpg",
+  "requete": "United States dollar banknotes"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Santiagobernabeupanoramav45.JPG",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : لا روسا / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Santiagobernabeupanoramav45.JPG",
+  "requete": "Santiago Bernabeu stadium"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Photo du Stade Michel d'Ornano vue d'un drone, match contre Laval le 03-05-2024.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Lub1.le / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Photo_du_Stade_Michel_d%27Ornano_vue_d%27un_drone,_match_contre_Laval_le_03-05-2024.jpg",
+  "requete": "Stade Michel d'Ornano"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Mairie de Caen 1101.JPG",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : Viault / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Mairie_de_Caen_1101.JPG",
+  "requete": "Caen Abbaye aux Hommes"
+ }
+}

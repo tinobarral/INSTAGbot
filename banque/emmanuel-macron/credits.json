@@ -1,0 +1,26 @@
+{
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Palace of the Legion of Honor, Inner Courtyard WDL1279.png",
+  "licence": "Public domain",
+  "credit": "Photo : Braquehais, Bruno, 1823-1875 / Public domain (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Legion_of_Honor,_Inner_Courtyard_WDL1279.png",
+  "requete": "Elysee Palace courtyard"
+ },
+ "2.jpg": {
+  "source": "unsplash",
+  "titre": "https://unsplash.com/photos/grand-interior-of-a-large-building-with-glass-dome-pQt9SjHbAGo",
+  "licence": "Licence Unsplash",
+  "credit": "Photo : Mathieu Improvisato / Unsplash",
+  "page": "https://unsplash.com/photos/grand-interior-of-a-large-building-with-glass-dome-pQt9SjHbAGo",
+  "requete": "Grand Palais Paris"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Paris Motor Show 2018, Paris (1Y7A2067).jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Matti Blume / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_Motor_Show_2018,_Paris_(1Y7A2067).jpg",
+  "requete": "Paris Expo Porte de Versailles"
+ }
+}

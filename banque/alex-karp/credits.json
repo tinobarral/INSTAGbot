@@ -14,5 +14,13 @@
   "credit": "Photo : Nolabob / CC0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Nighttime_Denver_Skyline.jpg",
   "requete": "Denver skyline night"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Aerial view of the Pentagon during rescue operations post-September 11 attack.JPEG",
+  "licence": "Public domain",
+  "credit": "Photo : TSGT CEDRIC H. RUDISILL, USAF / Public domain (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Pentagon_during_rescue_operations_post-September_11_attack.JPEG",
+  "requete": "Pentagon building aerial"
  }
 }

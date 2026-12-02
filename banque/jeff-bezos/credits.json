@@ -14,5 +14,13 @@
   "credit": "Photo : Kim Shiflett / Public domain (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:New_Shepard_capsule_01_(cropped).jpg",
   "requete": "New Shepard capsule"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Cape Canaveral Launch Pads - 2023-10-29 (53342411352).jpg",
+  "licence": "CC BY 2.0",
+  "credit": "Photo : SpaceFrom.Space / CC BY 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Canaveral_Launch_Pads_-_2023-10-29_(53342411352).jpg",
+  "requete": "New Glenn rocket launch pad"
  }
 }
