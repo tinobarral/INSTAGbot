@@ -62,5 +62,37 @@
   "credit": "Photo : Delta-NC from the english wikipedia / Public domain (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Former_Rockstar_North_building,_shot_from_hill.jpg",
   "requete": "Rockstar North Edinburgh"
+ },
+ "9.jpg": {
+  "source": "wikimedia",
+  "titre": "File:The Villa Casa Casuarina (1930 ) in Miami Beach, Night view.jpg",
+  "licence": "CC BY 2.0",
+  "credit": "Photo : Thank You (24 Millions ) views / CC BY 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Villa_Casa_Casuarina_(1930_)_in_Miami_Beach,_Night_view.jpg",
+  "requete": "Miami Beach night street"
+ },
+ "10.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Miami View From Brickell (80090633).jpeg",
+  "licence": "CC BY 3.0",
+  "credit": "Photo : Gabriel Kaplan / CC BY 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Miami_View_From_Brickell_(80090633).jpeg",
+  "requete": "Brickell Miami night skyline"
+ },
+ "11.jpg": {
+  "source": "wikimedia",
+  "titre": "File:The Palm Alley in Weston, Florida - panoramio (2363).jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : William “Patrick” Ma… / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Palm_Alley_in_Weston,_Florida_-_panoramio_(2363).jpg",
+  "requete": "Florida road palm trees"
+ },
+ "12.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Wynwood Walls Miami Florida October 2013.jpg",
+  "licence": "CC BY-SA 2.0",
+  "credit": "Photo : Dan Lundberg / CC BY-SA 2.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Wynwood_Walls_Miami_Florida_October_2013.jpg",
+  "requete": "Wynwood Walls Miami"
  }
 }
