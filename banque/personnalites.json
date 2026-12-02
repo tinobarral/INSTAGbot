@@ -532,5 +532,31 @@
   "alias": [
    "Inter Miami"
   ]
+ },
+ {
+  "slug": "gta-6",
+  "nom": "GTA 6",
+  "type": "theme",
+  "role": "Thème : jeu vidéo de Rockstar Games (Vice City / Floride, consoles) — aucune image du jeu",
+  "requetes": [
+   "Ocean Drive Miami Beach night",
+   "Miami Beach Art Deco Historic District",
+   "Everglades airboat",
+   "Overseas Highway Seven Mile Bridge",
+   "Miami skyline sunset Biscayne Bay",
+   "PlayStation 5 console",
+   "Xbox Series X console",
+   "Rockstar North Edinburgh"
+  ],
+  "noms": [
+   "GTA 6",
+   "GTA VI",
+   "Grand Theft Auto"
+  ],
+  "alias": [
+   "Rockstar Games",
+   "Take-Two",
+   "Vice City"
+  ]
  }
 ]
