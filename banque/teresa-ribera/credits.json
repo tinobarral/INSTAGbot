@@ -6,5 +6,21 @@
   "credit": "Photo : EmDee / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
   "requete": "Berlaymont building"
+ },
+ "2.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Europa building Brussels 2026 01.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : FrDr / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Europa_building_Brussels_2026_01.jpg",
+  "requete": "Europa building Brussels"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:European Parliament Strasbourg Hemicycle - Diliff.jpg",
+  "licence": "CC BY-SA 3.0",
+  "credit": "Photo : Diliff / CC BY-SA 3.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg",
+  "requete": "European Parliament Strasbourg"
  }
 }

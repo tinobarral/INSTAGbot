@@ -14,5 +14,13 @@
   "credit": "Photo : Beyond My Ken / CC BY-SA 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
   "requete": "Federal Reserve Bank of New York"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:New York Stock Exchange August 2017 02.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : Arild Vågen / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_August_2017_02.jpg",
+  "requete": "New York Stock Exchange facade"
  }
 }

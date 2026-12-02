@@ -6,5 +6,21 @@
   "credit": "Photo : Don Ramey Logan / CC BY 4.0 (Wikimedia Commons)",
   "page": "https://commons.wikimedia.org/wiki/File:Miami_night_skyline_by_Don_Ramey_Logan.jpg",
   "requete": "Miami skyline night"
+ },
+ "1.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Miami Freedom Park construction.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Photo : Quintin Soloviev / CC BY 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Miami_Freedom_Park_construction.jpg",
+  "requete": "Miami Freedom Park"
+ },
+ "3.jpg": {
+  "source": "wikimedia",
+  "titre": "File:Rosario skyline viewed from the National Flag Memorial, Argentina.jpg",
+  "licence": "CC BY-SA 4.0",
+  "credit": "Photo : CivArmy / CC BY-SA 4.0 (Wikimedia Commons)",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosario_skyline_viewed_from_the_National_Flag_Memorial,_Argentina.jpg",
+  "requete": "Rosario Argentina skyline"
  }
 }
