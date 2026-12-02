@@ -562,5 +562,32 @@
    "Take-Two",
    "Vice City"
   ]
+ },
+ {
+  "slug": "supercars",
+  "nom": "Supercars",
+  "type": "theme",
+  "role": "Thème : voitures réelles (dont celles qui ont inspiré les voitures de GTA 6)",
+  "requetes": [
+   "Bugatti Divo",
+   "Bugatti Divo Pebble Beach",
+   "Italdesign Zerouno",
+   "Pininfarina Battista",
+   "Lamborghini Diablo",
+   "Porsche 911 930 Turbo",
+   "Ferrari Testarossa",
+   "McLaren Senna",
+   "1932 Ford hot rod",
+   "Motocross dirt bike"
+  ],
+  "noms": [],
+  "alias": [
+   "Bugatti",
+   "Lamborghini",
+   "Ferrari",
+   "McLaren",
+   "Porsche",
+   "Pininfarina"
+  ]
  }
 ]
