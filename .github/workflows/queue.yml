@@ -1,0 +1,65 @@
+name: Rendre les posts rédigés
+
+# Mode gratuit : le texte est rédigé ailleurs (tâche planifiée Claude) et déposé dans queue/.
+on:
+  push:
+    branches: [main]
+    paths: ["queue/*.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rendu-posts
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          curl -fsSL -o "fonts/Archivo-Variable.ttf" "https://github.com/google/fonts/raw/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf" || echo "Archivo via Google Fonts"
+
+      - name: Créer les visuels
+        id: gen
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m bot.main queue
+
+      - name: Enregistrer dans le dépôt
+        if: ${{ steps.gen.outputs.post_dirs != '' }}
+        run: |
+          git config user.name "savoirparaitre-bot"
+          git config user.email "savoirparaitre-bot@users.noreply.github.com"
+          git add -A posts queue
+          git commit -m "Visuel(s) : ${{ steps.gen.outputs.post_dirs }}"
+          git pull --rebase
+          git push
+
+      - name: Joindre les posts au run (téléchargeables)
+        if: ${{ steps.gen.outputs.post_dirs != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: posts
+          path: posts/
+
+      - name: Publier sur Instagram (mode auto uniquement)
+        if: ${{ vars.PUBLISH_MODE == 'auto' && steps.gen.outputs.post_dirs != '' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          sleep 30   # laisse le temps aux images d'être servies par GitHub
+          for d in ${{ steps.gen.outputs.post_dirs }}; do python -m bot.main publish "$d"; done

@@ -1,6 +1,8 @@
 """Point d'entrée du bot.
 
-  python -m bot.main generate          -> choisit l'actu, rédige, trouve la photo, crée les slides
+  python -m bot.main generate          -> (API Claude) choisit l'actu, rédige, trouve la photo, crée le visuel
+  python -m bot.main queue             -> (mode gratuit) crée les visuels des posts déjà rédigés dans queue/
+  python -m bot.main test              -> test gratuit avec le post d'exemple
   python -m bot.main publish <dossier> -> publie le dossier sur Instagram (URLs publiques GitHub)
 """
 import json
@@ -55,6 +57,11 @@ def generate():
         a["text"] = news.fetch_article_text(a["link"], cfg["user_agent"])
     post = writer.write_post(cfg, key, articles)
 
+    return finalize(post, cfg, history)
+
+
+def finalize(post, cfg, history):
+    """Photo + rendu + description + historique. Renvoie le dossier du post."""
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     slug = "".join(c for c in post.get("slug", "post").lower() if c.isalnum() or c == "_")[:30] or "post"
     out = os.path.join(ROOT, "posts", f"{day}_{slug}")
@@ -70,24 +77,48 @@ def generate():
     post["caption_final"] = caption
     post["photo_info"] = photo
     post["slides_files"] = [os.path.basename(p) for p in paths]
+    post.setdefault("sources", [])
     with open(os.path.join(out, "post.json"), "w", encoding="utf-8") as f:
         json.dump(post, f, ensure_ascii=False, indent=2)
     with open(os.path.join(out, "caption.txt"), "w", encoding="utf-8") as f:
         f.write(caption + "\n\n---\nSources (à vérifier, ne pas publier) :\n" + "\n".join(post["sources"]) + "\n")
     if photo and os.path.exists(photo["path"]):
-        os.remove(photo["path"])  # on ne garde que les slides finales
+        os.remove(photo["path"])  # on ne garde que les visuels finaux
 
     history.append({"date": day, "dir": os.path.basename(out), "sources": post["sources"]})
     with open(HISTORY, "w", encoding="utf-8") as f:
         json.dump(history[-200:], f, ensure_ascii=False, indent=2)
 
-    # Pour l'étape suivante du workflow GitHub
-    gh_out = os.environ.get("GITHUB_OUTPUT")
+    gh_out = os.environ.get("GITHUB_OUTPUT")  # pour l'étape suivante du workflow GitHub
     if gh_out:
         with open(gh_out, "a") as f:
             f.write(f"post_dir=posts/{os.path.basename(out)}\n")
     print(f"[main] post prêt : {out}")
     return out
+
+
+def from_queue():
+    """Mode gratuit : traite les posts déjà rédigés déposés dans queue/*.json."""
+    cfg = load_cfg()
+    qdir = os.path.join(ROOT, "queue")
+    files = sorted(f for f in os.listdir(qdir) if f.endswith(".json")) if os.path.isdir(qdir) else []
+    if not files:
+        print("[queue] rien à traiter")
+        return []
+    history = load_history()
+    outs = []
+    for name in files:
+        path = os.path.join(qdir, name)
+        with open(path, encoding="utf-8") as f:
+            post = json.load(f)
+        post = writer.normalize(post, carrousel=cfg.get("format", "post") == "carrousel")
+        outs.append(finalize(post, cfg, history))
+        os.remove(path)
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a") as f:
+            f.write("post_dirs=" + " ".join("posts/" + os.path.basename(o) for o in outs) + "\n")
+    return outs
 
 
 def publish(post_dir):
@@ -125,6 +156,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "generate"
     if cmd == "test":
         free_test()
+    elif cmd == "queue":
+        from_queue()
     elif cmd == "generate":
         generate()
     elif cmd == "publish":

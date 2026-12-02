@@ -1,9 +1,10 @@
 name: Post du jour
 
+# Version payante (API Claude). Désactivée pendant la phase gratuite : pour la réactiver,
+# ajoute le secret ANTHROPIC_API_KEY et retire les « # » des deux lignes « schedule » ci-dessous.
 on:
-  schedule:
-    # 06:40 UTC = 07:40 à Paris en hiver (08:40 en été). GitHub peut retarder de quelques minutes.
-    - cron: "40 6 * * *"
+  # schedule:
+  #   - cron: "40 6 * * *"   # 06:40 UTC = 07:40 à Paris en hiver
   workflow_dispatch: {}
 
 permissions:

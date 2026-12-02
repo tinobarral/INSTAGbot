@@ -16,6 +16,16 @@ Coût : GitHub Actions est gratuit pour un dépôt public. L'API Claude coûte e
 
 ---
 
+## 🆓 Mode gratuit (actif en ce moment)
+Pas de clé API : chaque matin vers 7 h 47, une **tâche planifiée Claude** (comprise dans l'abonnement) choisit l'actu,
+rédige le post et le dépose dans `queue/`. Le workflow **« Rendre les posts rédigés »** se lance alors tout seul :
+photo (Wikimedia, Unsplash, Pexels), visuel DA Savoir Paraître, rangement dans `posts/`. La tâche Claude t'envoie
+ensuite l'image et la description prêtes à publier.
+
+Le workflow « Post du jour » (version API Claude) est en pause : voir le commentaire en haut de `.github/workflows/daily.yml`.
+
+---
+
 ## ⚡ Test gratuit en 5 minutes (aucune clé, aucun paiement)
 1. Crée un dépôt GitHub et envoies-y les fichiers (voir étape 1 ci-dessous ; un dépôt privé suffit pour le test).
 2. Onglet **Actions** → « Test gratuit » → **Run workflow**.

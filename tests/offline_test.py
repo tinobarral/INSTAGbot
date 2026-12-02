@@ -142,10 +142,40 @@ def run(fmt):
                 f.write(backup)
 
 
+def run_queue():
+    """Mode gratuit : un post rédigé déposé dans queue/ devient un visuel dans posts/."""
+    calls.clear()
+    hist = main.HISTORY
+    backup = open(hist, encoding="utf-8").read() if os.path.exists(hist) else None
+    qfile = os.path.join(main.ROOT, "queue", "2099-01-01_test.json")
+    spec = dict(POST, sources=["https://ex.fr/a1"], slug="test_queue")
+    with open(qfile, "w", encoding="utf-8") as f:
+        json.dump(spec, f, ensure_ascii=False)
+    try:
+        with mock.patch("requests.get", fake_get):
+            outs = main.from_queue()
+        assert len(outs) == 1 and not os.path.exists(qfile), outs
+        files = sorted(os.listdir(outs[0]))
+        assert files == ["caption.txt", "post.json", "slide_1.jpg"], files
+        post = json.load(open(os.path.join(outs[0], "post.json"), encoding="utf-8"))
+        assert "Jean Dupont" in post["caption_final"]
+        shutil.rmtree(outs[0])
+        print("OK : mode gratuit (queue)")
+    finally:
+        if os.path.exists(qfile):
+            os.remove(qfile)
+        if os.path.exists(hist):
+            os.remove(hist)
+        if backup is not None:
+            with open(hist, "w", encoding="utf-8") as f:
+                f.write(backup)
+
+
 if __name__ == "__main__":
     os.environ.update({"ANTHROPIC_API_KEY": "x", "GITHUB_REPOSITORY": "moi/techflash-bot",
                        "IG_USER_ID": "1784", "IG_ACCESS_TOKEN": "tok"})
     run("post")
     run("carrousel")
+    run_queue()
     print(open("/tmp/test_post/caption.txt", encoding="utf-8").read())
     print("OK : test de bout en bout réussi")
