@@ -107,6 +107,19 @@ python -m bot.outils hyperframes <projet> [--sortie x.mp4]    # rendu d'une comp
 Sur GitHub : déposer la commande dans `medias/demandes/<nom>.txt` (workflow « Outils vidéo », voir
 `medias/demandes/README.md`). Lancer ce workflow à la main (Run workflow) fait un essai complet des 4 outils.
 
+### Sous-titres animés
+`python -m bot.outils sous-titrer posts/<dossier>/reel.mp4` crée `reel.sous-titres.mp4` : la vidéo au format Reel
+(1080×1920 ; une vidéo horizontale est posée sur un fond flou d'elle-même), le son d'origine, et des sous-titres
+de 2-3 mots où le mot prononcé ressort. Étapes conseillées pour un résultat soigné :
+1. `python -m bot.outils transcrire <vidéo> --contexte "noms propres attendus"` ;
+2. corriger à la main les mots mal entendus dans `<vidéo>.mots.json` (garder les horaires) ;
+3. `python -m bot.outils sous-titrer <vidéo> --transcription <vidéo>.mots.json`.
+
+**L'aspect évolue avec la DA** : tout se règle dans `outils/hyperframes/theme.css` (police, taille, couleurs,
+ombre, position, effet sur le mot prononcé, flou du fond, variante « plaque »), sans toucher au code.
+La couleur du mot prononcé suit l'`accent` de `config.json`, comme les posts. `--projet <dossier>` garde le projet
+Hyperframes pour essayer un nouveau style en direct (`cd <dossier> && npx hyperframes preview`).
+
 Whisper utilise le modèle `small` par défaut (466 Mo, téléchargé une fois depuis Hugging Face) ; `--modele medium`
 est plus précis. Le fichier `.mots.json` s'importe tel quel dans un projet Hyperframes
 (`npx hyperframes transcribe reel.mots.json`) pour des sous-titres animés mot à mot.

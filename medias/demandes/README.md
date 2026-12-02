@@ -10,6 +10,8 @@ Les lignes qui commencent par `#` sont ignorées.
 | `transcrire <fichier> --modele medium --contexte "Nvidia, SpaceX"` | Idem, plus précis (plus lent) ; `--contexte` aide Whisper à écrire les noms propres |
 | `telecharger <url>` | Vidéo MP4 (1080p max) + fiche `.info.json` (auteur, licence, source) dans `medias/` |
 | `telecharger <url> --audio` | Audio seul (M4A) |
+| `sous-titrer posts/<dossier>/reel.mp4` | `reel.sous-titres.mp4` : la vidéo au format Reel avec sous-titres animés mot à mot (+ `reel.srt`, `reel.mots.json`) |
+| `sous-titrer <vidéo> --transcription <vidéo>.mots.json` | Idem avec une transcription corrigée à la main (Whisper n'est pas relancé) |
 | `hyperframes posts/<dossier>/hyperframes` | Rendu MP4 de la composition (`rendu.mp4` dans ce dossier, ou `--sortie <fichier.mp4>`) |
 
 ⚠️ yt-dlp : seulement des contenus qu'on a le droit de réutiliser (les nôtres, licence libre, domaine public),

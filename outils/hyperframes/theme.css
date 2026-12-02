@@ -1,0 +1,66 @@
+/* Identité visuelle des vidéos Hyperframes (sous-titres animés…).
+   Ce fichier est fait pour évoluer avec la DA : tout l'aspect se règle ici, sans toucher au code.
+   --accent vient de config.json (« accent », la même couleur que les posts) ; le redéfinir ci-dessous
+   pour donner aux vidéos une couleur à part.
+   Polices : tout fichier du dossier fonts/ du dépôt est utilisable (url("fonts/<fichier>")).
+   Pas d'animation CSS (transition, @keyframes) : le rendu image par image ne les lit pas ;
+   le mouvement est géré par le gabarit (voir --st-pop). */
+
+@font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+
+:root {
+  --fond: #0B1A2E;                    /* derrière une vidéo qui n'est pas au format 9:16 */
+
+  /* Sous-titres */
+  --st-police: "Anton", sans-serif;
+  --st-graisse: 400;
+  --st-taille: 92px;
+  --st-casse: uppercase;              /* none = respecter la casse de la transcription */
+  --st-interlettre: 0.01em;
+  --st-couleur: #FFFFFF;
+  --st-couleur-active: var(--accent); /* mot en train d'être prononcé */
+  --st-ombre: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 28px rgba(0, 0, 0, 0.6);
+  --st-largeur: 900px;                /* au-delà, le groupe passe sur deux lignes */
+  --st-bas: 700px;                    /* distance au bas de l'image : 672 px mini (zone sûre Instagram) */
+  --st-pop: 1.12;                     /* agrandissement du mot prononcé (1 = aucun) */
+  --st-entree: 24px;                  /* montée du groupe à son apparition (0 = aucune) */
+
+  /* Vidéo hors format 9:16 : copie floutée en fond */
+  --flou: blur(48px) brightness(0.55);
+}
+
+body { background: var(--fond); }
+
+.video-fond { filter: var(--flou); transform: scale(1.15); }
+
+.sous-titre {
+  left: 0;
+  right: 0;
+  bottom: var(--st-bas);
+  margin: 0 auto;
+  max-width: var(--st-largeur);
+  text-align: center;
+  font-family: var(--st-police);
+  font-weight: var(--st-graisse);
+  font-size: var(--st-taille);
+  line-height: 1.05;
+  letter-spacing: var(--st-interlettre);
+  text-transform: var(--st-casse);
+  color: var(--st-couleur);
+  text-shadow: var(--st-ombre);
+}
+
+.mot { padding: 0 0.12em; }
+.mot.actif { color: var(--st-couleur-active); }
+
+/* Variante « plaque » pour les vidéos très claires ou chargées (le mot actif reste lisible) :
+   retirer les marques de commentaire autour du bloc suivant.
+.sous-titre {
+  width: fit-content;
+  padding: 0.12em 0.35em 0.18em;
+  border-radius: 18px;
+  background: rgba(11, 26, 46, 0.72);
+  text-shadow: none;
+}
+*/

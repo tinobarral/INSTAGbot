@@ -10,6 +10,8 @@ Installation : bash outils/installer.sh
         -> vidéo MP4 (1080p max) ou audio M4A + <nom>.info.json (auteur, licence, source pour le crédit)
   python -m bot.outils hyperframes <projet> [--sortie fichier.mp4]
         -> rendu MP4 d'une composition Hyperframes (par défaut <projet>/rendu.mp4)
+  python -m bot.outils sous-titrer <vidéo> [--transcription x.mots.json] [--mots 3] [--projet dossier]
+        -> <nom>.sous-titres.mp4 : sous-titres animés mot à mot (aspect : outils/hyperframes/theme.css)
   python -m bot.outils lot medias/demandes              -> exécute chaque demande <nom>.txt (workflow « Outils vidéo »)
 
 yt-dlp : ne télécharger que des contenus qu'on a le droit de réutiliser (les nôtres, licence libre, domaine public).
@@ -238,6 +240,15 @@ def main(argv):
     h = sub.add_parser("hyperframes")
     h.add_argument("projet")
     h.add_argument("--sortie")
+    st = sub.add_parser("sous-titrer", help="sous-titres animés mot à mot (Whisper + Hyperframes)")
+    st.add_argument("video")
+    st.add_argument("--sortie", help="par défaut : <nom>.sous-titres.mp4 à côté de la vidéo")
+    st.add_argument("--transcription", help="fichier .mots.json déjà corrigé (Whisper n'est pas relancé)")
+    st.add_argument("--mots", type=int, default=3, help="mots par groupe à l'écran")
+    st.add_argument("--projet", help="dossier où garder le projet Hyperframes (retouches, aperçu)")
+    st.add_argument("--modele", default="small")
+    st.add_argument("--langue", default="fr")
+    st.add_argument("--contexte")
     lot_p = sub.add_parser("lot")
     lot_p.add_argument("dossier")
     a = p.parse_args(argv)
@@ -252,9 +263,15 @@ def main(argv):
         telecharger(a.url, a.dossier, a.audio)
     elif a.cmd == "hyperframes":
         hyperframes(a.projet, a.sortie)
+    elif a.cmd == "sous-titrer":
+        from .sous_titres import sous_titrer
+        sous_titrer(a.video, a.sortie, a.transcription, a.mots, a.projet, a.modele, a.langue, a.contexte)
     elif a.cmd == "lot":
         return lot(a.dossier)
     return 0
+
+
+COMMANDES_LOT = ("transcrire", "telecharger", "hyperframes", "sous-titrer")
 
 
 def lot(dossier):
@@ -270,8 +287,8 @@ def lot(dossier):
         print(f"[lot] {f.name} : {commande}")
         erreur = f.with_name(f.stem + ".error.txt")
         try:
-            if not argv or argv[0] not in ("transcrire", "telecharger", "hyperframes"):
-                raise ValueError(f"commande inconnue : {commande!r} (transcrire, telecharger ou hyperframes)")
+            if not argv or argv[0] not in COMMANDES_LOT:
+                raise ValueError(f"commande inconnue : {commande!r} ({', '.join(COMMANDES_LOT)})")
             os.chdir(ROOT)
             main(argv)
             erreur.unlink(missing_ok=True)
