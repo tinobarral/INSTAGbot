@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-02T10:35:14.300498+00:00",
-  "api": "https://graph.instagram.com/v21.0",
+  "date": "2026-12-02T10:35:47.932804+00:00",
+  "api": "https://graph.facebook.com/v21.0",
   "secret_IG_USER_ID": true,
   "secret_IG_ACCESS_TOKEN": true,
   "jeton_diagnostic": {
@@ -10,40 +10,42 @@
     "guillemets": false
   },
   "me": [
-    400,
-    {
-      "error": {
-        "message": "Invalid OAuth access token - Cannot parse access token",
-        "type": "OAuthException",
-        "code": 190,
-        "fbtrace_id": "A9SQsJ25ZUm8wXUHtnqnQup"
-      }
-    }
-  ],
-  "test_jeton_facebook": [
     200,
-    "OK : jeton Facebook valide"
+    {}
   ],
-  "compte_IG_USER_ID": [
-    400,
+  "permissions": [
+    200,
     {
-      "error": {
-        "message": "Invalid OAuth access token - Cannot parse access token",
-        "type": "OAuthException",
-        "code": 190,
-        "fbtrace_id": "AchRtVwCUeBC9iJQcOH1olu"
-      }
-    }
-  ],
-  "limite_publication": [
-    400,
-    {
-      "error": {
-        "message": "Invalid OAuth access token - Cannot parse access token",
-        "type": "OAuthException",
-        "code": 190,
-        "fbtrace_id": "Aok4QDxN1LTcEixgCqI11lW"
-      }
+      "data": [
+        {
+          "permission": "ads_management",
+          "status": "granted"
+        },
+        {
+          "permission": "ads_read",
+          "status": "granted"
+        },
+        {
+          "permission": "instagram_basic",
+          "status": "granted"
+        },
+        {
+          "permission": "instagram_manage_comments",
+          "status": "granted"
+        },
+        {
+          "permission": "instagram_content_publish",
+          "status": "granted"
+        },
+        {
+          "permission": "instagram_manage_messages",
+          "status": "granted"
+        },
+        {
+          "permission": "public_profile",
+          "status": "granted"
+        }
+      ]
     }
   ]
 }
