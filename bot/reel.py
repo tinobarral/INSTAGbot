@@ -408,6 +408,28 @@ def build(post, cfg, photo_uri, vd=None):
                     f'letter-spacing:2px;color:{"#fff" if first else "#9FB3C8"}">{render.esc(sc.get("unite", "").upper())}</div>') if sc.get("unite") else ""
             glow = (f'<div class="fill" data-in="0.25" data-d="0.6" style="opacity:0;background:radial-gradient(circle at 30% 45%,{a}55,transparent 60%)"></div>'
                     if first else "")
+            vis = sc.get("visuel")
+            vis_path = (Path("banque") / vis) if vis else None
+            if vis_path and vis_path.exists():
+                # « Vitrine » : le véhicule en grand dans une carte, avec sa légende (photo réelle, pas le jeu)
+                uri = vis_path.resolve().as_uri()
+                bg = (f'<div class="bgimg" data-bg="pan" style="background-image:url(\'{uri}\');filter:saturate(0.7) brightness(0.35) blur(14px)"></div>'
+                      f'<div class="fill" style="background:linear-gradient(180deg,rgba(7,20,35,.75),rgba(7,20,35,.55) 50%,rgba(7,20,35,.85))"></div>')
+                card = (f'<div data-in="0.15" data-d="0.45" data-k="pop" style="opacity:0;position:absolute;left:64px;right:64px;top:1040px;height:660px;'
+                        f'border-radius:28px;overflow:hidden;border:3px solid {a if first else "#24405F"};box-shadow:0 30px 80px rgba(0,0,0,.55);transform-origin:center bottom">'
+                        f'<div class="bgimg" data-bg="kb" style="inset:-4%;background-image:url(\'{uri}\');background-position:center 55%"></div></div>'
+                        f'<div class="mono" data-in="0.5" data-d="0.4" style="opacity:0;position:absolute;left:64px;right:64px;top:1724px;font-weight:700;'
+                        f'font-size:26px;letter-spacing:1px;color:#9FB3C8">{render.esc(sc.get("legende", "").upper())}</div>')
+                ttl = render.esc((post.get("top") or {}).get("titre", "TOP").upper())
+                out.append(
+                    f'<div class="scene">{bg}{glow}{ladder(rang)}'
+                    f'<div style="position:absolute;left:64px;right:170px;top:290px;display:flex;flex-direction:column;gap:22px">'
+                    f'<div class="mono" data-in="0.02" data-d="0.25" style="opacity:0;font-weight:700;font-size:32px;letter-spacing:3px;color:#9FB3C8">{ttl}</div>'
+                    f'<div style="display:flex;align-items:flex-end;gap:30px">'
+                    f'<div class="display" data-in="0.08" data-d="0.35" data-k="pop" style="opacity:0;font-size:{230 if first else 180}px;line-height:0.8;'
+                    f'color:{a if first else "transparent"};-webkit-text-stroke:5px {a};transform-origin:left bottom">#{rang}</div></div>'
+                    f'{big}{unit}{_words(sc["texte"], 1.3 if first else 0.6)}</div>{card}</div>')
+                continue
             out.append(
                 f'<div class="scene">{decor(i, sc)}{glow}{ladder(rang)}'
                 f'<div style="position:absolute;left:64px;right:170px;top:430px;display:flex;flex-direction:column;gap:34px">'
