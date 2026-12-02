@@ -146,6 +146,8 @@ def _fit_size(lines, base, width=952, ratio=0.66):
 
 
 def _title_lines(titre, kw, maxc=15):
+    # Typo française : espace insécable avant « : ; ! ? » pour ne jamais laisser la ponctuation seule sur une ligne
+    titre = re.sub(r" ([:;!?»])", "\u00a0\\1", titre)
     k0 = titre.lower().find(kw.lower()) if kw else -1
     k1 = k0 + len(kw) if k0 >= 0 else -1
     words, pos = [], 0
