@@ -183,11 +183,9 @@ def check_instagram():
         res["permissions"] = get("me/permissions", "permission,status")
     elif token:
         res["me"] = get("me", "user_id,username,account_type,media_count")
-        r = requests.get("https://graph.facebook.com/v21.0/me", params={"fields": "id,name", "access_token": token}, timeout=30)
-        res["test_jeton_facebook"] = [r.status_code, (r.json().get("error") or {}).get("message", "OK : jeton Facebook valide")]
-        if uid:
-            res["compte_IG_USER_ID"] = get(uid, "username,account_type")
-            res["limite_publication"] = get(f"{uid}/content_publishing_limit", "quota_usage,config")
+    if token and uid:
+        res["compte_IG_USER_ID"] = get(uid, "username,account_type" if "graph.instagram" in base else "username,followers_count,media_count")
+        res["limite_publication"] = get(f"{uid}/content_publishing_limit", "quota_usage,config")
     text = json.dumps(res, ensure_ascii=False, indent=2)
     if token:
         text = text.replace(token, "***")  # le jeton ne doit jamais apparaître
