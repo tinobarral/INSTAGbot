@@ -1,63 +1,63 @@
 1
-00:00:01,150 --> 00:00:02,159
+00:00:00,657 --> 00:00:01,577
 — J'ai un problème.
 
 2
-00:00:02,159 --> 00:00:03,998
+00:00:01,577 --> 00:00:03,256
 — Tu peux m'envoyer de l'argent ?
 
 3
-00:00:05,300 --> 00:00:07,540
+00:00:03,806 --> 00:00:05,725
 Tu reconnais la voix de ton frère.
 
 4
-00:00:07,540 --> 00:00:08,857
+00:00:05,725 --> 00:00:06,855
 Tu ouvres ta banque.
 
 5
-00:00:08,857 --> 00:00:10,768
+00:00:06,855 --> 00:00:08,492
 Ton doigt approche du bouton.
 
 6
-00:00:12,900 --> 00:00:14,467
+00:00:09,169 --> 00:00:10,515
 Sauf que ton frère…
 
 7
-00:00:15,017 --> 00:00:16,724
+00:00:10,915 --> 00:00:12,392
 ne t'a jamais appelé.
 
 8
-00:00:19,000 --> 00:00:23,981
+00:00:13,314 --> 00:00:17,569
 Un extrait audio publié en ligne peut servir à imiter une voix avec l'IA.
 
 9
-00:00:24,581 --> 00:00:29,480
+00:00:17,689 --> 00:00:21,871
 Ensuite, un escroc invente une urgence et se fait passer pour un proche.
 
 10
-00:00:31,500 --> 00:00:34,143
+00:00:22,291 --> 00:00:24,551
 Le piège, ce n'est pas seulement la voix.
 
 11
-00:00:34,143 --> 00:00:37,560
+00:00:24,551 --> 00:00:27,471
 C'est la peur qui te pousse à agir avant de vérifier.
 
 12
-00:00:40,600 --> 00:00:42,713
+00:00:27,934 --> 00:00:29,747
 Le bon réflexe : raccroche.
 
 13
-00:00:43,263 --> 00:00:46,560
+00:00:29,867 --> 00:00:32,703
 Rappelle ton proche au numéro que tu connais déjà.
 
 14
-00:00:47,060 --> 00:00:50,090
+00:00:32,823 --> 00:00:35,410
 Et vérifie l'histoire avant d'envoyer de l'argent.
 
 15
-00:00:50,840 --> 00:00:53,948
+00:00:35,910 --> 00:00:38,572
 Reconnaître une voix ne suffit pas.
 
 16
-00:00:53,948 --> 00:00:55,635
+00:00:38,572 --> 00:00:40,017
 Partage ce réflexe.

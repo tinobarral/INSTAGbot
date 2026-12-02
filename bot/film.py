@@ -163,13 +163,17 @@ function init() {
   READY = true;
 }
 
-window.setT = (t) => {
+window.setT = (tn) => {
   if (!READY) init();
+  // montage accéléré : le temps « du récit » avance plus vite que le temps réel là où il n'y a rien à attendre
+  let t = tn, rate = 1;
+  if (D.warp) { const i = Math.min(Math.round(tn * D.fps), D.warp.length - 1); t = D.warp[i];
+    rate = (D.warp[Math.min(i + 1, D.warp.length - 1)] - D.warp[Math.max(i - 1, 0)]) * D.fps / 2; }
   const ta = animT(t);
   const f = Math.min(Math.round(t * D.fps), C.x.length - 1);
   const cx = C.x[f], cy = C.y[f], s = C.s[f], r = C.r[f];
   document.getElementById('world').style.transform = `translate(540px, 960px) rotate(${r}deg) scale(${s}) translate(${-cx}px, ${-cy}px)`;
-  const v = C.v[f], vue = document.getElementById('vue');
+  const v = C.v[f] * rate, vue = document.getElementById('vue');
   if (v > 7) { document.getElementById('mbg').setAttribute('stdDeviation', `${Math.min(v * 0.2, 14).toFixed(1)} ${Math.min(v * 0.04, 3).toFixed(1)}`); vue.style.filter = 'url(#mb)'; }
   else vue.style.filter = 'none';
   // ambiance globale : couleur du fond, vignette (resserrement), parallaxe

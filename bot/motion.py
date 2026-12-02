@@ -42,8 +42,9 @@ W, H, FPS = 1080, 1920, 30
 BLEU, BLEU_CLAIR, OR = "#3D8BFF", "#7DBBFF", "#FFD35A"
 DX = 1250                     # distance entre deux étapes dans le décor
 WAVE = [0, 150, -40, 170, -20, 140, 10, 160, -30]
-HOOK_HOLD, MOVE, FIN_HOLD = 3.0, 1.25, 3.6
-OVERVIEW_IN, OVERVIEW_HOLD, OVERVIEW_OUT = 1.35, 1.5, 1.35
+HOOK_HOLD, MOVE, FIN_HOLD = 1.9, 0.8, 2.6
+OVERVIEW_IN, OVERVIEW_HOLD, OVERVIEW_OUT = 0.9, 1.1, 0.9
+TEMPO = 1.5                   # les animations de chaque étape jouent 1,5 fois plus vite (rythme Reels)
 NODE_Y = 560                  # hauteur du fil sous chaque étape (repère local, 0 = centre de l'écran)
 
 EXTRA_ICONS = {
@@ -325,7 +326,7 @@ def _texte(bloc, maxh, maxs, cls="txt"):
 
 
 def _hold(etape):
-    return min(4.1, 2.4 + 0.026 * len(etape.get("texte", "")))
+    return min(3.0, 1.35 + 0.024 * len(etape.get("texte", "")))
 
 
 def _smooth(arr, sigma_s):
@@ -391,8 +392,8 @@ def _trajectoire(pts, arrive, holds, duree, overview):
             R[m] = (1.6 if idx % 2 == 0 else -1.6) * np.sin(np.pi * u)
     m = t > arrive[-1] + holds[-1]
     X[m], Y[m], S[m] = X[~m][-1], Y[~m][-1], S[~m][-1]
-    X, Y, R = _smooth(X, 0.16), _smooth(Y, 0.16), _smooth(R, 0.2)
-    S = np.exp(_smooth(np.log(np.maximum(S, 0.02)), 0.16))
+    X, Y, R = _smooth(X, 0.11), _smooth(Y, 0.11), _smooth(R, 0.14)
+    S = np.exp(_smooth(np.log(np.maximum(S, 0.02)), 0.11))
     # stylo : n = indice de nœud (−1 : départ du fil), lent pendant le maintien, rapide pendant le trajet
     keys = [(0.3, -1.0), (arrive[0] + 1.0, 0.0)]
     for i in range(1, len(pts)):
@@ -446,7 +447,7 @@ def build(post, cfg):
             inner = (fond + f'<div class="bloc" style="top:-560px;height:900px;align-items:center">'
                      f'{_texte(hook, 820, 230, "txt hook")}</div>')
             nmots = len(json.loads(html.unescape(style_impact.words_json(hook.get("texte", ""), style_impact._mots_cles(hook)))))
-            events += [(0.15 + k * 0.16, "tick") for k in range(nmots)]
+            events += [(0.1 + k * 0.16 / TEMPO, "tick") for k in range(nmots)]
         elif i == len(pts) - 1:
             fin = m.get("fin", {})
             k9 = 7.5
@@ -460,7 +461,7 @@ def build(post, cfg):
                      '</svg>'
                      f'<div class="lbl2" data-fade="1.5,0.5" style="position:absolute;left:-460px;width:920px;top:335px;text-align:center;font-size:52px">{esc(cfg.get("handle", ""))}</div>'
                      f'<div class="lbl2" data-fade="1.8,0.5" style="position:absolute;left:-460px;width:920px;top:405px;text-align:center;font-size:30px;color:{BLEU_CLAIR};letter-spacing:4px">ABONNE-TOI POUR COMPRENDRE LA TECH</div>')
-            events += [(arrive[i] + 1.25, "chime")]
+            events += [(arrive[i] - 0.5 + 1.25 / TEMPO, "chime")]
         else:
             e = etapes[i - 1]
             v = e.get("visuel") or {"type": "icone", "icone": "etincelles"}
@@ -471,15 +472,16 @@ def build(post, cfg):
                      f'<svg class="vis" viewBox="-450 -400 900 800" style="left:-450px;top:-310px">{svg_in}'
                      f'<path d="M 0 452 L 0 384" class="trait" pathLength="1" data-draw="0,0.3"/></svg>'
                      f'<div class="vishtml" style="left:-450px;top:-310px">{html_in}</div>')
-            ta = arrive[i] - 0.75
-            events += [(ta + 1.0, "softpop")]
+            ta = arrive[i] - 0.5
+            lt = lambda x: ta + x / TEMPO
+            events += [(lt(1.0), "softpop")]
             if v.get("type") == "chiffre":
-                events += [(ta + 1.65, "pop")]
+                events += [(lt(1.65), "pop")]
             if v.get("type") == "compare" and len(v.get("items", [])) == 2:
-                events += [(ta + 1.35, "whoosh"), (ta + 2.3, "pop")]
+                events += [(lt(1.35), "whoosh"), (lt(2.3), "pop")]
         if i > 0:
             events.append((arrive[i] - moves[i - 1] * 0.6, "swell"))
-        t_anim = arrive[i] - (0.75 if i else 0)    # le texte monte pendant l'arrivée de la caméra
+        t_anim = arrive[i] - (0.5 if i else 0)     # le texte monte pendant l'arrivée de la caméra
         t_exit = depart + 0.05 if i < len(pts) - 1 else 1e9
         node = (f'<circle cx="{x}" cy="{y + NODE_Y}" r="16" class="nodept" data-popabs="{arrive[i] + (1.0 if i == 0 else 0.02):.2f}"/>'
                 f'<circle cx="{x}" cy="{y + NODE_Y}" r="16" class="onde" data-pulseabs="{arrive[i] + 0.05:.2f},1.6,16"/>')
@@ -519,7 +521,7 @@ def build(post, cfg):
             f'<div id="vue"><div id="world">{grid}{fil}' + "".join(b for b, _ in beats) + '</div></div>'
             f'<div id="lueurstylo"></div><div id="bokeh">{bokeh}</div><div class="vignette"></div></div>')
     ovwin = [arrive[-2] + holds[-2], arrive[-1]] if overview else None
-    data = {"traj": traj, "nodes": nodes, "duree": duree, "fps": FPS, "comete": comete, "ovwin": ovwin}
+    data = {"traj": traj, "nodes": nodes, "duree": duree, "fps": FPS, "comete": comete, "ovwin": ovwin, "tempo": TEMPO}
     return body, data, duree, events
 
 
@@ -658,12 +660,12 @@ window.setT = (t) => {
   let ov = 0;   // plan large : les schémas se rallument
   if (D.ovwin) { const [a, b] = D.ovwin; ov = Math.min(cl((t - a) / 0.8), cl((b - t) / 0.8)); }
   for (const [b, t0, t1, bloc, vis] of BEATS) {
-    const u = eout(cl((t - t1) / 0.55)) * (1 - ov);
+    const u = eout(cl((t - t1) / 0.35)) * (1 - ov);
     if (bloc) { bloc.style.opacity = 1 - u; bloc.style.transform = `translateY(${-50 * u}px)`; bloc.style.filter = u > 0.01 ? `blur(${8 * u}px)` : 'none'; }
     vis.forEach(e => { e.style.opacity = 1 - 0.4 * u; });
   }
   for (const [el, t0] of ANIM) {
-    const ds = el.dataset, tau = t - t0;
+    const ds = el.dataset, tau = (t - t0) * (t0 > 0 || el.closest('.beat') ? (D.tempo || 1) : 1);
     let op = null;
     if (ds.draw) { const [a, d] = nums(ds.draw); el.style.strokeDashoffset = 1 - eout(cl((tau - a) / d)); }
     if (ds.fade) { const [a, d] = nums(ds.fade); op = eout(cl((tau - a) / d)) * (ds.maxop ? parseFloat(ds.maxop) : 1); }

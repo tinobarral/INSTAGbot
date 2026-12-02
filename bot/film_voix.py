@@ -384,10 +384,60 @@ def build(T, d):
     return body, data, fin
 
 
+# ---------------------------------------------------------------- montage accéléré
+
+VITESSE_VOIX = {"l1": 1.1}            # les autres répliques : 1.17 (sans changer la hauteur de la voix)
+VITESSE_DEFAUT = 1.17
+ORDRE = ["l1", "s2", "l2", "gel", "s3", "l3a", "l3b", "s4", "l4", "l5", "s5", "l6", "s6", "l7", "l8", "l9", "s7", "l10", "fin"]
+APRES = {"l1": 0.25, "l3a": 0.4, "l3b": 0.35, "l9": 0.2, "l10": 0.6}   # respirations gardées après une réplique
+KMAX = 1.75                            # accélération maximale des animations
+
+
+def voix_rapides(dossier):
+    """Répliques accélérées (ffmpeg atempo) ; renvoie leurs nouvelles durées."""
+    import subprocess
+    os.makedirs(dossier, exist_ok=True)
+    out = {}
+    for nom in TEXTES:
+        dst = os.path.join(dossier, f"{nom}.wav")
+        k = VITESSE_VOIX.get(nom, VITESSE_DEFAUT)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(VOIX / f"{nom}.wav"), "-filter:a", f"atempo={k}",
+                        "-ar", "22050", dst], check=True)
+        with wave.open(dst) as w:
+            out[nom] = w.getnframes() / w.getframerate()
+    return out
+
+
+def montage(T, dv):
+    """Temps du récit (ancien) → temps réel (nouveau) : on resserre tout ce qui n'est pas de la parole."""
+    from scipy.interpolate import PchipInterpolator
+    old, new = [0.0], [0.0]
+    pts = [("debut", 0.0)] + [(k, T[k]) for k in ORDRE]
+    for (nom, a), (_, b) in zip(pts, pts[1:]):
+        L = b - a
+        if nom in dv:
+            mini = dv[nom] + APRES.get(nom, 0.12)
+        elif nom == "debut":
+            mini = 0.55
+        elif nom == "gel":
+            mini = 0.45
+        else:
+            mini = 0.3
+        nl = min(L, max(mini, L / KMAX))
+        old.append(b)
+        new.append(new[-1] + nl)
+    f = PchipInterpolator(np.array(new), np.array(old))
+    duree = new[-1]
+    tn = np.arange(int(duree * film.FPS) + 2) / film.FPS
+    to = f(np.minimum(tn, duree))
+    M = lambda x: float(np.interp(x, to, tn))     # temps du récit → temps réel
+    return to, M, duree
+
+
 # ---------------------------------------------------------------- son
 
-def _voix(nom):
-    x = audio._load_voice(str(VOIX / f"{nom}.wav"))
+def _voix(nom, dossier):
+    x = audio._load_voice(os.path.join(dossier, f"{nom}.wav"))
     if nom == "l1":   # le faux proche, au téléphone
         x = _bp(x, 320, 3400)
         x = np.tanh(x * 2.2) / np.tanh(2.2)
@@ -397,9 +447,9 @@ def _voix(nom):
 
 
 def _battement(rng):
-    tt = np.arange(int(0.32 * SR)) / SR
+    tt = np.arange(int(0.3 * SR)) / SR
     a = np.sin(2 * np.pi * 52 * tt) * np.exp(-tt * 16)
-    b = np.sin(2 * np.pi * 46 * tt) * np.exp(-(tt - 0.13).clip(0) * 18) * (tt > 0.13)
+    b = np.sin(2 * np.pi * 46 * tt) * np.exp(-(tt - 0.12).clip(0) * 18) * (tt > 0.12)
     return (a + 0.7 * b) * 0.9
 
 
@@ -419,7 +469,7 @@ def _bip(f=440, d=0.18):
     return np.sin(2 * np.pi * f * tt) * np.minimum(1, tt * 80) * np.minimum(1, (d - tt) * 60)
 
 
-def _rembobine(rng, d=1.1):
+def _rembobine(rng, d=0.8):
     n = int(d * SR)
     x = _bp(rng.standard_normal(n), 400, 6000)
     tt = np.arange(n) / n
@@ -427,95 +477,97 @@ def _rembobine(rng, d=1.1):
     return (x * 0.6 + sweep) * np.sin(np.pi * tt) ** 1.5
 
 
-def bande_son(T, d, path):
+def bande_son(T, dv, M, duree, path, dossier_voix):
+    """Tout est placé en temps du récit puis converti en temps réel par M : le son suit le montage accéléré."""
     rng = np.random.default_rng(11)
-    fin = T["fin"]
-    n = int((fin + 0.3) * SR)
-    mus, sfx, vox = np.zeros(n), np.zeros(n), np.zeros(n)
     t = T
-    # --- musique : tension (la mineur), suspension, mécanisme, pression, apaisement (do majeur)
-    def accord(notes, t0, dur, g):
-        _add(mus, pad([_note(x) for x in notes], dur + 0.4), t0, g)
+    n = int((duree + 0.3) * SR)
+    mus, sfx, vox = np.zeros(n), np.zeros(n), np.zeros(n)
+
+    def add(buf, sig, at_old, g):
+        _add(buf, sig, M(at_old), g)
+
+    def accord(notes, t0, dur, g):   # durée convertie en temps réel
+        d_new = max(M(t0 + dur) - M(t0), 0.4)
+        _add(mus, pad([_note(x) for x in notes], d_new + 0.3), M(t0), g)
+    # tension (la mineur) + pulsation sourde qui accélère, coupée net au gel
     for t0 in np.arange(0.3, t["gel"], 2.0):
         accord([45, 57, 60, 64], t0, 2.0, 0.13)
-    # pulsation sourde qui accélère (scène 1-2), coupée net au gel
-    tb, bpm = 1.4, 70.0
-    while tb < t["gel"] - 0.1:
-        _add(mus, _battement(rng), tb, 0.55)
-        bpm = 70 + 18 * (tb / t["gel"])
-        tb += 60 / bpm
-    # suspension
-    for t0 in np.arange(t["s3"], t["s4"], 2.6):
-        accord([76, 81, 83, 88], t0, 2.6, 0.07)
-    # le mécanisme : arpège léger
+    tb = 0.6
+    while tb < t["gel"] - 0.05:
+        add(mus, _battement(rng), tb, 0.6)
+        tb += 60 / (78 + 22 * (tb / t["gel"]))
+    # le temps du récit avance plus vite : on garde un tempo réel régulier pour le mécanisme
+    s4, s5, s6 = M(t["s4"]), M(t["s5"]), M(t["s6"])
+    for t0 in np.arange(M(t["s3"]), s4, 1.8):
+        _add(mus, pad([_note(x) for x in [76, 81, 83, 88]], 2.1), t0, 0.07)
     prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
-    step = 60 / 100 / 2
-    k = 0
-    for t0 in np.arange(t["s4"] + 0.9, t["s5"], step):
-        ch = prog[int((t0 - t["s4"]) / 2.4) % 4]
-        _add(mus, pluck(_note(ch[k % 3] + 12), 0.5), t0, 0.06)
-        k += 1
-    for t0 in np.arange(t["s4"] + 0.9, t["s5"], 2.4):
-        accord([x - 12 for x in prog[int((t0 - t["s4"]) / 2.4) % 4]], t0, 2.4, 0.09)
-    # la pression : battement qui revient et accélère, puis se relâche
-    tb = t["s5"] + 0.6
-    while tb < t["s6"] - 0.3:
-        u = (tb - t["s5"]) / (t["s6"] - t["s5"])
-        bpm = 84 + 26 * min(u / 0.72, 1) - (30 * (u - 0.72) / 0.28 if u > 0.72 else 0)
-        _add(mus, _battement(rng), tb, 0.6 * (1 - max(0, u - 0.8) * 3))
+    step = 60 / 116 / 2
+    for k, t0 in enumerate(np.arange(s4 + 0.5, s5, step)):
+        ch = prog[int((t0 - s4) / (step * 8)) % 4]
+        _add(mus, pluck(_note(ch[k % 3] + 12), 0.4), t0, 0.07)
+        if k % 2 == 0:
+            _add(mus, audio.hat(rng), t0, 0.06)
+        if k % 4 == 0:
+            _add(mus, audio.kick(), t0, 0.32)
+    for i, t0 in enumerate(np.arange(s4 + 0.5, s5, step * 8)):
+        _add(mus, pad([_note(x - 12) for x in prog[i % 4]], step * 8 + 0.3), t0, 0.09)
+    # la pression : battement qui revient, accélère, puis se relâche
+    tb = s5 + 0.3
+    while tb < s6 - 0.2:
+        u = (tb - s5) / (s6 - s5)
+        bpm = 92 + 34 * min(u / 0.75, 1) - (40 * (u - 0.75) / 0.25 if u > 0.75 else 0)
+        _add(mus, _battement(rng), tb, 0.65 * (1 - max(0, u - 0.85) * 4))
         tb += 60 / bpm
-    for t0 in np.arange(t["s5"], t["s6"], 2.2):
-        accord([50, 62, 65, 67], t0, 2.2, 0.11)
+    for t0 in np.arange(s5, s6, 1.8):
+        _add(mus, pad([_note(x) for x in [50, 62, 65, 67]], 2.1), t0, 0.11)
     # apaisement : do - sol - la m - fa, plus ouvert
     cal = [[48, 60, 64, 67, 72], [43, 59, 62, 67, 74], [45, 57, 60, 64, 72], [41, 57, 60, 65, 69]]
-    for i, t0 in enumerate(np.arange(t["s6"] + 0.2, fin, 2.4)):
-        accord(cal[i % 4], t0, 2.4, 0.12)
+    for i, t0 in enumerate(np.arange(s6 + 0.1, duree, 2.0)):
+        _add(mus, pad([_note(x) for x in cal[i % 4]], 2.4), t0, 0.12)
         for j in range(4):
-            _add(mus, pluck(_note(cal[i % 4][1 + j % 4] + 12), 0.8), t0 + j * 0.6, 0.05)
-    fade = np.ones(n)
-    fl = int(1.0 * SR)
-    fade[-fl:] = np.linspace(1, 0.15, fl)
-    mus *= fade
-    g0, g1 = int(t["gel"] * SR), int(t["s3"] * SR)                     # coupure nette de la musique pendant le gel
+            _add(mus, pluck(_note(cal[i % 4][1 + j % 4] + 12), 0.7), t0 + j * 0.5, 0.05)
+    fl = int(0.8 * SR)
+    mus[-fl:] *= np.linspace(1, 0.15, fl)
+    g0, g1 = int(M(t["gel"]) * SR), int(M(t["s3"]) * SR)            # coupure nette de la musique pendant le gel
     k = int(0.03 * SR)
     mus[g0:g0 + k] *= np.linspace(1, 0, k)
     mus[g0 + k:g1] = 0
-    # --- bruitages synchronisés avec l'image
-    _add(sfx, _vibreur(0.5), 0.0, 0.35)
-    _add(sfx, _clic(), 0.88, 0.5)
-    _add(sfx, audio.swell(rng), t["s2"] + 0.4, 0.12)
-    _add(sfx, audio.swell(rng), t["l2"] + 2.0, 0.1)
-    _add(sfx, audio.impact(rng), t["s3"], 0.32)                        # impact discret de la révélation
-    _add(sfx, audio.swell(rng, 1.6), t["s3"] + 0.4, 0.12)
-    _add(sfx, _rembobine(rng), t["s4"], 0.28)
-    _add(sfx, _clic(), t["l4"] + 1.1, 0.35)                             # l'extrait se détache
-    _add(sfx, audio.swell(rng), t["l4"] + 1.5, 0.1)
-    for k in range(8):                                                  # le module calcule
-        _add(sfx, _bip(1200 + 140 * (k % 4), 0.06), t["l4"] + 3.0 + k * 0.26, 0.06)
-    _add(sfx, audio.swell(rng, 1.4), t["l4"] + 3.9, 0.12)
-    for k in range(2):                                                  # sonnerie d'urgence, douce
-        _add(sfx, _bip(660, 0.14), t["l5"] + 1.6 + k * 0.45, 0.09)
-        _add(sfx, _bip(880, 0.14), t["l5"] + 1.78 + k * 0.45, 0.09)
-    _add(sfx, audio.swell(rng, 1.4), t["s5"] + 0.2, 0.12)
-    _add(sfx, _clic(), t["l7"] + 0.95, 0.4)                             # raccroche
-    _add(sfx, _bip(480, 0.16), t["l7"] + 1.25, 0.07)
-    _add(sfx, _bip(480, 0.16), t["l7"] + 1.5, 0.07)
-    _add(sfx, _clic(), t["l8"] + 1.0, 0.3)
-    _add(sfx, _clic(), t["l8"] + 2.0, 0.3)
-    for k in range(2):                                                  # tonalité d'appel, calme
-        _add(sfx, _bip(440, 0.5), t["l8"] + 2.5 + k * 0.9, 0.04)
+    # bruitages synchronisés avec l'image (instants du récit)
+    add(sfx, _vibreur(0.4), 0.0, 0.35)
+    add(sfx, _clic(), 0.88, 0.5)
+    add(sfx, audio.swell(rng, 0.8), t["s2"] + 0.4, 0.12)
+    add(sfx, audio.swell(rng, 0.8), t["l2"] + 2.0, 0.1)
+    add(sfx, audio.impact(rng), t["s3"], 0.34)
+    add(sfx, audio.swell(rng, 1.2), t["s3"] + 0.4, 0.12)
+    add(sfx, _rembobine(rng), t["s4"], 0.3)
+    add(sfx, _clic(), t["l4"] + 1.1, 0.35)
+    add(sfx, audio.swell(rng, 0.8), t["l4"] + 1.5, 0.1)
+    for j in range(8):
+        add(sfx, _bip(1200 + 140 * (j % 4), 0.05), t["l4"] + 3.0 + j * 0.26, 0.06)
+    add(sfx, audio.swell(rng, 1.0), t["l4"] + 3.9, 0.12)
+    for j in range(2):
+        add(sfx, _bip(660, 0.12), t["l5"] + 1.6 + j * 0.45, 0.09)
+        add(sfx, _bip(880, 0.12), t["l5"] + 1.78 + j * 0.45, 0.09)
+    add(sfx, audio.swell(rng, 1.0), t["s5"] + 0.2, 0.12)
+    add(sfx, _clic(), t["l7"] + 0.95, 0.4)
+    add(sfx, _bip(480, 0.14), t["l7"] + 1.25, 0.07)
+    add(sfx, _bip(480, 0.14), t["l7"] + 1.5, 0.07)
+    add(sfx, _clic(), t["l8"] + 1.0, 0.3)
+    add(sfx, _clic(), t["l8"] + 2.0, 0.3)
+    add(sfx, _bip(440, 0.35), t["l8"] + 2.5, 0.04)
     for i, m in enumerate([72, 76, 79]):
-        _add(sfx, pluck(_note(m), 1.0), t["l9"] + 0.55 + i * 0.07, 0.12)
-    _add(sfx, audio.swell(rng), t["s7"] + 0.3, 0.1)
+        _add(sfx, pluck(_note(m), 1.0), M(t["l9"] + 0.55) + i * 0.06, 0.12)
+    add(sfx, audio.swell(rng, 0.8), t["s7"] + 0.3, 0.1)
     for i, m in enumerate([67, 72, 76, 79]):
-        _add(sfx, pluck(_note(m), 1.4), t["l10"] + 0.8 + i * 0.08, 0.1)
-    # --- voix
+        _add(sfx, pluck(_note(m), 1.3), M(t["l10"] + 0.8) + i * 0.07, 0.1)
+    # voix (déjà accélérées)
     for nom in ["l1", "l2", "l3a", "l3b", "l4", "l5", "l6", "l7", "l8", "l9", "l10"]:
-        _add(vox, _voix(nom), t[nom], 1.0 if nom != "l1" else 0.85)
-    env = film.smooth(np.abs(vox)[::441], 0.15 * 100 / 30)
+        _add(vox, _voix(nom, dossier_voix), M(t[nom]), 1.0 if nom != "l1" else 0.85)
+    env = film.smooth(np.abs(vox)[::441], 0.5)
     env = np.interp(np.arange(n) / 441, np.arange(len(env)), env)
     env = env / (env.max() + 1e-9)
-    duck = 1 - 0.55 * np.clip(env * 4, 0, 1)                            # la musique s'efface sous la voix
+    duck = 1 - 0.5 * np.clip(env * 4, 0, 1)                            # la musique s'efface sous la voix
     mix = mus * duck + sfx * (0.6 + 0.4 * duck) + vox * 0.95
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.88
@@ -528,7 +580,7 @@ def bande_son(T, d, path):
     return path
 
 
-def sous_titres(T, d, path):
+def sous_titres(T, dv, M, path):
     """Sous-titres synchronisés (fichier à part, pas incrustés)."""
     def ts(x):
         h, r = divmod(x, 3600)
@@ -539,9 +591,9 @@ def sous_titres(T, d, path):
         texte = TEXTES[nom]
         morceaux = [m.strip() for m in texte.replace("? ", "?|").replace(". ", ".|").split("|") if m.strip()]
         tot = sum(len(m) for m in morceaux)
-        t0 = T[nom]
+        t0 = M(T[nom])
         for m in morceaux:
-            dur = d[nom] * len(m) / tot
+            dur = dv[nom] * len(m) / tot
             blocs.append((t0, t0 + dur, ("— " if nom == "l1" else "") + m))
             t0 += dur
     lignes = [f"{i}\n{ts(a)} --> {ts(b)}\n{txt}\n" for i, (a, b, txt) in enumerate(blocs, 1)]
@@ -550,18 +602,23 @@ def sous_titres(T, d, path):
 
 
 def main(out_dir):
+    import tempfile
     T, d = timeline()
     body, data, fin = build(T, d)
     os.makedirs(out_dir, exist_ok=True)
-    frames = os.environ.get("FILM_FRAMES")
-    if frames:
-        return film.render_film(body, data, fin, os.path.join(out_dir, "film.mp4"), None,
-                                frames=[float(x) for x in frames.split(",")])
-    wav = bande_son(T, d, os.path.join(out_dir, "film.wav"))
-    sous_titres(T, d, os.path.join(out_dir, "sous-titres.srt"))
-    out = film.render_film(body, data, fin, os.path.join(out_dir, "reel.mp4"), wav)
-    os.remove(wav)
-    print(f"[film] {out} ({fin:.1f} s)")
+    with tempfile.TemporaryDirectory() as tmp:
+        dv = voix_rapides(tmp)
+        warp, M, duree = montage(T, dv)
+        data["warp"] = [round(float(x), 4) for x in warp]
+        frames = os.environ.get("FILM_FRAMES")
+        if frames:
+            return film.render_film(body, data, duree, os.path.join(out_dir, "film.mp4"), None,
+                                    frames=[float(x) for x in frames.split(",")])
+        wav = bande_son(T, dv, M, duree, os.path.join(out_dir, "film.wav"), tmp)
+        sous_titres(T, dv, M, os.path.join(out_dir, "sous-titres.srt"))
+        out = film.render_film(body, data, duree, os.path.join(out_dir, "reel.mp4"), wav)
+        os.remove(wav)
+    print(f"[film] {out} ({duree:.1f} s)")
     return out
 
 

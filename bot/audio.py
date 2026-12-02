@@ -207,15 +207,13 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
             for e8 in range(8):
                 tb = t0 + e8 * BEAT / 2
                 _add(music, bass(_note(root - 12), BEAT * 0.42), tb, 0.26 if e8 % 2 == 0 else 0.17)
-                if b >= 1:
-                    _add(music, hat(rng), tb + BEAT / 4, 0.08)
-            if b >= 2:
-                for beat in (0, 2):
-                    _add(music, k_sig, t0 + beat * BEAT, 0.42)
+                _add(music, hat(rng), tb + BEAT / 4, 0.09)
+            for beat in range(4):           # pulsation franche dès la première mesure
+                _add(music, k_sig, t0 + beat * BEAT, 0.46 if b >= 1 or beat >= 2 else 0.3)
             for beat in range(4):
                 _add(music, pluck(_note(chord[(b + beat) % 3] + 12), 0.6), t0 + beat * BEAT + BEAT / 2, 0.05)
         lo = _lp(music, 700)
-        w = np.clip(np.arange(n) / SR / 6.0, 0, 1)   # le filtre s'ouvre sur les 6 premières secondes
+        w = np.clip(np.arange(n) / SR / 2.5, 0, 1)   # le filtre s'ouvre vite
         music = lo * (1 - w) + music * w
     for b in (range(nb_bars) if mood not in ("sobre", "motion") else []):
         root, chord = prog[b % 4]
