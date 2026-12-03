@@ -1,0 +1,58 @@
+{
+ "statut": "ElevenLabs, 7 répliques, 544 caractères",
+ "voix": {
+  "narrateur": "Hugo"
+ },
+ "duree_reel": 36.77,
+ "lignes": [
+  {
+   "bloc": 0,
+   "role": "narrateur",
+   "debut": 0.25,
+   "duree": 4.18,
+   "texte": "Ton colis est bloqué, il faut payer quelques euros ? Avant de cliquer, regarde bien."
+  },
+  {
+   "bloc": 1,
+   "role": "narrateur",
+   "debut": 5.14,
+   "duree": 4.23,
+   "texte": "Premier indice : on te demande de payer. Le lien mène à un faux site qui veut ta carte."
+  },
+  {
+   "bloc": 2,
+   "role": "narrateur",
+   "debut": 9.98,
+   "duree": 5.71,
+   "texte": "Deuxième indice : l'adresse. Un tiret en trop, un nom bizarre : ce n'est pas le transporteur."
+  },
+  {
+   "bloc": 3,
+   "role": "narrateur",
+   "debut": 16.32,
+   "duree": 4.04,
+   "texte": "Troisième indice : l'urgence, alors que tu n'attends peut-être aucun colis."
+  },
+  {
+   "bloc": 4,
+   "role": "narrateur",
+   "debut": 20.85,
+   "duree": 3.95,
+   "texte": "Le réflexe : ne clique pas, vérifie ton suivi dans l'appli officielle."
+  },
+  {
+   "bloc": 5,
+   "role": "narrateur",
+   "debut": 25.38,
+   "duree": 2.97,
+   "texte": "Et transfère le SMS au trente-trois sept cents. C'est gratuit."
+  },
+  {
+   "bloc": 6,
+   "role": "narrateur",
+   "debut": 31.57,
+   "duree": 3.81,
+   "texte": "Tu en as déjà reçu un ? Envoie ça à quelqu'un qui commande tout en ligne."
+  }
+ ]
+}
