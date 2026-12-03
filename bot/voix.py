@@ -75,6 +75,48 @@ def synth_elevenlabs(text, path, voice_id, modele="eleven_multilingual_v2", vite
         return w.getnframes() / w.getframerate()
 
 
+def mots_alignement(al):
+    """Alignement ElevenLabs (caractère par caractère) → [{"w": mot, "a": début, "b": fin}] ; ponctuation isolée collée au mot précédent."""
+    mots, cur = [], None
+    for c, a, b in zip(al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])):
+        if c.isspace():
+            cur = None
+            continue
+        if cur is None:
+            cur = {"w": "", "a": round(a, 3), "b": round(b, 3)}
+            mots.append(cur)
+        cur["w"] += c
+        cur["b"] = round(b, 3)
+    out = []
+    for m in mots:
+        if out and not any(ch.isalnum() for ch in m["w"]):
+            out[-1]["w"] += "\u202F" + m["w"]
+        else:
+            out.append(m)
+    return out
+
+
+def synth_elevenlabs_mots(text, path, voice_id, modele="eleven_multilingual_v2", vitesse=1.0, reglages=None):
+    """Comme synth_elevenlabs, avec en plus le minutage de chaque mot (sous-titres dynamiques). Renvoie (durée, mots)."""
+    import base64
+    import requests
+    body = {"text": text, "model_id": modele,
+            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True,
+                               "speed": round(max(0.7, min(1.2, 1 / vitesse)), 2), **(reglages or {})}}
+    r = requests.post(f"{ELEVEN}/text-to-speech/{voice_id}/with-timestamps", params={"output_format": "mp3_44100_128"},
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json=body, timeout=180)
+    if r.status_code != 200:
+        raise ElevenErreur(r.status_code, r.text[:300])
+    j = r.json()
+    mp3 = Path(path).with_suffix(".mp3")
+    mp3.write_bytes(base64.b64decode(j["audio_base64"]))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", "44100", str(path)], check=True)
+    mp3.unlink()
+    with wave.open(str(path)) as w:
+        duree = w.getnframes() / w.getframerate()
+    return duree, mots_alignement(j.get("alignment") or {})
+
+
 def lister():
     """Voix françaises disponibles (bibliothèque partagée + voix du compte), avec lien d'écoute."""
     import requests

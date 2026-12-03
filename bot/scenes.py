@@ -56,6 +56,8 @@ def timings(plans, vo, cfg=None):
         if pas:
             fin = ph + math.ceil((fin - ph) / pas - 1e-6) * pas
         out.append({"t0": round(t, 3), "t1": round(fin, 3), "voix": round(t + 0.35, 3)})
+        if i in vo and len(vo[i]) > 4 and vo[i][4]:
+            out[-1]["sous"] = sous_titres(vo[i][4], t + 0.35, fin, p.get("mots_cles"))
         t = fin
     return {"plans": out, "outro": round(t, 3), "duree": round(t + 2.0, 3)}
 
@@ -63,6 +65,60 @@ def timings(plans, vo, cfg=None):
 class _Muet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a, **k):
         pass
+
+
+VIDES = {"LE", "LA", "LES", "L", "UN", "UNE", "DES", "DE", "DU", "D", "ET", "EN", "AU", "AUX", "A", "SA", "SON", "SES", "TA", "TON", "TES",
+         "MA", "MON", "PAR", "QUE", "QUI", "TU", "TE", "IL", "ELLE", "CE", "CA", "EST", "POUR", "SUR", "PAS", "NE", "SI"}
+
+
+def _norm(w):
+    import unicodedata
+    w = unicodedata.normalize("NFD", w.upper())
+    return "".join(c for c in w if c.isalnum())
+
+
+def sous_titres(mots, debut, fin_plan, mots_cles=None):
+    """Sous-titres dynamiques : groupes de 1 à 3 mots, coupés à la ponctuation et aux pauses, mots-clés repérés."""
+    m = [{"w": x["w"], "a": round(debut + x["a"], 3), "b": round(debut + x["b"], 3), "kw": False} for x in mots if x["w"].strip()]
+    for x in m:   # affichage : on garde ? et !, on retire . , ; : …
+        x["d"] = x["w"].rstrip(".,;:…\u202F ") or x["w"]
+    toks = [_norm(x["w"].split("\u202F")[0]) for x in m]
+    for k in mots_cles or []:
+        kt = [_norm(x) for x in str(k).split() if _norm(x)]
+        trouve = False
+        for i in range(len(toks) - len(kt) + 1):
+            if kt and toks[i:i + len(kt)] == kt:
+                for j in range(i, i + len(kt)):
+                    m[j]["kw"] = trouve = True
+        if not trouve:
+            for j, tk in enumerate(toks):
+                if tk in kt and tk not in VIDES and len(tk) >= 2:
+                    m[j]["kw"] = True
+    groupes, cur = [], []
+    for i, x in enumerate(m):
+        if cur:
+            prec = cur[-1]
+            lie = toks[i - 1].isdigit() or toks[i - 1] in VIDES      # « 2 | minutes », « de | la » : on ne coupe pas
+            n_max, c_max = (4, 19) if lie else (3, 16)
+            if prec["kw"] and x["kw"]:                                # ni au milieu d'un mot-clé (« David | Allen »)
+                n_max, c_max = 5, 24
+            coupe = (len(cur) >= n_max or sum(len(y["d"]) + 1 for y in cur) + len(x["d"]) > c_max
+                     or prec["w"][-1] in ".,;:!?…" or x["a"] - prec["b"] > 0.35)
+            if coupe:
+                report = []
+                if prec["kw"] and x["kw"] and prec["w"][-1] not in ".,;:!?…":   # le mot-clé passe en entier au groupe suivant
+                    while len(cur) > 1 and cur[-1]["kw"]:
+                        report.insert(0, cur.pop())
+                groupes.append(cur)
+                cur = report
+        cur.append(x)
+    if cur:
+        groupes.append(cur)
+    out = []
+    for g, grp in enumerate(groupes):
+        nxt = groupes[g + 1][0]["a"] if g + 1 < len(groupes) else min(grp[-1]["b"] + 0.5, fin_plan - 0.08)
+        out.append({"a": grp[0]["a"], "b": round(max(nxt, grp[-1]["b"]), 3), "mots": grp})
+    return out
 
 
 def _serve(root):
@@ -80,7 +136,7 @@ def make_scene_reel(post, out_path, cfg, frames=None):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         # voix off (même règles que les Reels motion : Hugo, voix secondaire Niet, tout ou rien)
-        vo, statut = voix_plans(sc, cfg, str(tmp)) if not frames else ({}, "aperçu sans voix")
+        vo, statut = voix_plans(sc, cfg, str(tmp))
         print(f"[scenes] voix off : {statut}")
         tim = timings(plans, vo, cfg)
         # page : fichiers JS + three.js + polices servis par un petit serveur local
@@ -163,11 +219,11 @@ def voix_plans(sc, cfg, dossier):
     for i, texte, role in lignes:
         wav = os.path.join(dossier, f"voix_{i}.wav")
         try:
-            d = moteur.synth_elevenlabs(texte, wav, roles[role], el.get("modele", "eleven_multilingual_v2"),
-                                        vitesse, (el.get("reglages") or {}).get(role))
+            d, mots = moteur.synth_elevenlabs_mots(texte, wav, roles[role], el.get("modele", "eleven_multilingual_v2"),
+                                                   vitesse, (el.get("reglages") or {}).get(role))
         except Exception as e:
             return {}, f"ElevenLabs a échoué ({str(e)[:160]}) : Reel sans voix"
-        out[i] = (wav, d, role, texte)
+        out[i] = (wav, d, role, texte, mots)
     return out, f"ElevenLabs, {len(out)} répliques, {total} caractères"
 
 

@@ -12,6 +12,9 @@ if (!TIM) {                     // minutage de secours (aperçu sans voix)
   TIM.outro = t; TIM.duree = t + 2.0;
 }
 const ILLU = S.style !== "3d";
+// sous-titres dynamiques (03/12) : quand la voix off a son minutage mot à mot, ils remplacent les titres
+const DYN = TIM.plans.some(p => p.sous && p.sous.length);
+const UP = DYN ? 210 : 0;          // le visuel remonte pour laisser le bas de l'écran aux sous-titres
 
 // ── sous-titres (DA : Anton, mots-clés en bleu texturé)
 const mctx = document.createElement("canvas").getContext("2d");
@@ -31,21 +34,62 @@ function layoutCaption(txt, kws) {
   return { size: 90, lines: [W2] };
 }
 function buildCaptions() {
+  if (DYN) {
+    $("stage").classList.add("dyn");
+    $("nums").innerHTML = plans.map((p, i) => p.chiffre ? `<div class="num ${p.chiffre.position || "haut"}" id="num${i}"><div class="v kw">${p.chiffre.valeur}</div><div class="u">${p.chiffre.unite || ""}</div></div>` : "").join("");
+    return;
+  }
   $("cap").innerHTML = plans.map((p, i) => {
     const L = layoutCaption(p.texte, p.mots_cles);
     return `<div class="capb" id="cap${i}" style="font-size:${L.size}px">` + L.lines.map(l => `<div class="l">${l.map(x => `<span class="w${x.kw ? " kw" : ""}">${x.w}</span>`).join(" ")}</div>`).join("") + `</div>`;
   }).join("");
   $("nums").innerHTML = plans.map((p, i) => p.chiffre ? `<div class="num ${p.chiffre.position || (ILLU ? "bas" : "haut")}" id="num${i}"><div class="v kw">${p.chiffre.valeur}</div><div class="u">${p.chiffre.unite || ""}</div></div>` : "").join("");
 }
+const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function layoutSub(g) {
+  const W = g.mots.map(m => m.d.toUpperCase());
+  const wd = arr => mctx.measureText(arr.join(" ")).width * 1.06;
+  for (let size = 124; size >= 92; size -= 4) { mctx.font = `${size}px Anton`; if (wd(W) <= 960) return { size, lines: [W.map((_, j) => j)] }; }
+  for (let size = 116; size >= 80; size -= 4) {
+    mctx.font = `${size}px Anton`; let best = null;
+    for (let c = 1; c < W.length; c++) { const a = wd(W.slice(0, c)), b = wd(W.slice(c)); if (a <= 960 && b <= 960 && (!best || Math.max(a, b) < best[1])) best = [c, Math.max(a, b)]; }
+    if (best) return { size, lines: [W.slice(0, best[0]).map((_, j) => j), W.slice(best[0]).map((_, j) => j + best[0])] };
+  }
+  return { size: 80, lines: [W.map((_, j) => j)] };
+}
+// style karaoké : le groupe apparaît en entier, chaque mot s'allume quand la voix le dit (mot en cours sur fond bleu)
+function updateSubs(t) {
+  let g = null;
+  if (t < TIM.outro) for (const p of TIM.plans) for (const c of (p.sous || [])) if (t >= c.a - 0.06 && t < c.b) g = c;
+  const el = $("sub");
+  if (!g) { if (el._g) { el.innerHTML = ""; el._g = null; } return; }
+  if (g !== el._g) {
+    el._g = g; const L = layoutSub(g); el.style.fontSize = L.size + "px";
+    el.innerHTML = `<div class="grp">` + L.lines.map(l => `<div class="l">${l.map(j => `<span class="w" data-j="${j}">${esc(g.mots[j].d.toUpperCase())}</span>`).join(" ")}</div>`).join("") + `</div>`;
+  }
+  const kg = cl((t - g.a + 0.06) / 0.2);
+  el.firstChild.style.transform = `translateY(${(1 - kg) * 26}px) scale(${0.86 + 0.14 * back(kg)})`;
+  el.firstChild.style.opacity = cl(kg * 2.5);
+  el.querySelectorAll(".w").forEach(w => {
+    const j = +w.dataset.j, m = g.mots[j], nx = g.mots[j + 1] ? g.mots[j + 1].a : g.b;
+    const dit = t >= m.a - 0.03, act = dit && t < nx - 0.03, k = cl((t - m.a + 0.03) / 0.14);
+    w.style.opacity = dit ? 1 : 0.38;
+    w.style.transform = act ? `scale(${1 + 0.1 * back(k)})` : "none";
+    w.className = "w" + (act ? " act" : (dit && m.kw) ? " kw" : "");
+  });
+}
 function updateCaptions(t) {
+  if (DYN) updateSubs(t);
   plans.forEach((p, i) => {
-    const el = $("cap" + i); if (!el) return;
     const { t0, t1 } = TIM.plans[i];
+    const el = $("cap" + i);
+    if (el) {
     el.style.opacity = (t < t0 - 0.05 ? 0 : 1) * (1 - seg(t, t1 - 0.05, t1 + 0.18));
     el.querySelectorAll(".w").forEach((w, j) => {
       const k = cl((t - t0 - 0.05 - j * 0.07) / 0.3), s = 0.55 + 0.45 * back(k);
       w.style.opacity = cl(k * 2.5); w.style.transform = `translateY(${(1 - k) * 40}px) scale(${s})`;
     });
+    }
     const n = $("num" + i);
     if (n) { const k = back(cl((t - t0 - 0.35) / 0.45)); n.style.opacity = cl(k * 2) * (1 - seg(t, t1 - 0.05, t1 + 0.2)); n.style.transform = `scale(${0.5 + 0.5 * k})`; }
   });
@@ -109,7 +153,7 @@ function sceneSVG(p, u, k, t) {
     bulle = `<g transform="translate(${bx} ${by}) scale(${Math.max(0.001, bk)})" opacity="${cl(bk * 2)}"><rect x="0" y="0" width="${Math.max(260, 26 * String(p.bulle.texte).length)}" height="110" rx="30" fill="#F5F7FC"/><path d="M40 108 L24 150 L84 108 Z" fill="#F5F7FC"/>
       <text x="30" y="70" font-family="Montserrat" font-weight="800" font-size="40" fill="#0B1220">${p.bulle.texte}</text></g>`;
   }
-  return `${ILL_DEFS}<g transform="translate(${540 + dx} ${960 + dy}) scale(${s}) translate(${-fx} ${-fy})">${d.fond}
+  return `${ILL_DEFS}<g transform="translate(${540 + dx} ${960 - UP + dy}) scale(${s}) translate(${-fx} ${-fy})"><rect x="-600" y="1880" width="2280" height="700" fill="#070C19"/>${d.fond}
     <g transform="translate(${base[0]} ${base[1]}) ${flip ? "" : ""}"><g transform="${p.miroir ? "scale(-1 1)" : ""}">${persoSVG(perso, P)}</g></g>${acc}${d.devant}${bulle}</g>`;
 }
 function updateIllu(t) {
@@ -121,7 +165,7 @@ function updateIllu(t) {
     L.div.style.opacity = Math.min(fin, fout);
     L.div.style.transform = `scale(${lerp(1.06, 1, eo(cl(u / 0.5))) * lerp(1, 0.97, 1 - fout)})`;
     if (p.type === "icone") {
-      L.svg.innerHTML = `<g transform="translate(540 ${p.chiffre ? 940 : 1060}) scale(1.3)">${iconeSVG(p.icone, u, k, p.options || {})}</g>`;
+      L.svg.innerHTML = `<g transform="translate(540 ${(p.chiffre ? 940 : 1060) - (DYN ? 240 : 0)}) scale(1.3)">${iconeSVG(p.icone, u, k, p.options || {})}</g>`;
     } else if (p.type === "telephone") {
       drawScreen(L.ctx, 720, 1560, p.ecran, k, t);
       const h = (p.pouce_vers === "lien" ? HOT.lien : HOT.bouton) || { x: 0.5, y: 0.75 };
@@ -131,7 +175,7 @@ function updateIllu(t) {
       const near = p.pouce === "survol" ? Math.sin(seg(k, 0.2, 0.75) * Math.PI) * 18 : 0;
       const x = lerp(1010, tx + 26, on) + Math.sin(t * 5.3) * 8 * on, y = lerp(2150, ty + 34 - near + tap, on) + Math.cos(t * 4.1) * 6 * on;
       L.top.innerHTML = grosPlanDevant(L.perso, [x, y, on], p.alerte ? cl((k - (p.alerte_a ?? 0.5)) * 5) * (0.6 + 0.4 * Math.sin(t * 14)) : 0);
-      L.div.querySelector(".cw").style.transform = `translateY(${40 + (1 - eo(cl(u / 0.5))) * 200}px) rotate(${Math.sin(t * 1.3) * 1.2}deg)`;
+      L.div.querySelector(".cw").style.transform = `translateY(${40 - (DYN ? 190 : 0) + (1 - eo(cl(u / 0.5))) * 200}px) rotate(${Math.sin(t * 1.3) * 1.2}deg)`;
     } else L.svg.innerHTML = sceneSVG(p, u, k, t);
   });
 }
@@ -142,7 +186,7 @@ export async function init() {
   for (const f of ["600 30px Montserrat", "800 30px Montserrat", "300 100px Montserrat", "100px Anton"]) { try { await document.fonts.load(f); } catch (e) {} }
   buildCaptions();
   if (ILLU) initIllu();
-  else { const m = await import('./d3_lib.js'); three = await m.create3D($("gl"), plans, TIM.plans); }
+  else { const m = await import('./d3_lib.js'); three = await m.create3D($("gl"), plans, TIM.plans, { haut: DYN ? 0.62 : 0 }); }
   $("handle").textContent = S.handle || "@savoirparaitre"; $("slogan").textContent = S.slogan || "BUSINESS · TECH · MOTIVATION";
   window.setT = setT; window.DUREE = TIM.duree; setT(0); window.ready = true;
 }

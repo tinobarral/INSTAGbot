@@ -22,11 +22,18 @@ __KWCSS__
 #handle{font-family:Montserrat;font-weight:800;font-size:60px;color:#fff;margin-top:40px}
 #slogan{font-family:Montserrat;font-weight:700;font-size:30px;color:#7DBBFF;letter-spacing:4px;margin-top:16px}
 #fade{background:#000;opacity:0}
+#sub{position:absolute;left:40px;right:40px;top:1255px;height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  font-family:Anton;line-height:1.08;color:#fff;text-align:center}
+#sub .l{white-space:nowrap}
+#sub .w{display:inline-block;transform-origin:50% 75%;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+#sub .w.act{color:#fff;background:#3D8BFF;-webkit-background-clip:border-box;background-clip:border-box;border-radius:.1em;padding:0 .12em;margin:0 -.02em;text-shadow:none;box-shadow:0 10px 30px rgba(61,139,255,.35)}
+#subfade{background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 70%,rgba(0,0,0,.42) 84%,rgba(0,0,0,0) 96%);display:none}
+.dyn #subfade{display:block}.dyn #topfade{display:none}.dyn .num.haut{top:150px}
 </style>
 <script type="importmap">{"imports":{"three":"__THREE__/build/three.module.js","three/addons/":"__THREE__/examples/jsm/"}}</script>
 </head><body><div id="stage">
 <div id="planes" class="L"></div><canvas id="gl" class="L" width="1080" height="1920"></canvas>
-<div id="vig" class="L"></div><div id="topfade" class="L"></div><div id="cap" class="L"></div><div id="nums" class="L"></div>
+<div id="vig" class="L"></div><div id="topfade" class="L"></div><div id="subfade" class="L"></div><div id="cap" class="L"></div><div id="sub"></div><div id="nums" class="L"></div>
 <div id="outro" class="L"><svg viewBox="-150 -150 300 300"><circle r="110" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="0.82 1" id="ring" style="stroke-dashoffset:1" transform="rotate(-60)"/><circle id="dot" cx="78" cy="78" r="30" fill="#3D8BFF"/></svg><div id="handle"></div><div id="slogan"></div></div>
 <div id="fade" class="L"></div></div>
 <script>window.__S = __SCRIPT__; window.__TIM = __TIM__;</script>

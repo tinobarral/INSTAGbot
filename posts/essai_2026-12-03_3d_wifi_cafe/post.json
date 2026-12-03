@@ -1,5 +1,5 @@
 {
- "essai": "Test des styles illustration / 3D légère (03/12) : ne pas publier",
+ "essai": "Test des styles illustration / 3D légère (03/12) : ne pas publier avant l'audit",
  "titre": "Wi-Fi gratuit du café",
  "pilier": "Tech",
  "angle": "Explainer",
@@ -13,7 +13,7 @@
     "mots_cles": [
      "gratuit"
     ],
-    "voix": "Tu te connectes au Wi-Fi gratuit du café ? Attends deux secondes."
+    "voix": "Tu te connectes au Wi-Fi gratuit du café ? Attends 2 secondes."
    },
    {
     "type": "duo",
@@ -69,6 +69,7 @@
     "objet": "cadenas",
     "texte": "Cherche le cadenas https",
     "mots_cles": [
+     "cadenas",
      "https"
     ],
     "voix": "Sur un site, vérifie qu'il y a bien le cadenas, et une adresse en https."

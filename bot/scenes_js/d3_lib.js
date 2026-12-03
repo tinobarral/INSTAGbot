@@ -149,7 +149,8 @@ export const OBJETS = {
 };
 
 // ── Scène 3D
-export async function create3D(canvas, plans, tim) {
+export async function create3D(canvas, plans, tim, opt = {}) {
+  const H = opt.haut || 0;   // décalage vers le haut (place des sous-titres)
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(1080, 1920, false);
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace;
@@ -175,7 +176,7 @@ export async function create3D(canvas, plans, tim) {
     const n = objs.length, type = p.type || (n === 1 ? "heros" : n === 2 ? "duo" : "trio");
     objs.forEach((o, i) => {
       const fit = (W, H) => Math.min(W / (o.userData.w || 2), H / (o.userData.h || 2));
-      if (type === "ecran") { o.position.set(0, -0.55, 1.1); o.userData.s0 = Math.min(0.92, 2.2 / (o.userData.w || 1.5)); }
+      if (type === "ecran") { o.position.set(0, H ? -0.3 : -0.55, 1.1); o.userData.s0 = Math.min(H ? 0.78 : 0.92, 2.2 / (o.userData.w || 1.5)); }
       else if (n === 1) { o.position.set(0, -0.15, 0.3); o.userData.s0 = fit(1.95, 2.2); }
       else if (n === 2) { o.position.set(i ? 0.64 : -0.64, -0.25, 0.1); o.userData.s0 = fit(1.0, 1.85); }
       else { o.position.set(-0.85 + i * 0.85, -0.25, 0); o.userData.s0 = fit(0.72, 1.3); }
@@ -220,7 +221,7 @@ export async function create3D(canvas, plans, tim) {
       }
     });
     dust.forEach(m => { const [x, y, z, i] = m.userData.s; m.position.set(x + Math.sin(t * 0.3 + i) * 0.3, y + ((t * 0.08 + i * 0.13) % 1) * 1.2, z); });
-    cam.position.set(wob(t, 0.08, 1) * 0.12, 0.08 + wob(t, 0.06, 2) * 0.08, D); cam.lookAt(0, -0.1, 0);
+    cam.position.set(wob(t, 0.08, 1) * 0.12, 0.08 - H + wob(t, 0.06, 2) * 0.08, D); cam.lookAt(0, -0.1 - H, 0);
     r.render(scene, cam);
   }
   return { update };

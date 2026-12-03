@@ -1,5 +1,5 @@
 {
- "essai": "Test des styles illustration / 3D légère (03/12) : ne pas publier",
+ "essai": "Test des styles illustration / 3D légère (03/12) : ne pas publier avant l'audit",
  "titre": "La règle des 2 minutes",
  "pilier": "Motivation",
  "angle": "How-to",
@@ -22,7 +22,7 @@
     "mots_cles": [
      "3 jours"
     ],
-    "voix": "La vaisselle attend depuis trois jours. Et elle te regarde à chaque passage."
+    "voix": "La vaisselle attend depuis 3 jours. Et elle te regarde à chaque passage."
    },
    {
     "type": "icone",
@@ -36,7 +36,7 @@
     "mots_cles": [
      "2 minutes"
     ],
-    "voix": "Il existe une règle toute simple : la règle des deux minutes."
+    "voix": "Il existe une règle toute simple : la règle des 2 minutes."
    },
    {
     "type": "icone",
@@ -56,7 +56,7 @@
     "mots_cles": [
      "tout de suite"
     ],
-    "voix": "Si une tâche prend moins de deux minutes, fais-la tout de suite."
+    "voix": "Si une tâche prend moins de 2 minutes, fais-la tout de suite."
    },
    {
     "type": "scene",
@@ -88,7 +88,7 @@
     "mots_cles": [
      "2 minutes"
     ],
-    "voix": "Et toi, c'est quoi ta tâche de deux minutes ? Dis-le en commentaire."
+    "voix": "Et toi, c'est quoi ta tâche de 2 minutes ? Dis-le en commentaire."
    }
   ]
  }
