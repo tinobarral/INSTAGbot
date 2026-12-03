@@ -41,7 +41,29 @@
   },
   "elevenlabs": {
     "modele": "eleven_multilingual_v2",
-    "voix": {},
-    "note": "Voix off des films : clé dans le secret GitHub ELEVENLABS_API_KEY (jamais dans le dépôt). voix = identifiants ElevenLabs par rôle (narrateur, proche…), à choisir dans voix/elevenlabs_voix.json. Sans clé ou sans voix : Piper."
+    "voix": {
+      "narrateur": "6DEjyaHWnTHsvXM5Byys",
+      "secondaire": "eSBW1907M7GAnEZqQCXV",
+      "proche": "eSBW1907M7GAnEZqQCXV"
+    },
+    "noms": {
+      "narrateur": "Hugo",
+      "secondaire": "Niet",
+      "proche": "Niet"
+    },
+    "reglages": {
+      "secondaire": {
+        "stability": 0.3,
+        "style": 0.5
+      },
+      "proche": {
+        "stability": 0.3,
+        "style": 0.5
+      }
+    },
+    "reels": true,
+    "vitesse_reels": 1.1,
+    "max_caracteres_reel": 800,
+    "note": "Choix du 03/12 : narrateur Hugo, voix secondaire Niet. Clé dans le secret GitHub ELEVENLABS_API_KEY (jamais dans le dépôt). reels = voix off sur les Reels motion design ; vitesse_reels = débit (1.1 = 10 % plus rapide) ; max_caracteres_reel protège le quota (offre Starter : 30 000 crédits/mois). Autres voix : voix/elevenlabs_voix.json."
   }
 }

@@ -4,16 +4,20 @@ Une caméra glisse en continu (jamais d'arrêt sec, trajectoire lissée, flou de
 noir en profondeur (étoiles lointaines, grille, particules au premier plan). Un fil bleu, jamais coupé,
 relie les étapes du récit et nourrit chaque schéma animé ; avant la fin, la caméra recule pour montrer
 tout le parcours d'un coup d'œil, puis plonge sur le logo. Typo de la DA (Anton condensé, mots-clés en
-bleu texturé), aucune voix off, musique et bruitages générés par le code.
+bleu texturé), musique de l'utilisateur + bruitages, voix off ElevenLabs (choix du 03/12 : narrateur
+Hugo, voix secondaire Niet ; config.json → elevenlabs). Sans clé ou si la synthèse échoue : Reel sans voix.
 
 Script attendu dans post["motion"] :
 {
-  "accroche": {"texte": "...", "mots_cles": ["..."], "icone": "satellite"},
+  "accroche": {"texte": "...", "mots_cles": ["..."], "icone": "satellite", "voix": "phrase dite"},
   "etapes": [                                   # 4 à 7 étapes, une idée chacune (60 caractères max)
-    {"texte": "...", "mots_cles": ["..."], "visuel": {...}},
+    {"texte": "...", "mots_cles": ["..."], "visuel": {...}, "voix": "phrase dite"},
   ],
-  "fin": {"texte": "Génie ou pure folie ?", "mots_cles": ["pure folie"]}
+  "fin": {"texte": "Génie ou pure folie ?", "mots_cles": ["pure folie"], "voix": "..."}
 }
+"voix" = ce que dit la voix off pendant le bloc (une phrase, complète le texte à l'écran) ; "role": "secondaire"
+sur un bloc = réplique dite par la voix secondaire. Sans aucun champ "voix", la voix lit les textes à l'écran.
+"voix_off": false dans "motion" = Reel sans voix.
 Visuels possibles :
   {"type": "icone", "icone": "serveur", "label": "...", "effet": "doute"?}
   {"type": "flux", "de": {"icone": "terre", "label": "Terre"}, "vers": {"icone": "satellite", "label": "Orbite"}}
@@ -405,12 +409,53 @@ def _trajectoire(pts, arrive, holds, duree, overview):
             "pen": P.round(4).tolist(), "v": v.round(2).tolist()}
 
 
-def build(post, cfg):
+VOIX_DECALAGE = {"accroche": 0.25, "etape": -0.35, "fin": 0.1}  # départ de la voix par rapport à l'arrivée de la caméra
+
+
+def voix_off(post, cfg, dossier):
+    """Voix off ElevenLabs du Reel. Renvoie ({indice de bloc: (wav, durée, rôle, texte)}, statut).
+    Bloc 0 = accroche, 1..n = étapes, n+1 = fin. Tout ou rien : si une réplique échoue, Reel sans voix."""
+    from . import voix as moteur
+    el = cfg.get("elevenlabs") or {}
+    roles = el.get("voix") or {}
+    m = post.get("motion") or {}
+    if not el.get("reels") or m.get("voix_off") is False:
+        return {}, "voix off désactivée"
+    if not roles.get("narrateur"):
+        return {}, "aucune voix de narrateur dans config.json"
+    if not os.environ.get("ELEVENLABS_API_KEY"):
+        return {}, "secret ELEVENLABS_API_KEY absent"
+    blocs = [m.get("accroche", {})] + m.get("etapes", [])[:7] + [m.get("fin", {})]
+    champ = "voix" if any((b.get("voix") or "").strip() for b in blocs) else "texte"
+    lignes = [(i, b[champ].strip(), b.get("role") if roles.get(b.get("role")) else "narrateur")
+              for i, b in enumerate(blocs) if (b.get(champ) or "").strip()]
+    total = sum(len(t) for _, t, _ in lignes)
+    if total > el.get("max_caracteres_reel", 800):
+        return {}, f"texte de voix off trop long ({total} caractères)"
+    vitesse = 1 / float(el.get("vitesse_reels", 1.0))
+    out = {}
+    for i, texte, role in lignes:
+        wav = os.path.join(dossier, f"voix_{i}.wav")
+        try:
+            d = moteur.synth_elevenlabs(texte, wav, roles[role], el.get("modele", "eleven_multilingual_v2"),
+                                        vitesse, (el.get("reglages") or {}).get(role))
+        except Exception as e:
+            return {}, f"ElevenLabs a échoué ({str(e)[:160]}) : Reel sans voix"
+        out[i] = (wav, d, role, texte)
+    return out, f"ElevenLabs, {len(out)} répliques, {total} caractères"
+
+
+def build(post, cfg, vo=None):
     m = post["motion"]
     etapes = m.get("etapes", [])[:7]
     rng = random.Random(post.get("slug", "x"))
     pts = [(i * DX, WAVE[i % len(WAVE)]) for i in range(len(etapes) + 2)]
     holds = [HOOK_HOLD] + [_hold(e) for e in etapes] + [FIN_HOLD]
+    vo = vo or {}
+    dern = len(holds) - 1
+    decal = lambda i: VOIX_DECALAGE["accroche" if i == 0 else "fin" if i == dern else "etape"]
+    for i, (_, dv, _, _) in vo.items():   # chaque plan dure au moins le temps de sa phrase
+        holds[i] = max(holds[i], decal(i) + dv + (1.4 if i == dern else 0.05))
     overview = None
     if len(etapes) >= 3:
         span = pts[-1][0] - pts[0][0]
@@ -421,6 +466,8 @@ def build(post, cfg):
         moves[-1] = OVERVIEW_IN + OVERVIEW_HOLD + OVERVIEW_OUT
     arrive, t = [], 0.0
     temps = (cfg.get("musique_reels") or {}).get("temps")   # durée d'un temps de la musique : arrivées calées sur le rythme
+    if temps and vo:
+        temps = temps / 2     # avec voix off : calage au demi-temps, pour ne pas laisser de blancs
     for i, h in enumerate(holds):
         arrive.append(t)
         t += h + (moves[i] if i < len(moves) else 0)
@@ -527,7 +574,8 @@ def build(post, cfg):
             f'<div id="lueurstylo"></div><div id="bokeh">{bokeh}</div><div class="vignette"></div></div>')
     ovwin = [arrive[-2] + holds[-2], arrive[-1]] if overview else None
     data = {"traj": traj, "nodes": nodes, "duree": duree, "fps": FPS, "comete": comete, "ovwin": ovwin, "tempo": TEMPO}
-    return body, data, duree, events
+    voices = [(max(0.0, arrive[i] + decal(i)), wav, i) for i, (wav, _, _, _) in sorted(vo.items())]
+    return body, data, duree, events, voices
 
 
 CSS = f"""
@@ -724,19 +772,21 @@ def make_motion(post, out_path, cfg):
     from playwright.sync_api import sync_playwright
 
     link, fonts = render.font_css()
-    body, data, duree, events = build(post, cfg)
-    page = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{link}<style>{fonts}{render.BASE_CSS}'
-            f'{style_impact.CSS}{CSS}</style></head><body>{body}'
-            f'<script>window.__DATA = {json.dumps(data)};</script><script>{JS}</script></body></html>')
+    frames = os.environ.get("MOTION_FRAMES")  # aperçu : "12.5,20" = seulement ces instants (sans voix off)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
+        vo, statut = voix_off(post, cfg, tmp) if not frames else ({}, "aperçu")
+        print(f"[motion] voix off : {statut}")
+        body, data, duree, events, voices = build(post, cfg, vo)
+        page = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{link}<style>{fonts}{render.BASE_CSS}'
+                f'{style_impact.CSS}{CSS}</style></head><body>{body}'
+                f'<script>window.__DATA = {json.dumps(data)};</script><script>{JS}</script></body></html>')
         f = Path(tmp) / "motion.html"
         f.write_text(page, encoding="utf-8")
         browser = render._launch(p)
         pg = browser.new_page(viewport={"width": W, "height": H})
         pg.goto(f.as_uri(), wait_until="load")
         pg.evaluate(style_impact.LAYOUT_JS)
-        frames = os.environ.get("MOTION_FRAMES")  # aperçu : "12.5,20" = seulement ces instants
         if frames:
             for ts in frames.split(","):
                 pg.evaluate(f"setT({float(ts)})")
@@ -752,7 +802,8 @@ def make_motion(post, out_path, cfg):
         mus = cfg.get("musique_reels") or {}
         piste = Path(render.ROOT) / mus["fichier"] if mus.get("fichier") else None
         wav = audio.make_audio(f"{tmp}/son.wav", duree, events, mood="motion",
-                               piste=piste if piste and piste.exists() else None, piste_debut=mus.get("debut", 0.0))
+                               piste=piste if piste and piste.exists() else None, piste_debut=mus.get("debut", 0.0),
+                               voices=[(t, w) for t, w, _ in voices] or None)
         tmp_out = out_path + ".tmp.mp4"
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f_%04d.jpg", "-i", wav,
@@ -760,4 +811,12 @@ def make_motion(post, out_path, cfg):
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp_out,
         ], check=True)
         os.replace(tmp_out, out_path)
+    # trace de la voix off à côté du Reel (vérifiée avant publication)
+    el = cfg.get("elevenlabs") or {}
+    trace = {"statut": statut, "voix": {r: el.get("noms", {}).get(r, r) for r in {v[2] for v in vo.values()}},
+             "duree_reel": round(duree, 2),
+             "lignes": [{"bloc": i, "role": vo[i][2], "debut": round(t, 2), "duree": round(vo[i][1], 2), "texte": vo[i][3]}
+                        for t, _, i in voices]}
+    with open(os.path.join(os.path.dirname(out_path) or ".", "voix_off.json"), "w", encoding="utf-8") as fh:
+        json.dump(trace, fh, ensure_ascii=False, indent=1)
     return out_path

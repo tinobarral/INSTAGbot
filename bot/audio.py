@@ -278,9 +278,15 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None
     vbuf = np.zeros(n)
     for at, vpath in voices or []:
         _add(vbuf, _load_voice(vpath), at, 1.0)
-    if voices:  # la musique et les bruitages s'effacent quand la voix parle
-        env = _lp(np.abs(vbuf), 4)
-        env = env / (np.max(env) + 1e-9)
+    if voices:  # la musique et les bruitages s'effacent quand la voix parle (et restent bas entre deux phrases proches)
+        hop = SR // 100
+        nfr = int(np.ceil(n / hop))
+        e = np.abs(np.concatenate([vbuf, np.zeros(nfr * hop - n)])).reshape(nfr, hop).max(axis=1)
+        e = e / (np.max(e) + 1e-9)
+        tenue = 45                      # ±0,45 s : les blancs de moins d'une seconde ne font pas remonter la musique
+        e = np.lib.stride_tricks.sliding_window_view(np.pad(e, tenue, mode="edge"), 2 * tenue + 1).max(axis=1)
+        e = np.convolve(np.pad(e, 12, mode="edge"), np.ones(25) / 25, mode="valid")   # attaque / relâche ≈ 0,25 s
+        env = np.interp(np.arange(n) / hop, np.arange(nfr), e)
         duck = 1 - 0.7 * np.clip(env * 3, 0, 1)
         music, sfx = music * duck, sfx * (0.4 + 0.6 * duck)
     if piste:   # musique de l'utilisateur, en stéréo, avec les bruitages discrets par-dessus
