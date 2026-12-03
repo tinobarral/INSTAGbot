@@ -180,6 +180,12 @@ def make_reel_for(post_dir, voix=False):
     post_dir = os.path.join(ROOT, post_dir) if not os.path.isabs(post_dir) else post_dir
     with open(os.path.join(post_dir, "post.json"), encoding="utf-8") as f:
         post = json.load(f)
+    if post.get("scenes") and not voix:
+        # Styles validés le 03/12 : illustration animée ou 3D légère, écrits en script (bot/scenes.py)
+        from . import scenes
+        out = scenes.make_scene_reel(post, os.path.join(post_dir, "reel.mp4"), cfg)
+        print(f"[reel] {out} (scènes, style {post['scenes'].get('style')})")
+        return out
     if post.get("motion") and not voix:
         # Format validé le 02/12 : motion design en plan-séquence (aucune photo)
         from . import motion

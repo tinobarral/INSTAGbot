@@ -1,0 +1,34 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(__FONTS__/Anton-Regular.ttf)}
+@font-face{font-family:Montserrat;src:url(__FONTS__/Montserrat-Variable.ttf);font-weight:100 900}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 35%,#0F2246 0%,#060B18 55%,#000 100%)}
+.L{position:absolute;inset:0;width:1080px;height:1920px}
+.plan{transform-origin:540px 960px}
+.blur{position:absolute;inset:-40px}
+#topfade{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 18%,rgba(0,0,0,0) 30%)}
+#vig{background:radial-gradient(130% 90% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
+.capb{position:absolute;left:50px;right:50px;top:150px;text-align:center;font-family:Anton;line-height:1.02;color:#fff;text-transform:uppercase;opacity:0}
+.capb .l{white-space:nowrap}
+.capb .w{display:inline-block;transform-origin:50% 80%;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+__KWCSS__
+.num{position:absolute;left:0;right:0;text-align:center;opacity:0;transform-origin:50% 50%}
+.num.bas{top:1330px}.num.haut{top:470px}
+.num .v{display:inline-block;font-family:Anton;font-size:250px;line-height:1;transform:scaleX(.86)}
+.num .u{font-family:Montserrat;font-weight:800;font-size:44px;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+#outro{background:radial-gradient(100% 60% at 50% 50%,#0B1A36 0%,#02050C 100%);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#outro svg{width:300px;height:300px}
+#handle{font-family:Montserrat;font-weight:800;font-size:60px;color:#fff;margin-top:40px}
+#slogan{font-family:Montserrat;font-weight:700;font-size:30px;color:#7DBBFF;letter-spacing:4px;margin-top:16px}
+#fade{background:#000;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"__THREE__/build/three.module.js","three/addons/":"__THREE__/examples/jsm/"}}</script>
+</head><body><div id="stage">
+<div id="planes" class="L"></div><canvas id="gl" class="L" width="1080" height="1920"></canvas>
+<div id="vig" class="L"></div><div id="topfade" class="L"></div><div id="cap" class="L"></div><div id="nums" class="L"></div>
+<div id="outro" class="L"><svg viewBox="-150 -150 300 300"><circle r="110" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="0.82 1" id="ring" style="stroke-dashoffset:1" transform="rotate(-60)"/><circle id="dot" cx="78" cy="78" r="30" fill="#3D8BFF"/></svg><div id="handle"></div><div id="slogan"></div></div>
+<div id="fade" class="L"></div></div>
+<script>window.__S = __SCRIPT__; window.__TIM = __TIM__;</script>
+<script type="module">import { init } from './core.js'; init().catch(e => { window.err = String(e && e.stack || e); });</script>
+</body></html>

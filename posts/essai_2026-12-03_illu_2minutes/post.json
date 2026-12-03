@@ -1,0 +1,95 @@
+{
+ "essai": "Test des styles illustration / 3D légère (03/12) : ne pas publier",
+ "titre": "La règle des 2 minutes",
+ "pilier": "Motivation",
+ "angle": "How-to",
+ "scenes": {
+  "style": "illustration",
+  "plans": [
+   {
+    "type": "scene",
+    "decor": "cuisine",
+    "perso": "alex",
+    "posture": "debout",
+    "geste": "regarde",
+    "emotion": "fatigue",
+    "accessoire": "vaisselle",
+    "vaisselle": [
+     8,
+     8
+    ],
+    "texte": "La vaisselle attend depuis 3 jours",
+    "mots_cles": [
+     "3 jours"
+    ],
+    "voix": "La vaisselle attend depuis trois jours. Et elle te regarde à chaque passage."
+   },
+   {
+    "type": "icone",
+    "icone": "horloge",
+    "decor": "cuisine",
+    "options": {
+     "fraction": 0.033,
+     "tour": 1
+    },
+    "texte": "La règle des 2 minutes",
+    "mots_cles": [
+     "2 minutes"
+    ],
+    "voix": "Il existe une règle toute simple : la règle des deux minutes."
+   },
+   {
+    "type": "icone",
+    "icone": "ampoule",
+    "decor": "cuisine",
+    "texte": "Popularisée par David Allen",
+    "mots_cles": [
+     "David Allen"
+    ],
+    "voix": "Popularisée par David Allen, dans son livre Getting Things Done."
+   },
+   {
+    "type": "icone",
+    "icone": "liste",
+    "decor": "cuisine",
+    "texte": "Moins de 2 minutes ? Fais-la tout de suite",
+    "mots_cles": [
+     "tout de suite"
+    ],
+    "voix": "Si une tâche prend moins de deux minutes, fais-la tout de suite."
+   },
+   {
+    "type": "scene",
+    "decor": "cuisine",
+    "perso": "alex",
+    "posture": "debout",
+    "geste": "lave",
+    "emotion": "content",
+    "emotion_fin": "soulage",
+    "accessoire": "vaisselle",
+    "vaisselle": [
+     8,
+     1
+    ],
+    "texte": "La noter coûte plus que la faire",
+    "mots_cles": [
+     "plus"
+    ],
+    "voix": "Parce que la noter, y repenser, la repousser… ça te coûte plus que de la faire."
+   },
+   {
+    "type": "scene",
+    "decor": "salon",
+    "perso": "sam",
+    "posture": "assis",
+    "geste": "pouce",
+    "emotion": "content",
+    "texte": "Et toi, ta tâche de 2 minutes ?",
+    "mots_cles": [
+     "2 minutes"
+    ],
+    "voix": "Et toi, c'est quoi ta tâche de deux minutes ? Dis-le en commentaire."
+   }
+  ]
+ }
+}

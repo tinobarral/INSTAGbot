@@ -1,0 +1,90 @@
+{
+ "essai": "Test des styles illustration / 3D légère (03/12) : ne pas publier",
+ "titre": "Wi-Fi gratuit du café",
+ "pilier": "Tech",
+ "angle": "Explainer",
+ "scenes": {
+  "style": "3d",
+  "plans": [
+   {
+    "type": "heros",
+    "objet": "routeur",
+    "texte": "Wi-Fi gratuit au café ?",
+    "mots_cles": [
+     "gratuit"
+    ],
+    "voix": "Tu te connectes au Wi-Fi gratuit du café ? Attends deux secondes."
+   },
+   {
+    "type": "duo",
+    "objets": [
+     "telephone",
+     "routeur"
+    ],
+    "flux": true,
+    "texte": "Tout passe par sa box",
+    "mots_cles": [
+     "sa box"
+    ],
+    "ecran": {
+     "type": "verrouille",
+     "date": "jeudi 4 décembre",
+     "heure": "10:47",
+     "notif": {
+      "app": "WI-FI",
+      "texte": "Connecté à Cafe_Gratuit"
+     }
+    },
+    "voix": "Sur un réseau public, tout ce que tu envoies passe par une box que tu ne contrôles pas."
+   },
+   {
+    "type": "ecran",
+    "objet": "telephone",
+    "texte": "Un faux réseau peut avoir le même nom",
+    "mots_cles": [
+     "faux réseau"
+    ],
+    "ecran": {
+     "type": "wifi",
+     "reseaux": [
+      {
+       "nom": "Cafe_Gratuit",
+       "info": "Ouvert"
+      },
+      {
+       "nom": "Cafe_Gratuit",
+       "info": "Ouvert · signal fort",
+       "alerte": true
+      },
+      {
+       "nom": "Box-7A2C",
+       "securise": true
+      }
+     ]
+    },
+    "voix": "Et n'importe qui peut créer un faux réseau, avec exactement le même nom."
+   },
+   {
+    "type": "heros",
+    "objet": "cadenas",
+    "texte": "Cherche le cadenas https",
+    "mots_cles": [
+     "https"
+    ],
+    "voix": "Sur un site, vérifie qu'il y a bien le cadenas, et une adresse en https."
+   },
+   {
+    "type": "duo",
+    "objets": [
+     "carte",
+     "bouclier"
+    ],
+    "texte": "Paiement ? Passe en 4G",
+    "mots_cles": [
+     "4G"
+    ],
+    "voix": "Et pour payer ou voir ta banque, la CNIL conseille d'éviter ces réseaux : passe en 4G."
+   }
+  ]
+ }
+}
