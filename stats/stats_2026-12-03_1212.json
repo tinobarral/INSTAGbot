@@ -1,0 +1,144 @@
+{
+ "releve": "2026-12-03_1212",
+ "depuis": "2026-12-02",
+ "contenus": [
+  {
+   "dossier": "2026-12-02_amazon_ergo",
+   "reel": false,
+   "media_id": "18102696713413193",
+   "media_type": "IMAGE",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-02T18:06:47+0000",
+   "permalink": "https://www.instagram.com/p/DgdKOQjIA3G/",
+   "like_count": 1,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_amazon_ergo",
+   "reel": true,
+   "media_id": "18137080846754074",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-02T19:25:55+0000",
+   "permalink": "https://www.instagram.com/reel/DgdTPYrotyq/",
+   "like_count": 0,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_bienvenue",
+   "reel": false,
+   "media_id": "18105259682645872",
+   "erreur": "Unsupported get request. Object with ID '18105259682645872' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at "
+  },
+  {
+   "dossier": "2026-12-02_focus_buffett",
+   "reel": true,
+   "media_id": "18134987725878701",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-02T19:11:43+0000",
+   "permalink": "https://www.instagram.com/reel/DgdRnbdAuyJ/",
+   "like_count": 1,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_google_ia_optout",
+   "reel": false,
+   "media_id": "18576760939073704",
+   "media_type": "IMAGE",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-02T16:04:26+0000",
+   "permalink": "https://www.instagram.com/p/Dgc8O_lm3_R/",
+   "like_count": 1,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_google_ia_optout",
+   "reel": true,
+   "media_id": "18181276852450259",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-02T17:07:56+0000",
+   "permalink": "https://www.instagram.com/reel/DgdDcmcBT-P/",
+   "like_count": 0,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_nvidia_spacex_orbite",
+   "reel": false,
+   "media_id": "18123638752984943",
+   "media_type": "IMAGE",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-02T13:08:15+0000",
+   "permalink": "https://www.instagram.com/p/DgcoEkuFOOu/",
+   "like_count": 2,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_nvidia_spacex_orbite",
+   "reel": true,
+   "media_id": "18121254863048958",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-02T14:42:24+0000",
+   "permalink": "https://www.instagram.com/reel/Dgcyyr-h4oe/",
+   "like_count": 2,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_siri_medias",
+   "reel": false,
+   "media_id": "17962774296015572",
+   "media_type": "IMAGE",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-02T20:01:25+0000",
+   "permalink": "https://www.instagram.com/p/DgdXVKrj6pP/",
+   "like_count": 1,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-02_siri_medias",
+   "reel": true,
+   "media_id": "18132767777308867",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-02T21:03:39+0000",
+   "permalink": "https://www.instagram.com/reel/DgdebIgJXT5/",
+   "like_count": 0,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-03_chatgpt_dots_europe",
+   "reel": false,
+   "media_id": "17900185149417462",
+   "media_type": "IMAGE",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-03T06:52:02+0000",
+   "permalink": "https://www.instagram.com/p/Dgehz5kDchO/",
+   "like_count": 1,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  },
+  {
+   "dossier": "2026-12-03_voix_clonee",
+   "reel": true,
+   "media_id": "17932953042180219",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-03T07:55:06+0000",
+   "permalink": "https://www.instagram.com/reel/Dgeo-kfzb1W/",
+   "like_count": 2,
+   "comments_count": 0,
+   "insights_erreur": "(#10) Application does not have permission for this action"
+  }
+ ]
+}
