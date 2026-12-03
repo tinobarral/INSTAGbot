@@ -2,46 +2,59 @@ name: Publications programmées
 
 # planning/<dossier>.json = publier ce contenu à l'heure indiquée (voir bot/planning.py).
 # Choix de l'utilisateur le 03/12 : GitHub publie seul à l'heure prévue.
+# Le job reste éveillé jusqu'à la prochaine publication (5 h 40 au plus), puis se relance lui-même ;
+# un nouveau fichier de planning le relance aussi. Le passage horaire n'est qu'un filet de sécurité.
 on:
+  push:
+    branches: [main]
+    paths: ["planning/*.json"]
   schedule:
-    - cron: "3-58/5 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: publication
-  cancel-in-progress: false
+  group: planning
+  cancel-in-progress: true
 
 jobs:
-  publier:
+  veille:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: Rien à publier ?
-        id: test
-        run: |
-          if ls planning/*.json >/dev/null 2>&1; then echo "a_faire=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
-        if: steps.test.outputs.a_faire == '1'
         with:
           python-version: "3.12"
-      - name: Publier ce qui est à l'heure
-        if: steps.test.outputs.a_faire == '1'
+      - run: pip install -q requests
+      - name: Publier à l'heure, puis attendre la suivante
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          pip install -q requests
-          python -m bot.planning
-      - name: Enregistrer
-        if: steps.test.outputs.a_faire == '1'
-        run: |
-          if [ -z "$(git status --porcelain planning publish)" ]; then exit 0; fi
           git config user.name "savoirparaitre-bot"
           git config user.email "savoirparaitre-bot@users.noreply.github.com"
-          git add -A planning publish
-          git commit -m "Publications programmées"
-          git pull --rebase
-          git push
+          debut=$(date +%s)
+          while true; do
+            git pull -q --rebase || true
+            python -m bot.planning
+            if [ -n "$(git status --porcelain planning publish)" ]; then
+              git add -A planning publish
+              git commit -q -m "Publications programmées"
+              git pull -q --rebase && git push -q || echo "push à refaire au prochain tour"
+            fi
+            attente=$(python -m bot.planning --prochain)
+            if [ -z "$attente" ]; then echo "Plus rien de programmé."; break; fi
+            ecoule=$(( $(date +%s) - debut ))
+            if [ $(( ecoule + attente )) -gt 20400 ]; then
+              echo "Prochaine publication dans ${attente} s : relance d'un nouveau job."
+              gh workflow run planning.yml --ref main
+              break
+            fi
+            echo "Prochaine tentative dans ${attente} s"
+            sleep $(( attente > 20 ? attente : 20 ))
+          done

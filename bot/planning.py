@@ -59,5 +59,23 @@ def run():
         f.unlink()
 
 
+def prochain():
+    """Secondes avant la prochaine publication à tenter (0 = maintenant, 300 = nouvel essai), rien s'il n'y a plus rien."""
+    now = datetime.now(timezone.utc)
+    attentes = []
+    for f in (ROOT / "planning").glob("*.json"):
+        try:
+            heure = datetime.fromisoformat(json.loads(f.read_text(encoding="utf-8"))["heure"])
+        except Exception:
+            continue
+        attentes.append(300 if heure <= now else (heure - now).total_seconds())
+    return int(min(attentes)) if attentes else None
+
+
 if __name__ == "__main__":
-    run()
+    import sys
+    if "--prochain" in sys.argv:
+        s = prochain()
+        print("" if s is None else s)
+    else:
+        run()
