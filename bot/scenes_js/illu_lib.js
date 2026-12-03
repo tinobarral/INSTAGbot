@@ -296,14 +296,20 @@ export function iconeSVG(nom, u, k, o = {}) {
       });
       return g(s);
     }
-    case "compteur": {      // calendrier qui défile + somme dépensée qui grimpe (synchro sur la voix)
+    case "compteur": {      // calendrier qui défile + somme dépensée qui grimpe ; chaque palier est atteint quand la voix dit le montant
       const et = o.etapes || [{ jour: 7 }, { jour: 30 }, { jour: 365 }], ks = (o.departs || et.map((_, i) => 0.2 + i * 0.25)).map(v => v + 0.06);
-      const pts = [[0, 1], ...et.map((e, i) => [ks[i], e.jour])];
-      let jour = pts[pts.length - 1][1];
-      for (let i = 1; i < pts.length; i++) if (k < pts[i][0]) { const [k0, j0] = pts[i - 1], [k1, j1] = pts[i]; jour = j0 + (j1 - j0) * eio(cl((k - k0) / Math.max(0.01, k1 - k0))); break; }
+      const D = k > 0.001 ? u / k : 10, ramp = (o.rampes || [0.8, 0.9, 1.6]).map(x => x / D);
+      let jour = 1;
+      for (let i = 0; i < et.length; i++) {
+        const prev = i ? et[i - 1].jour : 1, kt = ks[i], tenue = (o.tenue ?? 0.7) / D, ka = Math.min(kt - 0.15 / D, Math.max(i ? ks[i - 1] + tenue : 0, kt - ramp[i]));
+        if (k >= kt) { jour = et[i].jour; continue; }
+        if (k > ka) jour = prev + (et[i].jour - prev) * eio((k - ka) / Math.max(0.001, kt - ka));
+        break;
+      }
       jour = Math.max(1, Math.round(jour));
+      const fin = et[et.length - 1].jour;
       const montant = (jour * (o.prix || 13.5)).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const flip = 1 - 0.06 * Math.abs(Math.sin(jour * 0.7 + u * 8)) * (jour < pts[pts.length - 1][1] ? 1 : 0);
+      const flip = 1 - 0.06 * Math.abs(Math.sin(jour * 0.7 + u * 8)) * (jour < fin && !et.some(e => e.jour === jour) ? 1 : 0);
       return g(`<g transform="translate(0 -110) scale(1 ${flip})"><rect x="-190" y="-190" width="380" height="340" rx="34" fill="#F4F6FA"/>
           <rect x="-190" y="-190" width="380" height="96" rx="34" fill="#FF4D4D"/><rect x="-190" y="-130" width="380" height="36" fill="#FF4D4D"/>
           <text x="0" y="-122" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#FFFFFF" letter-spacing="6">JOUR</text>

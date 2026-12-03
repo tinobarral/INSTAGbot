@@ -99,17 +99,28 @@ def mots_alignement(al):
 def synth_elevenlabs_mots(text, path, voice_id, modele="eleven_multilingual_v2", vitesse=1.0, reglages=None):
     """Comme synth_elevenlabs, avec en plus le minutage de chaque mot (sous-titres dynamiques). Renvoie (durée, mots)."""
     import base64
+    import hashlib
     import requests
     body = {"text": text, "model_id": modele,
             "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True,
                                "speed": round(max(0.7, min(1.2, 1 / vitesse)), 2), **(reglages or {})}}
-    r = requests.post(f"{ELEVEN}/text-to-speech/{voice_id}/with-timestamps", params={"output_format": "mp3_44100_128"},
-                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json=body, timeout=180)
-    if r.status_code != 200:
-        raise ElevenErreur(r.status_code, r.text[:300])
-    j = r.json()
+    cle = hashlib.sha1(json.dumps([voice_id, body], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    cache = ROOT / "voix" / "cache"
     mp3 = Path(path).with_suffix(".mp3")
-    mp3.write_bytes(base64.b64decode(j["audio_base64"]))
+    if (cache / f"{cle}.mp3").exists() and (cache / f"{cle}.json").exists():
+        mp3.write_bytes((cache / f"{cle}.mp3").read_bytes())
+        j = {"alignment": json.loads((cache / f"{cle}.json").read_text(encoding="utf-8"))}
+        print(f"[voix] cache : {text[:40]}…")
+    else:
+        r = requests.post(f"{ELEVEN}/text-to-speech/{voice_id}/with-timestamps", params={"output_format": "mp3_44100_128"},
+                          headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json=body, timeout=180)
+        if r.status_code != 200:
+            raise ElevenErreur(r.status_code, r.text[:300])
+        j = r.json()
+        mp3.write_bytes(base64.b64decode(j["audio_base64"]))
+        cache.mkdir(parents=True, exist_ok=True)
+        (cache / f"{cle}.mp3").write_bytes(mp3.read_bytes())
+        (cache / f"{cle}.json").write_text(json.dumps(j.get("alignment") or {}), encoding="utf-8")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", "44100", str(path)], check=True)
     mp3.unlink()
     with wave.open(str(path)) as w:

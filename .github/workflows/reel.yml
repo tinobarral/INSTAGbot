@@ -63,6 +63,7 @@ jobs:
           git config user.name "savoirparaitre-bot"
           git config user.email "savoirparaitre-bot@users.noreply.github.com"
           git add -A posts reels
+          if [ -d voix/cache ]; then git add -A voix/cache; fi
           git commit -m "Reel(s) créé(s)"
           git pull --rebase
           git push
