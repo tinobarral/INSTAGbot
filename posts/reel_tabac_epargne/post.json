@@ -112,7 +112,12 @@
      ],
      "depart": 0.12,
      "ecart": 0.27,
-     "taille": 46
+     "taille": 46,
+     "synchro": [
+      "63 000 €",
+      null,
+      "335 000 €"
+     ]
     },
     "texte": "5 % par an : 63 400 € en 10 ans, 334 800 € en 30 ans",
     "mots_cles": [

@@ -157,6 +157,20 @@ function sceneSVG(p, u, k, t) {
   return `${ILL_DEFS}<g transform="translate(${540 + dx} ${960 - UP + dy}) scale(${s}) translate(${-fx} ${-fy})"><rect x="-600" y="1880" width="2280" height="700" fill="#070C19"/>${d.fond}
     <g transform="translate(${base[0]} ${base[1]}) ${flip ? "" : ""}"><g transform="${p.miroir ? "scale(-1 1)" : ""}">${persoSVG(perso, P)}</g></g>${acc}${d.devant}${bulle}</g>`;
 }
+// options.synchro : chaque élément de l'icône (ex. une barre) apparaît quand la voix dit le mot indiqué
+const normMot = x => String(x || "").toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
+function optionsSynchro(L) {
+  const o = L.p.options || {}, tp = TIM.plans[L.i];
+  if (!o.synchro || !tp.sous) return o;
+  if (!L.departs) {
+    const ws = tp.sous.flatMap(g => g.mots), d = tp.t1 - tp.t0;
+    const ks = o.synchro.map(x => { if (!x) return null; const w = ws.find(m => normMot(m.d) === normMot(x)); return w ? cl((w.a - tp.t0) / d - 0.05) : null; });
+    ks.forEach((v, j) => { if (v == null) { const a = ks.slice(0, j).reverse().find(z => z != null), b = ks.slice(j + 1).find(z => z != null);
+      ks[j] = a != null && b != null ? (a + b) / 2 : a != null ? a + 0.15 : b != null ? Math.max(0, b - 0.15) : null; } });
+    L.departs = ks;
+  }
+  return { ...o, departs: L.departs };
+}
 function updateIllu(t) {
   layers.forEach(L => {
     const { t0, t1 } = TIM.plans[L.i], u = t - t0, k = cl(u / (t1 - t0)), p = L.p; p._i = L.i;
@@ -166,7 +180,7 @@ function updateIllu(t) {
     L.div.style.opacity = Math.min(fin, fout);
     L.div.style.transform = `scale(${lerp(1.06, 1, eo(cl(u / 0.5))) * lerp(1, 0.97, 1 - fout)})`;
     if (p.type === "icone") {
-      L.svg.innerHTML = `<g transform="translate(540 ${(p.chiffre ? 940 : 1060) - (DYN ? 240 : 0)}) scale(1.3)">${iconeSVG(p.icone, u, k, p.options || {})}</g>`;
+      L.svg.innerHTML = `<g transform="translate(540 ${(p.chiffre ? 940 : 1060) - (DYN ? 240 : 0)}) scale(1.3)">${iconeSVG(p.icone, u, k, optionsSynchro(L))}</g>`;
     } else if (p.type === "telephone") {
       drawScreen(L.ctx, 720, 1560, p.ecran, k, t);
       const h = (p.pouce_vers === "lien" ? HOT.lien : HOT.bouton) || { x: 0.5, y: 0.75 };

@@ -252,7 +252,7 @@ export function iconeSVG(nom, u, k, o = {}) {
         <rect x="-250" y="-330" width="36" height="36" rx="8" fill="#C9D3E6"/><text x="-200" y="-300" font-family="Montserrat" font-weight="800" font-size="34" fill="#C9D3E6">Versé</text>
         <rect x="20" y="-330" width="36" height="36" rx="8" fill="${B}"/><text x="70" y="-300" font-family="Montserrat" font-weight="800" font-size="34" fill="#7DBBFF">Gains</text>`;
       b.forEach((x, i) => {
-        const t0 = (o.depart ?? 0.08) + i * (o.ecart ?? 0.24), gr = eo(cl((k - t0) / 0.18)), cx = n > 1 ? -200 + i * pas : 0;
+        const t0 = (o.departs && o.departs[i] != null) ? o.departs[i] : (o.depart ?? 0.08) + i * (o.ecart ?? 0.24), gr = eo(cl((k - t0) / 0.18)), cx = n > 1 ? -200 + i * pas : 0;
         const hv = Hm * x.verse / mx * gr, ht = Hm * x.total / mx * gr;
         s += `<rect x="${cx - bw / 2}" y="${base - hv}" width="${bw}" height="${hv}" fill="#C9D3E6"/>
           <path d="M${cx - bw / 2} ${base - hv} V${base - ht + 14} q0 -14 14 -14 H${cx + bw / 2 - 14} q14 0 14 14 V${base - hv} Z" fill="${B}"/>
