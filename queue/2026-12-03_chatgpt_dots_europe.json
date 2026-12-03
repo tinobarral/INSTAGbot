@@ -1,0 +1,25 @@
+{
+  "slug": "chatgpt_dots_europe",
+  "categorie": "IA",
+  "source_media": "TechCrunch / The Next Web",
+  "cover": {
+    "titre": "ChatGPT : l'agent Dots qui bosse 24h/24 arrive en Europe",
+    "mot_cle": "24h/24",
+    "mots_cles": [
+      "24h/24",
+      "en Europe"
+    ],
+    "sous_titre": "Tous les détails en description"
+  },
+  "caption": "🤖 ChatGPT peut maintenant travailler pour toi même quand tu fermes l'appli.\n\nCe qu'il faut savoir\n→ OpenAI déploie depuis le 2 décembre « Dots », ses agents toujours actifs, pour tous les abonnés ChatGPT Plus, y compris en Europe, au Royaume-Uni et en Suisse.\n→ Jusqu'ici, ils étaient réservés aux offres Pro (dès 100 $ par mois) et aux entreprises.\n→ Un Dot a son propre ordinateur virtuel : il continue ses tâches entre deux conversations et retient tes préférences.\n→ Il peut se brancher à plus de 10 000 services (Gmail, Google Drive, Slack…) pour surveiller une baisse de prix, réserver une table ou préparer un e-mail.\n→ Le déploiement est progressif et réservé aux plus de 18 ans : tout le monde ne le voit pas encore.\n\nCe que ça change pour toi\nSi tu as ChatGPT Plus, tu peux confier des tâches de fond à l'IA. Une vue « Activité » permet de suivre ce qu'elle fait et de l'arrêter. Les achats automatiques via le Wallet restent réservés aux États-Unis.\n\nTu laisserais une IA agir en ton nom ?\n\nSource : TechCrunch / The Next Web\n\n#chatgpt #openai #ia #agentia #tech",
+  "photo": {
+    "banque": false,
+    "entite": "",
+    "ambiance": "smartphone screen night hand"
+  },
+  "sources": [
+    "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
+    "https://thenextweb.com/news/openai-dots-chatgpt-plus-worldwide-europe-wallet",
+    "https://www.testingcatalog.com/openai-brings-dots-to-chatgpt-plus-and-expands-in-europe/"
+  ]
+}
