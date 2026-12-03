@@ -420,9 +420,13 @@ def build(post, cfg):
     if overview:
         moves[-1] = OVERVIEW_IN + OVERVIEW_HOLD + OVERVIEW_OUT
     arrive, t = [], 0.0
+    temps = (cfg.get("musique_reels") or {}).get("temps")   # durée d'un temps de la musique : arrivées calées sur le rythme
     for i, h in enumerate(holds):
         arrive.append(t)
         t += h + (moves[i] if i < len(moves) else 0)
+        if temps:
+            t = math.ceil(t / temps - 0.15) * temps
+    holds = [arrive[i + 1] - moves[i] - arrive[i] for i in range(len(arrive) - 1)] + [holds[-1]]
     duree = arrive[-1] + holds[-1]
     traj = _trajectoire(pts, arrive, holds, duree, overview)
 
@@ -744,7 +748,10 @@ def make_motion(post, out_path, cfg):
             pg.screenshot(path=f"{tmp}/f_{i:04d}.jpg", type="jpeg", quality=90,
                           clip={"x": 0, "y": 0, "width": W, "height": H})
         browser.close()
-        wav = audio.make_audio(f"{tmp}/son.wav", duree, events, mood="motion")
+        mus = cfg.get("musique_reels") or {}
+        piste = Path(render.ROOT) / mus["fichier"] if mus.get("fichier") else None
+        wav = audio.make_audio(f"{tmp}/son.wav", duree, events, mood="motion",
+                               piste=piste if piste and piste.exists() else None, piste_debut=mus.get("debut", 0.0))
         tmp_out = out_path + ".tmp.mp4"
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f_%04d.jpg", "-i", wav,

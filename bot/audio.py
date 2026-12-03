@@ -178,8 +178,24 @@ def _load_voice(path):
     return x / (np.max(np.abs(x)) + 1e-9) * 0.9
 
 
-def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
-    """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime."""
+def _load_track(fichier, debut, n):
+    """Décode un fichier audio (mp3…) en stéréo 44,1 kHz à partir de « debut » ; boucle s'il est trop court."""
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{debut:.3f}", "-i", str(fichier), "-ac", "2", "-ar", str(SR),
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).reshape(-1, 2) / 32768.0
+    if len(x) == 0:
+        return np.zeros((n, 2))
+    while len(x) < n:
+        x = np.concatenate([x, x])
+    return x[:n]
+
+
+def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None, piste_debut=0.0):
+    """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime.
+    piste : fichier musical fourni par l'utilisateur (remplace la musique générée), lu à partir de piste_debut."""
+    if piste:
+        mood = "piste"
     rng = np.random.default_rng(seed)
     n = int(duree * SR)
     music = np.zeros(n)
@@ -215,7 +231,7 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
         lo = _lp(music, 700)
         w = np.clip(np.arange(n) / SR / 2.5, 0, 1)   # le filtre s'ouvre vite
         music = lo * (1 - w) + music * w
-    for b in (range(nb_bars) if mood not in ("sobre", "motion") else []):
+    for b in (range(nb_bars) if mood not in ("sobre", "motion", "piste") else []):
         root, chord = prog[b % 4]
         t0 = b * bar
         _add(music, pad([_note(x - 12) for x in chord], bar + 0.3), t0, 0.16)
@@ -267,6 +283,23 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None):
         env = env / (np.max(env) + 1e-9)
         duck = 1 - 0.7 * np.clip(env * 3, 0, 1)
         music, sfx = music * duck, sfx * (0.4 + 0.6 * duck)
+    if piste:   # musique de l'utilisateur, en stéréo, avec les bruitages discrets par-dessus
+        track = _load_track(piste, piste_debut, n)
+        if voices:
+            track = track * duck[:, None]
+        fin = np.ones(n)
+        fin[-fl:] = np.linspace(1, 0, fl)
+        fin[:int(0.04 * SR)] = np.linspace(0, 1, int(0.04 * SR))
+        mixs = track * 0.82 * fin[:, None] + (sfx * 0.6 + vbuf * (1.6 if voices else 0))[:, None]
+        mixs = np.tanh(mixs * 1.1) / np.tanh(1.1)
+        mixs = mixs / (np.max(np.abs(mixs)) + 1e-9) * 0.89
+        data = (mixs * 32767).astype(np.int16)
+        with wave.open(path, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes(data.tobytes())
+        return path
     mix = music * fade + sfx + vbuf * (1.6 if voices else 0)
     mix = np.tanh(mix * 1.4) / np.tanh(1.4)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
