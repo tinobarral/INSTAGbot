@@ -3,7 +3,8 @@
 planning/<dossier>.json = {"type": "reel" | "carrousel" | "post", "heure": "2026-12-04T08:47:00+01:00"}
 Le workflow « Publications programmées » tourne toutes les 5 minutes : chaque contenu dont l'heure est passée est publié,
 le résultat va dans publish/<dossier>[.reel].done.txt (identifiant Instagram) ou .error.txt, puis le fichier de planning est retiré.
-Jamais deux fois le même contenu ; au-delà de 3 h de retard, rien n'est publié (le créneau du test serait faussé).
+Jamais deux fois le même contenu. En cas d'échec (ex. accès Instagram bloqué), nouvel essai toutes les 5 minutes ;
+au-delà de 3 h de retard, rien n'est publié (le créneau du test serait faussé).
 """
 import json
 import os
@@ -35,20 +36,26 @@ def run():
         done, err = ROOT / "publish" / f"{d}.done.txt", ROOT / "publish" / f"{d}.error.txt"
         if done.exists():
             print(f"[planning] {f.stem} : déjà publié")
-        elif now - heure > RETARD_MAX:
+            f.unlink()
+            continue
+        if now - heure > RETARD_MAX:
             err.write_text(f"non publié : plus de 3 h de retard sur {plan['heure']}\n", encoding="utf-8")
-        else:
-            dossier = ROOT / "posts" / f.stem
-            manque = (not (dossier / "reel.mp4").exists()) if reel else (not (dossier / "slide_1.jpg").exists())
-            if manque or not (dossier / "post.json").exists():
-                err.write_text("non publié : vidéo ou visuel absent du dossier\n", encoding="utf-8")
-            else:
-                try:
-                    media = main.publish(f"posts/{f.stem}", reel=reel)
-                    done.write_text(f"{media}\n", encoding="utf-8")
-                    print(f"[planning] {f.stem} publié : {media}")
-                except Exception as e:
-                    err.write_text(f"{e}\n{traceback.format_exc()[-600:]}", encoding="utf-8")
+            f.unlink()
+            continue
+        dossier = ROOT / "posts" / f.stem
+        manque = (not (dossier / "reel.mp4").exists()) if reel else (not (dossier / "slide_1.jpg").exists())
+        if manque or not (dossier / "post.json").exists():
+            err.write_text("en attente : vidéo ou visuel absent du dossier (nouvel essai toutes les 5 minutes)\n", encoding="utf-8")
+            continue
+        try:
+            media = main.publish(f"posts/{f.stem}", reel=reel)
+        except Exception as e:      # ex. accès Instagram bloqué : on réessaie toutes les 5 minutes, jusqu'à 3 h de retard
+            err.write_text(f"en attente, nouvel essai toutes les 5 minutes : {e}\n{traceback.format_exc()[-600:]}", encoding="utf-8")
+            continue
+        done.write_text(f"{media}\n", encoding="utf-8")
+        if err.exists():
+            err.unlink()
+        print(f"[planning] {f.stem} publié : {media}")
         f.unlink()
 
 
