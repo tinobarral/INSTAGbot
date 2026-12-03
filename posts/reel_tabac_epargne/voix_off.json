@@ -1,0 +1,55 @@
+{
+ "statut": "ElevenLabs, 8 répliques, 607 caractères",
+ "style": "illustration",
+ "duree_reel": 42.224,
+ "lignes": [
+  {
+   "plan": 0,
+   "debut": 0.35,
+   "duree": 4.5,
+   "texte": "Chaque matin, même rituel : un paquet à treize euros cinquante au bureau de tabac."
+  },
+  {
+   "plan": 1,
+   "debut": 5.844,
+   "duree": 1.86,
+   "texte": "Et puis un jour, tu décides d'arrêter."
+  },
+  {
+   "plan": 2,
+   "debut": 8.562,
+   "duree": 3.67,
+   "texte": "Cet argent, tu le gardes : quatre mille neuf cent vingt-huit euros par an."
+  },
+  {
+   "plan": 3,
+   "debut": 13.092,
+   "duree": 3.16,
+   "texte": "Chaque mois, tu places ces quatre cent dix euros en bourse."
+  },
+  {
+   "plan": 4,
+   "debut": 17.32,
+   "duree": 3.67,
+   "texte": "Avec les intérêts composés, tes gains rapportent à leur tour des gains."
+  },
+  {
+   "plan": 5,
+   "debut": 21.85,
+   "duree": 7.38,
+   "texte": "À cinq pour cent par an, ça fait plus de soixante-trois mille euros en dix ans… et près de trois cent trente-cinq mille en trente ans."
+  },
+  {
+   "plan": 6,
+   "debut": 30.306,
+   "duree": 3.62,
+   "texte": "Attention : la bourse peut aussi baisser, rien n'est garanti."
+  },
+  {
+   "plan": 7,
+   "debut": 34.836,
+   "duree": 4.69,
+   "texte": "Et ta santé, elle, y gagne dès les premières heures. Toi, tu ferais quoi de cet argent ?"
+  }
+ ]
+}
