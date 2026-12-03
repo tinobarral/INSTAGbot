@@ -1,0 +1,9 @@
+{
+ "film": "Test de styles d'animation (illustration / 3D / mix) — non publié",
+ "moteur": "elevenlabs",
+ "lignes": [
+  {"id": "l1", "role": "narrateur", "vitesse": 0.91, "texte": "Le soir, ton téléphone vibre : ton colis est bloqué."},
+  {"id": "l2", "role": "narrateur", "vitesse": 0.91, "texte": "Quelques euros à payer… mais regarde le lien : ce n'est pas le transporteur."},
+  {"id": "l3", "role": "narrateur", "vitesse": 0.91, "texte": "Ne clique pas. Vérifie dans l'appli officielle."}
+ ]
+}
