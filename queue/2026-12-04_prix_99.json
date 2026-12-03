@@ -1,0 +1,38 @@
+{
+ "slug": "prix_99",
+ "jour": "2026-12-04",
+ "format": "reel",
+ "pilier": "Business",
+ "angle": "Explainer",
+ "categorie": "BUSINESS",
+ "source_media": "Journal of Consumer Research, Quantitative Marketing and Economics",
+ "cover": {"titre": "Pourquoi les prix finissent en ,99", "mot_cle": ",99", "mots_cles": [",99"], "sous_titre": ""},
+ "photo": {"banque": false, "entite": "", "ambiance": "étiquette prix rayon magasin"},
+ "motion": {
+  "voix_off": false,
+  "accroche": {"texte": "19,99 € ou 20 € ? Ton cerveau a déjà choisi", "mots_cles": ["Ton cerveau"], "icone": "euro"},
+  "etapes": [
+   {"texte": "Ton cerveau lit un prix de gauche à droite", "mots_cles": ["de gauche à droite"],
+    "visuel": {"type": "icone", "icone": "oeil"}},
+   {"texte": "Il retient surtout le premier chiffre", "mots_cles": ["le premier chiffre"],
+    "visuel": {"type": "chiffre", "valeur": "19,99 €", "unite": "lu comme « 19 et quelques »"}},
+   {"texte": "Les chercheurs appellent ça l'effet du chiffre de gauche", "mots_cles": ["chiffre de gauche"],
+    "visuel": {"type": "icone", "icone": "etincelles", "label": "Étude publiée en 2005"}},
+   {"texte": "Dans 3 tests réels, finir en 9 a fait vendre plus", "mots_cles": ["vendre plus"],
+    "visuel": {"type": "chiffre", "valeur": "3", "unite": "tests sur 3 : ventes en hausse"}},
+   {"texte": "Mais sur 69 études, l'effet reste modeste", "mots_cles": ["modeste"],
+    "visuel": {"type": "chiffre", "valeur": "69", "unite": "études passées au crible"}},
+   {"texte": "Et le ,99 freine l'envie de monter en gamme", "mots_cles": ["monter en gamme"],
+    "visuel": {"type": "tendance", "sens": "baisse", "label": "Choix de l'option plus chère"}}
+  ],
+  "fin": {"texte": "Tu y penseras au prochain 19,99 € ?", "mots_cles": ["19,99 €"]}
+ },
+ "caption": "19,99 € au lieu de 20 € : un centime d'écart, et pourtant ça marche. 🧠\n\nCe qu'il faut savoir\n→ On lit un prix de gauche à droite et on retient surtout le premier chiffre : c'est l'effet du chiffre de gauche.\n→ Dans trois expériences menées en conditions réelles, finir un prix en 9 a augmenté les ventes à chaque fois.\n→ Une analyse de 69 études confirme un effet réel sur les achats, mais modeste.\n→ Revers de la médaille : un prix en ,99 rend les clients moins enclins à choisir l'option plus chère.\n\nCe que ça change pour toi\nAvant d'acheter, arrondis toujours au-dessus : 19,99 €, c'est 20 €.\n\nTu t'étais déjà fait avoir ?\n\nSources : Journal of Consumer Research (2005), Quantitative Marketing and Economics (2003), Journal of Consumer Psychology (2023), Ohio State University\n\n#business #marketing #consommation #psychologie #savoirparaitre",
+ "sources": [
+  "https://phys.org/news/2005-06-consumers-react-prices.html",
+  "https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/effects-of-9-price-endings-on-retail-sales-evidence/",
+  "https://link.springer.com/content/pdf/10.1023/A:1023581927405.pdf",
+  "https://universaar.uni-saarland.de/bitstream/20.500.11880/37531/2/J%20Consum%20Psychol%20-%202023%20-%20Troll%20-%20A%20meta%e2%80%90analysis%20on%20the%20effects%20of%20just%e2%80%90below%20versus%20round%20prices.pdf",
+  "https://news.osu.edu/ending-prices-with-99-can-backfire-on-sellers/"
+ ]
+}

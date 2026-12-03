@@ -1,0 +1,42 @@
+{
+ "slug": "faux_sms_colis",
+ "jour": "2026-12-04",
+ "format": "reel",
+ "pilier": "Tech",
+ "angle": "How-to",
+ "categorie": "TECH",
+ "source_media": "Cybermalveillance.gouv.fr, ministère de l'Économie, La Poste",
+ "cover": {"titre": "Faux SMS de colis : les 3 indices", "mot_cle": "3 indices", "mots_cles": ["3 indices"], "sous_titre": ""},
+ "photo": {"banque": false, "entite": "", "ambiance": "smartphone notification message nuit"},
+ "motion": {
+  "accroche": {"texte": "Ce SMS de colis est peut-être un piège", "mots_cles": ["un piège"], "icone": "message",
+               "voix": "Ton colis est bloqué, il faut payer quelques euros ? Avant de cliquer, regarde bien."},
+  "etapes": [
+   {"texte": "Indice 1 : on te demande de payer pour livrer", "mots_cles": ["payer"],
+    "visuel": {"type": "icone", "icone": "euro", "effet": "doute"},
+    "voix": "Premier indice : on te demande de payer. Le lien mène à un faux site qui veut ta carte."},
+   {"texte": "Indice 2 : un lien qui n'est pas le site officiel", "mots_cles": ["pas le site officiel"],
+    "visuel": {"type": "icone", "icone": "alerte", "label": "Un tiret en trop, un nom bizarre"},
+    "voix": "Deuxième indice : l'adresse. Un tiret en trop, un nom bizarre : ce n'est pas le transporteur."},
+   {"texte": "Indice 3 : l'urgence, même sans colis attendu", "mots_cles": ["l'urgence"],
+    "visuel": {"type": "icone", "icone": "horloge"},
+    "voix": "Troisième indice : l'urgence, alors que tu n'attends peut-être aucun colis."},
+   {"texte": "Le réflexe : vérifie dans l'appli officielle", "mots_cles": ["l'appli officielle"],
+    "visuel": {"type": "flux", "de": {"icone": "message", "label": "Lien du SMS"}, "vers": {"icone": "smartphone", "label": "Appli officielle"}},
+    "voix": "Le réflexe : ne clique pas, vérifie ton suivi dans l'appli officielle."},
+   {"texte": "Puis transfère le SMS au 33700 : c'est gratuit", "mots_cles": ["33700"],
+    "visuel": {"type": "icone", "icone": "bouclier", "label": "33700 : signalement des SMS frauduleux"},
+    "voix": "Et transfère le SMS au trente-trois sept cents. C'est gratuit."}
+  ],
+  "fin": {"texte": "Tu en as déjà reçu un ?", "mots_cles": ["déjà reçu"],
+          "voix": "Tu en as déjà reçu un ? Envoie ça à quelqu'un qui commande tout en ligne."}
+ },
+ "caption": "Ton colis est « en attente » ? Avant de cliquer, lis ça. 📦\n\nCe qu'il faut savoir\n→ Les faux SMS de livraison imitent La Poste, Chronopost ou Amazon pour te faire cliquer.\n→ Le lien mène à un faux site qui demande ta carte bancaire pour de prétendus frais de livraison.\n→ Un tiret en trop ou un nom bizarre dans l'adresse du lien doit t'alerter.\n\nLe bon réflexe\nNe clique pas : vérifie ton suivi dans l'appli ou sur le site officiel du transporteur. Puis transfère le SMS au 33700, c'est gratuit.\n\nTu en as déjà reçu un ? Raconte en commentaire.\n\nSources : Cybermalveillance.gouv.fr, ministère de l'Économie, La Poste, UFC-Que Choisir\n\n#arnaque #cybersecurite #colis #astuce #savoirparaitre",
+ "sources": [
+  "https://www.economie.gouv.fr/node/3242091",
+  "https://aide.laposte.fr/professionnel/contenu/que-faire-si-je-recois-un-mail-ou-un-message-potentiellement-frauduleux",
+  "https://www.quechoisir.org/actualite-arnaque-au-colis-les-escrocs-tentent-une-nouvelle-approche-n170492/",
+  "https://selectra.info/telecom/actualites/marche/faux-sms-livraison-photo-colis-ia",
+  "https://clubic.com//actualite-588127-bonjour-c-est-le-livreur-le-ministere-de-l-interieur-alerte-sur-cette-increvable-arnaque-au-colis-encore-de-retour.html"
+ ]
+}
