@@ -4,7 +4,7 @@ name: Voix off
 on:
   push:
     branches: [main]
-    paths: ["voix/*.json"]
+    paths: ["voix/*.json", "voix/lister.txt"]
 
 permissions:
   contents: write
@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,8 +35,14 @@ jobs:
             done
           done
       - name: Synthétiser
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          for f in voix/*.json; do
+          if [ -f voix/lister.txt ]; then
+            python -m bot.voix --lister || echo "liste des voix impossible"
+            rm -f voix/lister.txt
+          fi
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'voix/*.json' | grep -v elevenlabs_voix.json); do
             python -m bot.voix "$f" > "/tmp/$(basename $f .json).log" 2>&1 || cp "/tmp/$(basename $f .json).log" "${f%.json}.error.txt"
             cat "/tmp/$(basename $f .json).log"
           done

@@ -1,16 +1,82 @@
 {
   "film": "Arnaque à la voix clonée (fiction pédagogique)",
   "lignes": [
-    {"id": "l1", "voix": "gilles", "vitesse": 1.0, "texte": "J'ai un problème. Tu peux m'envoyer de l'argent ?"},
-    {"id": "l2", "voix": "pierre", "vitesse": 1.08, "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton."},
-    {"id": "l3a", "voix": "pierre", "vitesse": 1.12, "texte": "Sauf que ton frère..."},
-    {"id": "l3b", "voix": "pierre", "vitesse": 1.12, "texte": "ne t'a jamais appelé."},
-    {"id": "l4", "voix": "pierre", "vitesse": 1.05, "texte": "Un extrait audio publié en ligne peut servir à imiter une voix avec l'IA."},
-    {"id": "l5", "voix": "pierre", "vitesse": 1.05, "texte": "Ensuite, un escroc invente une urgence et se fait passer pour un proche."},
-    {"id": "l6", "voix": "pierre", "vitesse": 1.08, "texte": "Le piège, ce n'est pas seulement la voix. C'est la peur qui te pousse à agir avant de vérifier."},
-    {"id": "l7", "voix": "pierre", "vitesse": 1.05, "texte": "Le bon réflexe : raccroche."},
-    {"id": "l8", "voix": "pierre", "vitesse": 1.05, "texte": "Rappelle ton proche au numéro que tu connais déjà."},
-    {"id": "l9", "voix": "pierre", "vitesse": 1.05, "texte": "Et vérifie l'histoire avant d'envoyer de l'argent."},
-    {"id": "l10", "voix": "pierre", "vitesse": 1.08, "texte": "Reconnaître une voix ne suffit pas. Partage ce réflexe."}
+    {
+      "id": "l1",
+      "voix": "gilles",
+      "vitesse": 1.0,
+      "texte": "J'ai un problème. Tu peux m'envoyer de l'argent ?",
+      "role": "proche"
+    },
+    {
+      "id": "l2",
+      "voix": "pierre",
+      "vitesse": 1.08,
+      "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l3a",
+      "voix": "pierre",
+      "vitesse": 1.12,
+      "texte": "Sauf que ton frère...",
+      "role": "narrateur"
+    },
+    {
+      "id": "l3b",
+      "voix": "pierre",
+      "vitesse": 1.12,
+      "texte": "ne t'a jamais appelé.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l4",
+      "voix": "pierre",
+      "vitesse": 1.05,
+      "texte": "Un extrait audio publié en ligne peut servir à imiter une voix avec l'IA.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l5",
+      "voix": "pierre",
+      "vitesse": 1.05,
+      "texte": "Ensuite, un escroc invente une urgence et se fait passer pour un proche.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l6",
+      "voix": "pierre",
+      "vitesse": 1.08,
+      "texte": "Le piège, ce n'est pas seulement la voix. C'est la peur qui te pousse à agir avant de vérifier.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l7",
+      "voix": "pierre",
+      "vitesse": 1.05,
+      "texte": "Le bon réflexe : raccroche.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l8",
+      "voix": "pierre",
+      "vitesse": 1.05,
+      "texte": "Rappelle ton proche au numéro que tu connais déjà.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l9",
+      "voix": "pierre",
+      "vitesse": 1.05,
+      "texte": "Et vérifie l'histoire avant d'envoyer de l'argent.",
+      "role": "narrateur"
+    },
+    {
+      "id": "l10",
+      "voix": "pierre",
+      "vitesse": 1.08,
+      "texte": "Reconnaître une voix ne suffit pas. Partage ce réflexe.",
+      "role": "narrateur"
+    }
   ]
 }

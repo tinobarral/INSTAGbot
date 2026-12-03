@@ -38,5 +38,10 @@
     "temps": 0.604,
     "note": "Musique fournie par l'utilisateur (03/12), ajoutée à tous les Reels d'actu, lue depuis le début ; transitions calées sur le tempo (99 BPM)",
     "phase": 0.058
+  },
+  "elevenlabs": {
+    "modele": "eleven_multilingual_v2",
+    "voix": {},
+    "note": "Voix off des films : clé dans le secret GitHub ELEVENLABS_API_KEY (jamais dans le dépôt). voix = identifiants ElevenLabs par rôle (narrateur, proche…), à choisir dans voix/elevenlabs_voix.json. Sans clé ou sans voix : Piper."
   }
 }

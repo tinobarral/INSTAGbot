@@ -1,16 +1,73 @@
-"""Synthèse des voix off d'un film (Piper, voix de synthèse sous licence libre).
+"""Synthèse des voix off d'un film.
+
+Moteur ElevenLabs (qualité studio) si le secret GitHub ELEVENLABS_API_KEY existe et que config.json
+indique les voix à utiliser (section "elevenlabs") ; sinon Piper (voix libres, hors ligne).
 
 Usage (GitHub, workflow « Voix off ») : python -m bot.voix voix/<film>.json
-Le fichier liste les répliques : {"lignes": [{"id": "l1", "voix": "pierre", "texte": "...", "vitesse": 1.08}]}
-Sortie : voix/<film>/<id>.wav + voix/<film>/durees.json
+  Répliques : {"lignes": [{"id": "l1", "role": "narrateur", "voix": "pierre", "texte": "...", "vitesse": 1.08}]}
+  (role = narrateur | proche… → identifiant de voix ElevenLabs dans config.json ; voix = voix Piper de secours ;
+   vitesse > 1 = diction plus lente)
+  Sortie : voix/<film>/<id>.wav + voix/<film>/durees.json (+ moteur.json)
+python -m bot.voix --lister : liste des voix françaises ElevenLabs → voix/elevenlabs_voix.json (avec extraits)
 """
 import json
+import os
 import subprocess
 import sys
 import wave
 from pathlib import Path
 
 from .reel import ROOT, VOIX, _say
+
+ELEVEN = "https://api.elevenlabs.io/v1"
+
+
+def _cfg_eleven():
+    try:
+        cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return cfg.get("elevenlabs") or {}
+
+
+def synth_elevenlabs(text, path, voice_id, modele="eleven_multilingual_v2", vitesse=1.0, reglages=None):
+    """Voix ElevenLabs (clé API lue dans l'environnement, jamais écrite dans le dépôt)."""
+    import requests
+    body = {"text": text, "model_id": modele,
+            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True,
+                               "speed": round(max(0.7, min(1.2, 1 / vitesse)), 2), **(reglages or {})}}
+    r = requests.post(f"{ELEVEN}/text-to-speech/{voice_id}", params={"output_format": "mp3_44100_128"},
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Accept": "audio/mpeg"},
+                      json=body, timeout=180)
+    if r.status_code != 200:
+        raise RuntimeError(f"ElevenLabs {r.status_code} : {r.text[:300]}")
+    mp3 = Path(path).with_suffix(".mp3")
+    mp3.write_bytes(r.content)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", "44100", str(path)], check=True)
+    mp3.unlink()
+    with wave.open(str(path)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def lister():
+    """Voix françaises disponibles (bibliothèque partagée + voix du compte), avec lien d'écoute."""
+    import requests
+    h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
+    out = []
+    r = requests.get(f"{ELEVEN}/voices", headers=h, timeout=60)
+    for v in (r.json().get("voices", []) if r.ok else []):
+        lab = v.get("labels") or {}
+        out.append({"source": "compte", "voice_id": v["voice_id"], "nom": v.get("name"), "genre": lab.get("gender"),
+                    "age": lab.get("age"), "accent": lab.get("accent"), "usage": lab.get("use_case"),
+                    "description": (v.get("description") or lab.get("description") or "")[:160], "extrait": v.get("preview_url")})
+    r = requests.get(f"{ELEVEN}/shared-voices", headers=h, timeout=60,
+                     params={"language": "fr", "page_size": 60, "sort": "trending"})
+    for v in (r.json().get("voices", []) if r.ok else []):
+        out.append({"source": "bibliotheque", "voice_id": v.get("voice_id"), "public_owner_id": v.get("public_owner_id"),
+                    "nom": v.get("name"), "genre": v.get("gender"), "age": v.get("age"), "accent": v.get("accent"),
+                    "usage": v.get("use_case"), "description": (v.get("description") or "")[:160], "extrait": v.get("preview_url")})
+    (ROOT / "voix" / "elevenlabs_voix.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[voix] {len(out)} voix listées (compte : {sum(v['source'] == 'compte' for v in out)})")
 
 
 def synth(text, path, voix="pierre", vitesse=1.0):
@@ -38,13 +95,32 @@ def main(spec):
     data = json.loads(spec.read_text(encoding="utf-8"))
     out = spec.with_suffix("")
     out.mkdir(parents=True, exist_ok=True)
-    durees = {}
+    el = _cfg_eleven()
+    roles = el.get("voix") or {}
+    eleven = bool(os.environ.get("ELEVENLABS_API_KEY")) and bool(roles) and data.get("moteur", "auto") != "piper"
+    durees, moteurs = {}, {}
     for ligne in data["lignes"]:
-        d = synth(ligne["texte"], out / f'{ligne["id"]}.wav', ligne.get("voix", "pierre"), ligne.get("vitesse", 1.0))
+        dst = out / f'{ligne["id"]}.wav'
+        role = ligne.get("role", "narrateur")
+        d = None
+        if eleven and roles.get(role):
+            try:
+                d = synth_elevenlabs(ligne["texte"], dst, roles[role], el.get("modele", "eleven_multilingual_v2"),
+                                     ligne.get("vitesse", 1.0), (el.get("reglages") or {}).get(role))
+                moteurs[ligne["id"]] = f"elevenlabs:{role}"
+            except Exception as e:   # on ne bloque jamais la production : Piper prend le relais
+                print(f"[voix] ElevenLabs indisponible pour {ligne['id']} ({e}) → Piper")
+        if d is None:
+            d = synth(ligne["texte"], dst, ligne.get("voix", "pierre"), ligne.get("vitesse", 1.0))
+            moteurs[ligne["id"]] = f"piper:{ligne.get('voix', 'pierre')}"
         durees[ligne["id"]] = round(d, 3)
-        print(f'[voix] {ligne["id"]} ({ligne.get("voix")}) : {d:.2f} s')
+        print(f'[voix] {ligne["id"]} ({moteurs[ligne["id"]]}) : {d:.2f} s')
     (out / "durees.json").write_text(json.dumps(durees, indent=2), encoding="utf-8")
+    (out / "moteur.json").write_text(json.dumps(moteurs, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--lister":
+        lister()
+    else:
+        main(sys.argv[1])
