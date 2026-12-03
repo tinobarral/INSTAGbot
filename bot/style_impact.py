@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 NOIR = "#000000"
-NBSP = chr(0xA0)
+NBSP = chr(0x202F)   # espace fine insécable : jamais élargie par la justification
 BLEU, BLEU_CLAIR = "#3D8BFF", "#7DBBFF"
 
 
