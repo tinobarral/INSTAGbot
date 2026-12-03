@@ -1,0 +1,58 @@
+{
+ "statut": "ElevenLabs, 7 répliques, 549 caractères",
+ "voix": {
+  "narrateur": "Hugo"
+ },
+ "duree_reel": 38.01,
+ "lignes": [
+  {
+   "bloc": 0,
+   "role": "narrateur",
+   "debut": 0.25,
+   "duree": 4.55,
+   "texte": "Ton colis du Black Friday est arrivé, et tu le regrettes déjà ? Tu peux le renvoyer."
+  },
+  {
+   "bloc": 1,
+   "role": "narrateur",
+   "debut": 5.45,
+   "duree": 5.9,
+   "texte": "Acheté en ligne ? Tu as quatorze jours pour changer d'avis, dès le lendemain de la réception. Même en promo."
+  },
+  {
+   "bloc": 2,
+   "role": "narrateur",
+   "debut": 12.09,
+   "duree": 5.67,
+   "texte": "Depuis juin, les sites doivent proposer une fonction « Rétractation ». Sinon, envoie le formulaire."
+  },
+  {
+   "bloc": 3,
+   "role": "narrateur",
+   "debut": 18.43,
+   "duree": 3.07,
+   "texte": "Attention : renvoyer le colis sans prévenir ne suffit pas."
+  },
+  {
+   "bloc": 4,
+   "role": "narrateur",
+   "debut": 22.06,
+   "duree": 5.02,
+   "texte": "Tu as ensuite quatorze jours pour le renvoyer. Le vendeur te rembourse, livraison comprise."
+  },
+  {
+   "bloc": 5,
+   "role": "narrateur",
+   "debut": 27.79,
+   "duree": 2.46,
+   "texte": "En magasin, en revanche, ce droit n'existe pas."
+  },
+  {
+   "bloc": 6,
+   "role": "narrateur",
+   "debut": 33.68,
+   "duree": 2.93,
+   "texte": "Et toi, tu renvoies quoi ? Envoie ça à quelqu'un qui a craqué."
+  }
+ ]
+}
