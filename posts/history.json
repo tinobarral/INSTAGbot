@@ -61,5 +61,44 @@
       "https://www.testingcatalog.com/openai-brings-dots-to-chatgpt-plus-and-expands-in-europe/"
     ],
     "banque": null
+  },
+  {
+    "date": "2026-12-04",
+    "dir": "2026-12-04_faux_sms_colis",
+    "sources": [
+      "https://www.economie.gouv.fr/node/3242091",
+      "https://aide.laposte.fr/professionnel/contenu/que-faire-si-je-recois-un-mail-ou-un-message-potentiellement-frauduleux",
+      "https://www.quechoisir.org/actualite-arnaque-au-colis-les-escrocs-tentent-une-nouvelle-approche-n170492/",
+      "https://selectra.info/telecom/actualites/marche/faux-sms-livraison-photo-colis-ia",
+      "https://clubic.com//actualite-588127-bonjour-c-est-le-livreur-le-ministere-de-l-interieur-alerte-sur-cette-increvable-arnaque-au-colis-encore-de-retour.html"
+    ],
+    "banque": null
+  },
+  {
+    "date": "2026-12-04",
+    "dir": "2026-12-04_garages_geants",
+    "sources": [
+      "https://www.hp.com/hpinfo/abouthp/histnfacts/garage/timeline.html",
+      "https://en.wikipedia.org/wiki/HP_Garage",
+      "https://fortune.com/2019/02/12/bezos-bellevue-home-original-amazon-hq-for-sale",
+      "https://krem.com/article/news/local/amazon-then-and-now-30-years-later-k/281-bb2346b2-7b2b-48f2-a121-4f13c7607ebb",
+      "https://about.google/our-story/",
+      "https://www.businessinsider.in/larry-page-and-sergey-brin-paid-1700-a-month-to-rent-the-garage-where-google-was-born/articleshow/49007867.cms",
+      "https://www.britannica.com/money/Michael-Dell",
+      "https://www.dell.com/en-my/lp/timeline"
+    ],
+    "banque": null
+  },
+  {
+    "date": "2026-12-04",
+    "dir": "2026-12-04_prix_99",
+    "sources": [
+      "https://phys.org/news/2005-06-consumers-react-prices.html",
+      "https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/effects-of-9-price-endings-on-retail-sales-evidence/",
+      "https://link.springer.com/content/pdf/10.1023/A:1023581927405.pdf",
+      "https://universaar.uni-saarland.de/bitstream/20.500.11880/37531/2/J%20Consum%20Psychol%20-%202023%20-%20Troll%20-%20A%20meta%e2%80%90analysis%20on%20the%20effects%20of%20just%e2%80%90below%20versus%20round%20prices.pdf",
+      "https://news.osu.edu/ending-prices-with-99-can-backfire-on-sellers/"
+    ],
+    "banque": null
   }
 ]
