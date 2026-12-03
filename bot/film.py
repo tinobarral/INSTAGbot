@@ -147,7 +147,7 @@ function morphPts(m, t, ta) {
 }
 
 function init() {
-  document.querySelectorAll('[data-kf],[data-show],[data-draw],[data-pop],[data-pulse],[data-shake],[data-spin],[data-bars],[data-tap],[data-fill],[data-grow]')
+  document.querySelectorAll('[data-kf],[data-show],[data-draw],[data-pop],[data-pulse],[data-shake],[data-spin],[data-bars],[data-tap],[data-fill],[data-grow],[data-flow],[data-drift],[data-count],[data-beat],[data-flicker]')
     .forEach(el => { ANIM.push(el); if (el.dataset.kf) el._kf = JSON.parse(el.dataset.kf); if (el.dataset.fill) el._fill = JSON.parse(el.dataset.fill);
       if (el.dataset.draw) el.style.strokeDasharray = '1 1'; });
   D.morphs.forEach(m => MORPHS.push([document.getElementById(m.id), m]));
@@ -202,6 +202,28 @@ window.setT = (tn) => {
     if (ds.tap) { const a = parseFloat(ds.tap); const u = cl((t - a) / 0.6); el.setAttribute('r', 20 + 90 * eout(u)); op = u > 0 && u < 1 ? 0.8 * (1 - u) : 0; }
     if (el._fill) { const i = el._fill.findIndex(([tt]) => tt > t); const a = el._fill[Math.max(0, (i < 0 ? el._fill.length : i) - 1)], b = el._fill[i < 0 ? el._fill.length - 1 : i];
       const u = b[0] > a[0] ? ease(cl((t - a[0]) / (b[0] - a[0]))) : 1; el.style.fill = mixc(a[1], b[1], u); }
+    if (ds.flow) {   // particule qui suit un chemin en boucle : "idChemin,période,phase,t0,t1"
+      const [id, per, ph, a, b] = ds.flow.split(','); const path = document.getElementById(id);
+      const A = parseFloat(a), B = parseFloat(b || 1e9);
+      if (path) { if (!path._len) path._len = path.getTotalLength();
+        const u = ((((ta - animT(A)) / parseFloat(per)) + parseFloat(ph)) % 1 + 1) % 1; const q = path.getPointAtLength(u * path._len);
+        el.setAttribute('transform', `translate(${q.x} ${q.y})`);
+        const on = t >= A && t < B; op = (op === null ? 1 : op) * (on ? Math.min(1, u * 8, (1 - u) * 8) : 0); } }
+    if (ds.drift) {  // bouffée qui monte, grossit et s'efface : "t0,t1,période,phase,dx,dy,s0,s1"
+      const [a, b, per, ph, dx, dy, s0, s1] = ds.drift.split(',').map(parseFloat);
+      const on = t >= a && t < b; const u = (((ta - a) / per + ph) % 1 + 1) % 1;
+      el.setAttribute('transform', `translate(${dx * u} ${dy * u}) scale(${s0 + (s1 - s0) * u})`);
+      op = (op === null ? 1 : op) * (on ? Math.sin(Math.PI * u) : 0); }
+    if (ds.count) {  // compteur : "valeur,t0,durée"
+      const [to, a, d] = ds.count.split(',').map(parseFloat); const u = eout(cl((t - a) / d));
+      el.textContent = (ds.pre || '') + Math.round(to * u).toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0') + (ds.suf || ''); }
+    if (ds.beat) {   // battement : "période,amplitude"
+      const [per, amp] = ds.beat.split(',').map(parseFloat); const u = (ta % per) / per;
+      const k = 1 + amp * (Math.exp(-Math.pow((u - 0.1) / 0.06, 2)) + 0.6 * Math.exp(-Math.pow((u - 0.32) / 0.06, 2)));
+      el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center'; el.style.transform = `scale(${k})`; }
+    if (ds.flicker) { // braise / LED qui scintille : "t0,t1"
+      const [a, b] = ds.flicker.split(',').map(parseFloat); const on = t >= a && t < b;
+      op = (op === null ? 1 : op) * (on ? 0.75 + 0.25 * Math.sin(ta * 23) * Math.sin(ta * 7.3 + 1) : 0); }
     if (op !== null) el.style.opacity = op;
   }
   for (const [el, m] of MORPHS) {

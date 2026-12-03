@@ -1,0 +1,19 @@
+{
+  "slug": "test_tabac_vape",
+  "categorie": "SANTÉ",
+  "source_media": "Anses / RESPADD / Santé publique France",
+  "format": "film",
+  "film": "bot.film_tabac",
+  "test": true,
+  "cover": {
+    "titre": "Cigarette ou vapoteuse ?"
+  },
+  "caption_final": "🚬 Cigarette ou vapoteuse : ce qui se passe vraiment dans ton corps.\n\nCe qu'il faut savoir\n→ La cigarette brûle (600 à 800 °C) : sa fumée contient plus de 7 000 substances, dont au moins 70 cancérogènes.\n→ La vapoteuse chauffe un liquide, sans combustion : goudrons et monoxyde de carbone sont fortement limités.\n→ Le monoxyde de carbone de la fumée prend la place de l'oxygène dans le sang.\n→ La nicotine atteint le cerveau en quelques secondes et rend dépendant, dans les deux cas.\n→ Selon l'Anses (2025), la vape a moins d'effets nocifs que le tabac, mais elle n'est pas sans risque : effets possibles sur le cœur, les poumons et le risque de cancer.\n\nCe que ça change pour toi\nSi tu fumes, la vape peut aider à arrêter, avec l'objectif d'arrêter ensuite de vapoter. Si tu ne fumes pas, ne commence pas.\n\nEnvie d'arrêter ? Tabac Info Service : 39 89\n\nSources : Anses · RESPADD · Santé publique France\n\n#tabac #vape #santé #prévention #arreterdefumer",
+  "sources": [
+    "https://www.anses.fr/fr/content/vapoter-quels-risques-pour-la-sante",
+    "https://www.respadd.org/wp-content/uploads/2026/04/Depliant-Vape-Lessentiel-06.pdf",
+    "https://www.santepubliquefrance.fr/index.php/tabac/quelles-sont-les-consequences-du-tabagisme-sur-la-sante",
+    "https://www.canada.ca/fr/sante-canada/services/tabagisme-et-tabac/effets-tabagisme-fumee-secondaire-sante/produits-chimiques-nocifs.html"
+  ],
+  "duree_s": 35.7
+}
