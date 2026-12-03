@@ -153,6 +153,7 @@ def publish(post_dir, reel=False):
     else:
         media_id = publish_single(urls[0], *args) if len(urls) == 1 else publish_carousel(urls, *args)
     print(f"[main] publié sur Instagram : {media_id}")
+    return media_id
 
 
 def free_test():

@@ -1,0 +1,47 @@
+name: Publications programmées
+
+# planning/<dossier>.json = publier ce contenu à l'heure indiquée (voir bot/planning.py).
+# Choix de l'utilisateur le 03/12 : GitHub publie seul à l'heure prévue.
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rien à publier ?
+        id: test
+        run: |
+          if ls planning/*.json >/dev/null 2>&1; then echo "a_faire=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.test.outputs.a_faire == '1'
+        with:
+          python-version: "3.12"
+      - name: Publier ce qui est à l'heure
+        if: steps.test.outputs.a_faire == '1'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          pip install -q requests
+          python -m bot.planning
+      - name: Enregistrer
+        if: steps.test.outputs.a_faire == '1'
+        run: |
+          if [ -z "$(git status --porcelain planning publish)" ]; then exit 0; fi
+          git config user.name "savoirparaitre-bot"
+          git config user.email "savoirparaitre-bot@users.noreply.github.com"
+          git add -A planning publish
+          git commit -m "Publications programmées"
+          git pull --rebase
+          git push
