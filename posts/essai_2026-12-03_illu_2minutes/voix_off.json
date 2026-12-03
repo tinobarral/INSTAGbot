@@ -1,0 +1,43 @@
+{
+ "statut": "ElevenLabs, 6 répliques, 412 caractères",
+ "style": "illustration",
+ "duree_reel": 28.936,
+ "lignes": [
+  {
+   "plan": 0,
+   "debut": 0.35,
+   "duree": 4.23,
+   "texte": "La vaisselle attend depuis trois jours. Et elle te regarde à chaque passage."
+  },
+  {
+   "plan": 1,
+   "debut": 5.542,
+   "duree": 3.39,
+   "texte": "Il existe une règle toute simple : la règle des deux minutes."
+  },
+  {
+   "plan": 2,
+   "debut": 9.77,
+   "duree": 3.16,
+   "texte": "Popularisée par David Allen, dans son livre Getting Things Done."
+  },
+  {
+   "plan": 3,
+   "debut": 13.998,
+   "duree": 3.02,
+   "texte": "Si une tâche prend moins de deux minutes, fais-la tout de suite."
+  },
+  {
+   "plan": 4,
+   "debut": 17.924,
+   "duree": 4.37,
+   "texte": "Parce que la noter, y repenser, la repousser… ça te coûte plus que de la faire."
+  },
+  {
+   "plan": 5,
+   "debut": 23.36,
+   "duree": 3.11,
+   "texte": "Et toi, c'est quoi ta tâche de deux minutes ? Dis-le en commentaire."
+  }
+ ]
+}
