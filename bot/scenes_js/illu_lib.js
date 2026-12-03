@@ -162,6 +162,15 @@ export const ILL_DEFS = `<defs>
   <clipPath id="ilFace"><circle cx="0" cy="-412" r="90"/></clipPath>
 </defs>`;
 
+// accessoire « tabac » : la boutique du décor « rue » devient un bureau de tabac (enseigne générique)
+export function tabac(t) {
+  const gl = 0.85 + 0.15 * Math.sin(t * 3);
+  return `<rect x="500" y="884" width="560" height="70" rx="8" fill="#0F1E40"/><text x="780" y="935" text-anchor="middle" font-family="Anton" font-size="52" letter-spacing="6" fill="#FFD9A0">TABAC · PRESSE</text>
+    <line x1="880" y1="660" x2="880" y2="700" stroke="#9AB0D0" stroke-width="8"/>
+    <g transform="translate(880 800)" opacity="${gl}"><circle r="120" fill="#FF4D4D" opacity=".18"/><path d="M0 -105 L46 0 L0 105 L-46 0 Z" fill="#E0322B" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <text x="0" y="12" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="22" fill="#FFFFFF">TABAC</text></g>`;
+}
+
 // accessoire « vaisselle » (pile qui diminue quand le personnage lave)
 export function vaisselle(n) {
   let s = ""; const k = Math.max(0, Math.round(n));
@@ -212,6 +221,46 @@ export function iconeSVG(nom, u, k, o = {}) {
     case "cible": { const f = eo(cl((k - 0.2) * 3)); return g(`${[230, 170, 110, 50].map((r, i) => `<circle r="${r}" fill="${i % 2 ? W : "#FF4D4D"}"/>`).join("")}<g transform="translate(${300 * (1 - f)} ${-300 * (1 - f)}) rotate(-45)"><rect x="-8" y="-10" width="16" height="240" fill="#0B1220"/><path d="M0 -30 L-26 10 H26 Z" fill="#0B1220"/><path d="M-20 200 L0 240 L20 200 Z" fill="${B}"/></g>`); }
     case "graphique": { const v = o.valeurs || [30, 55, 45, 80]; const mx = Math.max(...v); return g(`<rect x="-240" y="-240" width="480" height="480" rx="36" fill="${W}"/>` + v.map((x, i) => { const h = 340 * x / mx * eo(cl(k * 2 - i * 0.15)); return `<rect x="${-190 + i * (380 / v.length)}" y="${190 - h}" width="${380 / v.length - 24}" height="${h}" rx="12" fill="${i === v.length - 1 ? B : "#9AB0D0"}"/>`; }).join("")); }
     case "coeur": { const p = 1 + 0.08 * Math.max(0, Math.sin(u * 7)); return g(`<g transform="scale(${p})"><path d="M0 200 C -260 40 -220 -180 -60 -180 C 0 -180 0 -120 0 -120 C 0 -120 0 -180 60 -180 C 220 -180 260 40 0 200 Z" fill="#FF4D6D"/></g>`); }
+    case "paquet_barre": {   // paquet neutre (générique) barré
+      const c = eo(cl((k - 0.2) * 3)), l = eo(cl((k - 0.42) * 4));
+      const cig = [-75, -25, 25, 75].map((x, i) => `<rect x="${x - 19}" y="${-262 + (i % 2) * 14}" width="38" height="120" rx="8" fill="#F4F6FA"/><rect x="${x - 19}" y="${-262 + (i % 2) * 14}" width="38" height="40" rx="8" fill="#E8A65A"/>`).join("");
+      return g(`<circle r="270" fill="#FF4D4D" opacity=".10"/><g transform="rotate(-8)">${cig}
+        <rect x="-140" y="-170" width="280" height="380" rx="20" fill="#4A4130"/><rect x="-140" y="-170" width="280" height="70" rx="20" fill="#3B3426"/>
+        <rect x="-112" y="10" width="224" height="160" rx="12" fill="#ECE6D8"/>
+        <text x="0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="44" fill="#0B1220">FUMER</text>
+        <text x="0" y="132" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="44" fill="#0B1220">TUE</text></g>
+        <circle r="250" fill="none" stroke="#FF4D4D" stroke-width="36" pathLength="1" stroke-dasharray="${c} 1" transform="rotate(-90)" stroke-linecap="round"/>
+        <path d="M-177 -177 L${-177 + 354 * l} ${-177 + 354 * l}" stroke="#FF4D4D" stroke-width="36" stroke-linecap="round" opacity="${l > 0 ? 1 : 0}"/>`);
+    }
+    case "tirelire": {        // une pièce tombe dans la tirelire, en boucle
+      const q = (u * 0.85) % 1, y = -400 + 290 * eio(cl(q / 0.7)), op = q < 0.72 ? 1 : 0, bump = 1 + 0.04 * Math.max(0, Math.sin(cl((q - 0.7) / 0.15) * Math.PI));
+      const P = "#FF8FB1", P2 = "#E86F95";
+      return g(`<circle r="280" fill="${P}" opacity=".10"/>
+        <g transform="translate(0 ${y})" opacity="${op}"><circle r="48" fill="#D9A32E"/><circle r="38" fill="#F3C14B"/><text y="17" text-anchor="middle" font-family="Anton" font-size="50" fill="#B07D15">€</text></g>
+        <g transform="translate(0 40) scale(${bump})">
+          <rect x="-150" y="110" width="56" height="90" rx="20" fill="${P2}"/><rect x="90" y="110" width="56" height="90" rx="20" fill="${P2}"/>
+          <path d="M210 0 q60 -10 40 -60 q-20 -30 -40 0" fill="none" stroke="${P2}" stroke-width="14" stroke-linecap="round"/>
+          <ellipse rx="220" ry="165" fill="${P}"/><path d="M-120 -130 L-80 -215 L-30 -150 Z" fill="${P2}"/>
+          <ellipse cx="-200" cy="20" rx="52" ry="44" fill="${P2}"/><circle cx="-214" cy="14" r="9" fill="#8A3352"/><circle cx="-188" cy="14" r="9" fill="#8A3352"/>
+          <circle cx="-120" cy="-40" r="14" fill="#1B1830"/><rect x="-55" y="-158" width="110" height="18" rx="9" fill="#8A3352"/>
+          <ellipse cx="40" cy="-70" rx="90" ry="34" fill="#FFFFFF" opacity=".18"/></g>`);
+    }
+    case "epargne": {         // barres empilées : versé (clair) + gains (bleu), chacune avec sa valeur
+      const b = o.barres || [], mx = Math.max(...b.map(x => x.total)), n = b.length, Hm = 400, base = 230;
+      const pas = n > 1 ? 400 / (n - 1) : 0, bw = Math.min(120, 330 / Math.max(1, n));
+      let s = `<line x1="-280" y1="${base}" x2="280" y2="${base}" stroke="#2E3A55" stroke-width="6" stroke-linecap="round"/>
+        <rect x="-250" y="-330" width="36" height="36" rx="8" fill="#C9D3E6"/><text x="-200" y="-300" font-family="Montserrat" font-weight="800" font-size="34" fill="#C9D3E6">Versé</text>
+        <rect x="20" y="-330" width="36" height="36" rx="8" fill="${B}"/><text x="70" y="-300" font-family="Montserrat" font-weight="800" font-size="34" fill="#7DBBFF">Gains</text>`;
+      b.forEach((x, i) => {
+        const t0 = (o.depart ?? 0.08) + i * (o.ecart ?? 0.24), gr = eo(cl((k - t0) / 0.18)), cx = n > 1 ? -200 + i * pas : 0;
+        const hv = Hm * x.verse / mx * gr, ht = Hm * x.total / mx * gr;
+        s += `<rect x="${cx - bw / 2}" y="${base - hv}" width="${bw}" height="${hv}" fill="#C9D3E6"/>
+          <path d="M${cx - bw / 2} ${base - hv} V${base - ht + 14} q0 -14 14 -14 H${cx + bw / 2 - 14} q14 0 14 14 V${base - hv} Z" fill="${B}"/>
+          <text x="${cx}" y="${base - ht - 22}" text-anchor="middle" font-family="Anton" font-size="${o.taille || 50}" fill="#FFFFFF" opacity="${cl(gr * 2 - 0.6)}">${x.texte || ""}</text>
+          <text x="${cx}" y="${base + 52}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" fill="#9AB0D0" opacity="${cl(gr * 3)}">${x.label || ""}</text>`;
+      });
+      return g(s);
+    }
     default: return g(`<circle r="200" fill="${B}"/>`);
   }
 }

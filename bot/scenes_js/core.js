@@ -1,7 +1,7 @@
 // Moteur de scènes : lit window.__S (script) et window.__TIM (minutage) et dessine l'image au temps t (setT).
 import { cl, seg, lerp, eio, eo, back, wob } from './tl.js';
 import { drawScreen, HOT } from './ui.js';
-import { PERSOS, GESTES, DECORS, ILL_DEFS, persoSVG, iconeSVG, vaisselle, ECRAN, grosPlanFond, grosPlanDevant } from './illu_lib.js';
+import { PERSOS, GESTES, DECORS, ILL_DEFS, persoSVG, iconeSVG, vaisselle, tabac, ECRAN, grosPlanFond, grosPlanDevant } from './illu_lib.js';
 
 const S = window.__S, $ = id => document.getElementById(id);
 const plans = S.plans;
@@ -146,6 +146,7 @@ function sceneSVG(p, u, k, t) {
   const s = proche ? lerp(1.55, 1.65, k) : lerp(1.14, 1.2, k), fx = proche ? base[0] + 40 : d.focus[0], fy = proche ? base[1] - 330 : d.focus[1];
   const dx = wob(t, 0.09, 1) * 6, dy = wob(t, 0.07, 2) * 5;
   let acc = "";
+  if (p.accessoire === "tabac") acc = tabac(t);
   if (p.accessoire === "vaisselle") { const [a, b] = p.vaisselle || [8, 8]; acc = vaisselle(lerp(a, b, eio(seg(k, 0.25, 0.9)))); }
   let bulle = "";
   if (p.bulle) {

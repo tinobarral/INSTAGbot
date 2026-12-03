@@ -1,0 +1,187 @@
+{
+ "slug": "tabac_epargne",
+ "format": "reel",
+ "pilier": "Business",
+ "angle": "Storytelling",
+ "categorie": "BUSINESS",
+ "titre": "Arrêter de fumer et placer l'argent du paquet",
+ "source_media": "Douane, AMF, Tabac Info Service",
+ "note": "Reel illustration demandé par l'utilisateur le 03/12 ; publication à décider avec lui.",
+ "scenes": {
+  "style": "illustration",
+  "plans": [
+   {
+    "type": "scene",
+    "decor": "rue",
+    "perso": "alex",
+    "posture": "debout",
+    "geste": "regarde",
+    "emotion": "fatigue",
+    "accessoire": "tabac",
+    "texte": "Un paquet à 13,50 € chaque matin",
+    "mots_cles": [
+     "13,50 €"
+    ],
+    "voix": "Chaque matin, même rituel : un paquet à treize euros cinquante au bureau de tabac.",
+    "affichage": {
+     "treize euros cinquante": "13,50 €"
+    }
+   },
+   {
+    "type": "icone",
+    "icone": "paquet_barre",
+    "decor": "rue",
+    "texte": "Un jour, tu décides d'arrêter",
+    "mots_cles": [
+     "arrêter"
+    ],
+    "voix": "Et puis un jour, tu décides d'arrêter."
+   },
+   {
+    "type": "icone",
+    "icone": "tirelire",
+    "decor": "salon",
+    "texte": "4 928 € par an mis de côté",
+    "mots_cles": [
+     "4 928 €"
+    ],
+    "voix": "Cet argent, tu le gardes : quatre mille neuf cent vingt-huit euros par an.",
+    "affichage": {
+     "quatre mille neuf cent vingt-huit euros": "4 928 €"
+    }
+   },
+   {
+    "type": "scene",
+    "decor": "salon",
+    "perso": "alex",
+    "posture": "assis",
+    "geste": "telephone",
+    "emotion": "content",
+    "ecran_mini": "ok",
+    "texte": "410 € placés en bourse chaque mois",
+    "mots_cles": [
+     "410 €"
+    ],
+    "voix": "Chaque mois, tu places ces quatre cent dix euros en bourse.",
+    "affichage": {
+     "quatre cent dix euros": "410 €"
+    }
+   },
+   {
+    "type": "icone",
+    "icone": "graphique",
+    "decor": "salon",
+    "options": {
+     "valeurs": [
+      6,
+      10,
+      17,
+      30
+     ]
+    },
+    "texte": "Les intérêts composés",
+    "mots_cles": [
+     "intérêts composés"
+    ],
+    "voix": "Avec les intérêts composés, tes gains rapportent à leur tour des gains."
+   },
+   {
+    "type": "icone",
+    "icone": "epargne",
+    "decor": "salon",
+    "options": {
+     "barres": [
+      {
+       "label": "10 ans",
+       "verse": 49275,
+       "total": 63385,
+       "texte": "63 400 €"
+      },
+      {
+       "label": "20 ans",
+       "verse": 98550,
+       "total": 166633,
+       "texte": "166 600 €"
+      },
+      {
+       "label": "30 ans",
+       "verse": 147825,
+       "total": 334814,
+       "texte": "334 800 €"
+      }
+     ],
+     "depart": 0.12,
+     "ecart": 0.27,
+     "taille": 46
+    },
+    "texte": "5 % par an : 63 400 € en 10 ans, 334 800 € en 30 ans",
+    "mots_cles": [
+     "5 %",
+     "63 000 €",
+     "335 000"
+    ],
+    "voix": "À cinq pour cent par an, ça fait plus de soixante-trois mille euros en dix ans… et près de trois cent trente-cinq mille en trente ans.",
+    "affichage": {
+     "cinq pour cent": "5 %",
+     "soixante-trois mille euros": "63 000 €",
+     "dix ans": "10 ans",
+     "trois cent trente-cinq mille": "335 000 €",
+     "trente ans": "30 ans"
+    }
+   },
+   {
+    "type": "icone",
+    "icone": "alerte",
+    "decor": "salon",
+    "texte": "Rien n'est garanti",
+    "mots_cles": [
+     "rien n'est garanti"
+    ],
+    "voix": "Attention : la bourse peut aussi baisser, rien n'est garanti."
+   },
+   {
+    "type": "scene",
+    "decor": "salon",
+    "perso": "alex",
+    "posture": "debout",
+    "geste": "fete",
+    "emotion": "rire",
+    "texte": "Et toi, tu ferais quoi de cet argent ?",
+    "mots_cles": [
+     "ta santé"
+    ],
+    "voix": "Et ta santé, elle, y gagne dès les premières heures. Toi, tu ferais quoi de cet argent ?"
+   }
+  ]
+ },
+ "caption": "Et si ton paquet de cigarettes devenait un capital ? 🚭\n\nLe calcul\n→ Un paquet à 13,50 € par jour, c'est 4 928 € par an.\n→ Mis de côté chaque mois (410 €) et placé en bourse sur des fonds diversifiés, avec une hypothèse de 5 % par an en moyenne : environ 63 400 € après 10 ans, 166 600 € après 20 ans et 334 800 € après 30 ans.\n→ Au bout de 30 ans, plus de la moitié de la somme viendrait des intérêts composés : des gains qui produisent eux-mêmes des gains.\n\nÀ savoir\n5 %, c'est une hypothèse, proche du rendement moyen observé par l'AMF sur 20 ans d'épargne régulière en actions (5,3 %). Rien n'est garanti : la bourse peut baisser et tu peux perdre une partie de ton capital. Calcul avant frais et impôts. Ce n'est pas un conseil en investissement.\n\nPour arrêter de fumer, tu peux te faire aider gratuitement : Tabac Info Service, 39 89.\n\nEt toi, tu ferais quoi de cet argent ?\n\nSources : douane.gouv.fr (prix du paquet 2026), AMF, Tabac Info Service\n\n#arreterdefumer #epargne #interetscomposes #argent #savoirparaitre",
+ "caption_final": "Et si ton paquet de cigarettes devenait un capital ? 🚭\n\nLe calcul\n→ Un paquet à 13,50 € par jour, c'est 4 928 € par an.\n→ Mis de côté chaque mois (410 €) et placé en bourse sur des fonds diversifiés, avec une hypothèse de 5 % par an en moyenne : environ 63 400 € après 10 ans, 166 600 € après 20 ans et 334 800 € après 30 ans.\n→ Au bout de 30 ans, plus de la moitié de la somme viendrait des intérêts composés : des gains qui produisent eux-mêmes des gains.\n\nÀ savoir\n5 %, c'est une hypothèse, proche du rendement moyen observé par l'AMF sur 20 ans d'épargne régulière en actions (5,3 %). Rien n'est garanti : la bourse peut baisser et tu peux perdre une partie de ton capital. Calcul avant frais et impôts. Ce n'est pas un conseil en investissement.\n\nPour arrêter de fumer, tu peux te faire aider gratuitement : Tabac Info Service, 39 89.\n\nEt toi, tu ferais quoi de cet argent ?\n\nSources : douane.gouv.fr (prix du paquet 2026), AMF, Tabac Info Service\n\n#arreterdefumer #epargne #interetscomposes #argent #savoirparaitre",
+ "calcul": {
+  "paquet": 13.5,
+  "par_an": 4927.5,
+  "par_mois": 410.62,
+  "rendement_hypothese": 0.05,
+  "versements": "mensuels, capitalisation mensuelle",
+  "resultats": {
+   "10 ans": [
+    49275,
+    63385
+   ],
+   "20 ans": [
+    98550,
+    166633
+   ],
+   "30 ans": [
+    147825,
+    334814
+   ]
+  }
+ },
+ "sources": [
+  "https://www.douane.gouv.fr/fiche/la-fiscalite-appliquee-aux-tabacs-manufactures",
+  "https://www.amf-france.org/sites/institutionnel/files/pdf/59277/fr/Les_actions%2C_ce_n%27est_pas_pour_moi__halte_aux_idees_recues_%21.pdf",
+  "https://www.amf-france.org/fr/espace-epargnants/savoir-bien-investir/cadrer-son-projet/les-performances-passees-ne-prejugent-pas-des-performances-futures-pourquoi-cette-mention-0",
+  "https://www.vidal.fr/maladies/psychisme/arreter-fumer-cigarette-tabac.html",
+  "https://www.sante.fr/les-bienfaits-de-larret-du-tabac"
+ ]
+}

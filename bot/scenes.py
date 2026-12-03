@@ -57,7 +57,7 @@ def timings(plans, vo, cfg=None):
             fin = ph + math.ceil((fin - ph) / pas - 1e-6) * pas
         out.append({"t0": round(t, 3), "t1": round(fin, 3), "voix": round(t + 0.35, 3)})
         if i in vo and len(vo[i]) > 4 and vo[i][4]:
-            out[-1]["sous"] = sous_titres(vo[i][4], t + 0.35, fin, p.get("mots_cles"))
+            out[-1]["sous"] = sous_titres(vo[i][4], t + 0.35, fin, p.get("mots_cles"), p.get("affichage"))
         t = fin
     return {"plans": out, "outro": round(t, 3), "duree": round(t + 2.0, 3)}
 
@@ -77,8 +77,27 @@ def _norm(w):
     return "".join(c for c in w if c.isalnum())
 
 
-def sous_titres(mots, debut, fin_plan, mots_cles=None):
-    """Sous-titres dynamiques : groupes de 1 à 3 mots, coupés à la ponctuation et aux pauses, mots-clés repérés."""
+def _affichage(mots, affichage):
+    """« treize euros cinquante » (écrit pour la voix) → « 13,50 € » à l'écran : les mots de la phrase sont fusionnés."""
+    mots = [dict(x) for x in mots]
+    toks = [_norm(x["w"]) for x in mots]
+    for phrase, disp in (affichage or {}).items():
+        pt = [_norm(t) for t in phrase.split() if _norm(t)]
+        i = 0
+        while pt and i <= len(mots) - len(pt):
+            if toks[i:i + len(pt)] == pt:
+                last = mots[i + len(pt) - 1]
+                fin = last["w"][len(last["w"].rstrip(".,;:!?…\u202F ")):]
+                mots[i:i + len(pt)] = [{"w": disp + fin, "a": mots[i]["a"], "b": last["b"]}]
+                toks[i:i + len(pt)] = [_norm(disp)]
+            i += 1
+    return mots
+
+
+def sous_titres(mots, debut, fin_plan, mots_cles=None, affichage=None):
+    """Sous-titres dynamiques : groupes de 1 à 5 mots, coupés à la ponctuation et aux pauses, mots-clés repérés.
+    affichage : {"phrase dite": "texte affiché"} pour montrer des chiffres quand la voix les dit en toutes lettres."""
+    mots = _affichage(mots, affichage)
     m = [{"w": x["w"], "a": round(debut + x["a"], 3), "b": round(debut + x["b"], 3), "kw": False} for x in mots if x["w"].strip()]
     for x in m:   # affichage : on garde ? et !, on retire . , ; : …
         x["d"] = x["w"].rstrip(".,;:…\u202F ") or x["w"]
@@ -86,6 +105,9 @@ def sous_titres(mots, debut, fin_plan, mots_cles=None):
     for k in mots_cles or []:
         kt = [_norm(x) for x in str(k).split() if _norm(x)]
         trouve = False
+        for j, tk in enumerate(toks):            # mot-clé affiché d'un bloc (« 4 928 € »)
+            if len(kt) > 1 and tk == _norm(k):
+                m[j]["kw"] = trouve = True
         for i in range(len(toks) - len(kt) + 1):
             if kt and toks[i:i + len(kt)] == kt:
                 for j in range(i, i + len(kt)):
