@@ -512,7 +512,7 @@ def build(post, cfg, vo=None):
                      + _sparks(rng, 7, 220, 330, 1.4, 0, 40) +
                      '</svg>'
                      f'<div class="lbl2" data-fade="1.5,0.5" style="position:absolute;left:-460px;width:920px;top:335px;text-align:center;font-size:52px">{esc(cfg.get("handle", ""))}</div>'
-                     f'<div class="lbl2" data-fade="1.8,0.5" style="position:absolute;left:-460px;width:920px;top:405px;text-align:center;font-size:30px;color:{BLEU_CLAIR};letter-spacing:4px">ABONNE-TOI POUR COMPRENDRE LA TECH</div>')
+                     f'<div class="lbl2" data-fade="1.8,0.5" style="position:absolute;left:-460px;width:920px;top:405px;text-align:center;font-size:30px;color:{BLEU_CLAIR};letter-spacing:4px">{esc(cfg.get("slogan_reels", "ABONNE-TOI POUR COMPRENDRE LA TECH"))}</div>')
             events += [(arrive[i] - 0.5 + 1.25 / TEMPO, "chime")]
         else:
             e = etapes[i - 1]

@@ -65,5 +65,6 @@
     "vitesse_reels": 1.1,
     "max_caracteres_reel": 800,
     "note": "Choix du 03/12 : narrateur Hugo, voix secondaire Niet. Clé dans le secret GitHub ELEVENLABS_API_KEY (jamais dans le dépôt). reels = voix off sur les Reels motion design ; vitesse_reels = débit (1.1 = 10 % plus rapide) ; max_caracteres_reel protège le quota (offre Starter : 30 000 crédits/mois). Autres voix : voix/elevenlabs_voix.json."
-  }
+  },
+  "slogan_reels": "ABONNE-TOI · BUSINESS, TECH, MOTIVATION"
 }

@@ -247,6 +247,14 @@ def build_pages(post, cfg, photo=None, credit=None):
     if cfg.get("style") == "impact":
         from . import style_impact
         bodies = [style_impact.cover(post, cfg, photo_uri, _incrustation(post))]
+        car = post.get("carrousel") or {}
+        if car.get("slides"):  # carrousel « tendance » : couverture + une slide par point + fin
+            slides = car["slides"][:6]
+            total = len(slides) + 2
+            bodies[0] = bodies[0][:bodies[0].rindex("</div>")] + style_impact.glisse() + "</div>"
+            bodies += [style_impact.slide_point(sp, k, total, cfg) for k, sp in enumerate(slides, 2)]
+            bodies.append(style_impact.slide_fin(car.get("fin"), total, cfg))
+            return bodies
         if post.get("trio"):  # 2e slide : 3 bandeaux photo légendés
             pans = []
             for p in post["trio"]:

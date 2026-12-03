@@ -68,7 +68,7 @@ def generate():
 
 def finalize(post, cfg, history):
     """Photo + rendu + description + historique. Renvoie le dossier du post."""
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    day = post.get("jour") or datetime.now(timezone.utc).strftime("%Y-%m-%d")  # "jour" : contenu préparé la veille
     slug = "".join(c for c in post.get("slug", "post").lower() if c.isalnum() or c == "_")[:30] or "post"
     out = os.path.join(ROOT, "posts", f"{day}_{slug}")
     photo = images.find_photo(post.get("photo"), out, cfg, post=post)

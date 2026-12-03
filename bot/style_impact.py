@@ -148,7 +148,9 @@ def noms_banque():
 
 def words_json(titre, keywords, auto_noms=True, corail=()):
     """Découpe le titre en mots [texte, en_bleu], ponctuation française collée au mot précédent."""
-    t = titre or ""
+    milliers = lambda x: re.sub(r"(?<=\d) (?=\d{3}\b|[€$])", NBSP, x or "")   # « 1 700 » et « 19,99 € » ne se coupent jamais
+    t = milliers(titre)
+    keywords = [milliers(k) for k in keywords]
     spans = []
     for k in keywords:
         m = re.search(re.escape(k), t, re.I)
@@ -165,7 +167,7 @@ def words_json(titre, keywords, auto_noms=True, corail=()):
         if m:
             rouges.append((m.start(), m.end()))
     words = []
-    for m in re.finditer(r"\S+", t):
+    for m in re.finditer(r"[^ \t\n]+", t):   # l'espace fine insécable reste dans le mot
         k = any(a < m.end() and m.start() < b for a, b in spans)
         if any(a < m.end() and m.start() < b for a, b in rouges):
             k = 2
@@ -239,3 +241,77 @@ def trio(panneaux, cfg, compteur=""):
     tag = (f'<div class="label" style="position:absolute;top:30px;right:40px;font-size:24px;'
            f'text-shadow:0 2px 12px rgba(0,0,0,0.7)">{esc(marque)}</div>')
     return f'<div class="slide" style="background:#000">{"".join(out)}{tag}{compteur}</div>'
+
+
+# ───────────────────────── Carrousel « tendance » (format du 03/12) ─────────────────────────
+# post["carrousel"] = {"slides": [{"titre", "mots_cles", "texte", "icone"?}, …],   # 4 à 6 slides
+#                      "fin": {"titre", "mots_cles", "texte"}}
+# Slide 1 = couverture photo habituelle (+ « Glisse → »), puis une slide noire par point, puis la fin.
+
+SIGNET = '<path d="M6 3h12v18l-6-4.5L6 21z"/>'
+
+
+def _gras(texte):
+    """**mot** → mot en blanc gras dans le texte courant (le reste reste gris)."""
+    return re.sub(r"\*\*(.+?)\*\*", r'<b style="color:#fff;font-weight:800">\1</b>', esc(texte))
+
+
+def _icone_svg(nom, taille=96):
+    from .motion import ALL_ICONS
+    raw = SIGNET if nom == "signet" else (ALL_ICONS.get(nom) or "")
+    if not raw:
+        return ""
+    return (f'<svg width="{taille}" height="{taille}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round">{raw}</svg>')
+
+
+def _cadre(cfg, k, total, contenu, fleche=True):
+    marque = esc((cfg.get("brand") or "").upper())
+    segs = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{BLEU if i == k else "rgba(255,255,255,0.18)"}"></div>'
+                   for i in range(1, total + 1))
+    suite = ('<div class="label" style="font-size:30px;margin-left:26px;color:#fff">→</div>' if fleche else "")
+    return f'''<div class="slide" style="background:{NOIR};color:#fff;overflow:hidden">
+<div style="position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 0%,#0E2A52 0%,rgba(0,0,0,0) 70%)"></div>
+<div style="position:absolute;left:60px;right:60px;top:52px;display:flex;justify-content:space-between;align-items:center">
+<div class="label" style="font-size:22px;letter-spacing:2px;opacity:0.7">{marque}</div>
+<div class="label" style="font-size:24px;opacity:0.85">{k}/{total}</div></div>
+{contenu}
+<div style="position:absolute;left:60px;right:60px;bottom:58px;display:flex;align-items:center">
+<div style="flex:1;display:flex;gap:8px">{segs}</div>{suite}</div></div>'''
+
+
+def slide_point(sp, k, total, cfg):
+    words = words_json(sp["titre"], _mots_cles(sp), auto_noms=False)
+    ico = _icone_svg(sp.get("icone", ""), 92)
+    ico = (f'<div style="width:170px;height:170px;border-radius:50%;border:5px solid {BLEU};display:flex;'
+           f'align-items:center;justify-content:center;margin:0 auto">{ico}</div>') if ico else ""
+    num = (f'<div class="impact-num" style="font-family:Anton,sans-serif;font-size:{120 if ico else 210}px;line-height:1;'
+           f'text-align:center"><span class="kw">{k - 1:02d}</span></div>')
+    contenu = f'''<div style="position:absolute;left:70px;right:70px;top:130px;bottom:150px;display:flex;flex-direction:column;
+justify-content:center;gap:44px">
+<div style="display:flex;flex-direction:column;gap:26px">{ico}{num}</div>
+<div class="impact" data-impact="{330 if ico else 400}" data-max="150" data-lines="4" data-lh="1.0" data-words="{words}"></div>
+<div style="font-family:Montserrat,sans-serif;font-weight:500;font-size:44px;line-height:1.34;color:#C9C9C9;text-align:center">{_gras(sp.get("texte", ""))}</div>
+</div>'''
+    return _cadre(cfg, k, total, contenu)
+
+
+def slide_fin(fin, total, cfg):
+    fin = fin or {}
+    titre = fin.get("titre") or "Enregistre-le pour plus tard"
+    words = words_json(titre, fin.get("mots_cles") or [titre.split()[0]], auto_noms=False)
+    contenu = f'''<div style="position:absolute;left:70px;right:70px;top:130px;bottom:150px;display:flex;flex-direction:column;
+justify-content:center;align-items:stretch;gap:46px">
+<div style="width:190px;height:190px;border-radius:50%;background:{BLEU};display:flex;align-items:center;justify-content:center;margin:0 auto">{_icone_svg("signet", 104)}</div>
+<div class="impact" data-impact="360" data-max="170" data-lines="3" data-lh="1.0" data-words="{words}"></div>
+<div style="font-family:Montserrat,sans-serif;font-weight:500;font-size:44px;line-height:1.34;color:#C9C9C9;text-align:center">{_gras(fin.get("texte", ""))}</div>
+<div style="text-align:center;margin-top:10px"><div class="label" style="font-size:40px">{esc(cfg.get("handle", ""))}</div>
+<div style="font-family:Montserrat,sans-serif;font-weight:600;font-size:28px;color:#8A8A8A;margin-top:12px;letter-spacing:1px">BUSINESS · TECH · MOTIVATION</div></div>
+</div>'''
+    return _cadre(cfg, total, total, contenu, fleche=False)
+
+
+def glisse():
+    """Pastille « Glisse → » en haut à droite de la couverture d'un carrousel."""
+    return ('<div class="label" style="position:absolute;top:44px;right:44px;font-size:26px;padding:14px 26px;'
+            'border:3px solid #fff;border-radius:40px;background:rgba(0,0,0,0.45);letter-spacing:1px">GLISSE →</div>')
