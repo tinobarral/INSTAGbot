@@ -15,8 +15,8 @@
   },
   "photo": {
     "banque": false,
-    "entite": "dictionnaire ouvert",
-    "ambiance": "pages de dictionnaire ouvert lumière douce"
+    "entite": "",
+    "ambiance": "main tenant un smartphone qui fait défiler un fil d'actualité, nuit"
   },
   "carrousel": {
     "slides": [
@@ -26,7 +26,7 @@
           "slopaganda"
         ],
         "icone": "robot",
-        "texte": "Annoncé le 1er décembre, ce mot mêle « slop » et propagande : de la **propagande bas de gamme fabriquée par IA**, diffusée surtout sur les réseaux. Son usage a bondi de 1 300 % en un an."
+        "texte": "Annoncé le 1er décembre, ce mot mêle « slop » et propagande : de la **propagande bas de gamme fabriquée par IA**, diffusée surtout sur les réseaux. Son usage a bondi de 1 300 % en un an."
       },
       {
         "titre": "Cambridge choisit « human »",
@@ -34,7 +34,7 @@
           "human"
         ],
         "icone": "oeil",
-        "texte": "Élu le 18 novembre : l'IA brouille la frontière entre les personnes et les machines. Résultat, on précise de plus en plus qu'un texte ou une image est **« fait par un humain »**."
+        "texte": "Élu le 18 novembre : l'IA brouille la frontière entre les personnes et les machines. Résultat, on précise de plus en plus qu'un texte ou une image est **« fait par un humain »**."
       },
       {
         "titre": "Collins choisit « mogging »",
@@ -78,14 +78,15 @@
     "https://dictionary.com/articles/word-of-the-year-2026",
     "https://time.com/article/2026/11/19/2026-words-of-the-year-dictionary-collins-cambridge-oxford-merriam/"
   ],
-  "caption_final": "Tu as vu passer une vidéo trop bizarre pour être vraie ? En 2026, il y a un mot pour ça. 📚\n\nCe qu'il faut savoir\n→ Oxford a élu « slopaganda » : de la propagande bas de gamme fabriquée par IA, dont l'usage a bondi de 1 300 % en un an.\n→ Cambridge a choisi « human », dans une année où l'IA brouille la frontière entre personnes et machines.\n→ Collins a retenu « mogging » : éclipser quelqu'un, souvent pour rire (+210 % d'usage).\n→ Dictionary.com a choisi « maxxing » : pousser à fond, tout optimiser.\n\nCe que ça change pour toi\nDevant une image ou une vidéo choc, le bon réflexe de 2026 : se demander qui l'a fabriquée, et pourquoi.\n\nLequel de ces mots tu utilises déjà ?\n\nSources : Oxford University Press (via UPI et AOL), Cambridge Dictionary, Collins (via AP et Irish Times), Dictionary.com, Time\n📸 Photo : inconnu / Public domain (Wikimedia Commons)\n\n#motdelannee #ia #langue #tendance #savoirparaitre",
+  "caption_final": "Tu as vu passer une vidéo trop bizarre pour être vraie ? En 2026, il y a un mot pour ça. 📚\n\nCe qu'il faut savoir\n→ Oxford a élu « slopaganda » : de la propagande bas de gamme fabriquée par IA, dont l'usage a bondi de 1 300 % en un an.\n→ Cambridge a choisi « human », dans une année où l'IA brouille la frontière entre personnes et machines.\n→ Collins a retenu « mogging » : éclipser quelqu'un, souvent pour rire (+210 % d'usage).\n→ Dictionary.com a choisi « maxxing » : pousser à fond, tout optimiser.\n\nCe que ça change pour toi\nDevant une image ou une vidéo choc, le bon réflexe de 2026 : se demander qui l'a fabriquée, et pourquoi.\n\nLequel de ces mots tu utilises déjà ?\n\nSources : Oxford University Press (via UPI et AOL), Cambridge Dictionary, Collins (via AP et Irish Times), Dictionary.com, Time\n📸 Photo : Akshar Dave🌻 / Unsplash\n\n#motdelannee #ia #langue #tendance #savoirparaitre",
   "photo_info": {
     "path": "/home/runner/work/INSTAGbot/INSTAGbot/posts/2026-12-03_mots_annee_2026/background.jpg",
-    "credit": "Photo : inconnu / Public domain (Wikimedia Commons)",
-    "page": "https://commons.wikimedia.org/wiki/File:Dictionnaire_D%C3%A9cembre_Alonnier-I-134.jpg"
+    "credit": "Photo : Akshar Dave🌻 / Unsplash",
+    "page": "https://unsplash.com/photos/person-holding-blue-light-in-dark-room-sgNc8aY6Z7E"
   },
   "photo_log": [
-    "banque : désactivée pour ce post"
+    "banque : désactivée pour ce post",
+    "wikimedia : aucun résultat"
   ],
   "slides_files": [
     "slide_1.jpg",
