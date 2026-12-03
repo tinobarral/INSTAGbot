@@ -51,5 +51,15 @@
     "date": "2026-12-02",
     "dir": "2026-12-02_bienvenue",
     "sources": []
+  },
+  {
+    "date": "2026-12-03",
+    "dir": "2026-12-03_chatgpt_dots_europe",
+    "sources": [
+      "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
+      "https://thenextweb.com/news/openai-dots-chatgpt-plus-worldwide-europe-wallet",
+      "https://www.testingcatalog.com/openai-brings-dots-to-chatgpt-plus-and-expands-in-europe/"
+    ],
+    "banque": null
   }
 ]

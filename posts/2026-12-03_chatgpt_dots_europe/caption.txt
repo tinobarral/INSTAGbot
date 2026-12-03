@@ -1,0 +1,24 @@
+🤖 ChatGPT peut maintenant travailler pour toi même quand tu fermes l'appli.
+
+Ce qu'il faut savoir
+→ OpenAI déploie depuis le 2 décembre « Dots », ses agents toujours actifs, pour tous les abonnés ChatGPT Plus, y compris en Europe, au Royaume-Uni et en Suisse.
+→ Jusqu'ici, ils étaient réservés aux offres Pro (dès 100 $ par mois) et aux entreprises.
+→ Un Dot a son propre ordinateur virtuel : il continue ses tâches entre deux conversations et retient tes préférences.
+→ Il peut se brancher à plus de 10 000 services (Gmail, Google Drive, Slack…) pour surveiller une baisse de prix, réserver une table ou préparer un e-mail.
+→ Le déploiement est progressif et réservé aux plus de 18 ans : tout le monde ne le voit pas encore.
+
+Ce que ça change pour toi
+Si tu as ChatGPT Plus, tu peux confier des tâches de fond à l'IA. Une vue « Activité » permet de suivre ce qu'elle fait et de l'arrêter. Les achats automatiques via le Wallet restent réservés aux États-Unis.
+
+Tu laisserais une IA agir en ton nom ?
+
+Source : TechCrunch / The Next Web
+📸 Photo : Akshar Dave🌻 / Unsplash
+
+#chatgpt #openai #ia #agentia #tech
+
+---
+Sources (à vérifier, ne pas publier) :
+https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus
+https://thenextweb.com/news/openai-dots-chatgpt-plus-worldwide-europe-wallet
+https://www.testingcatalog.com/openai-brings-dots-to-chatgpt-plus-and-expands-in-europe/
