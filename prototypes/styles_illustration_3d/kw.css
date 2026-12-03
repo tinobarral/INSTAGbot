@@ -1,0 +1,7 @@
+
+.impact{font-family:'Anton',sans-serif;text-transform:uppercase;color:#fff;letter-spacing:0}
+.impact .l{white-space:nowrap;display:block}
+.kw{color:transparent;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='260'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.11' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -0.95'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#7DBBFF 0%,#3D8BFF 100%);
+  background-size:900px 260px,100% 100%;-webkit-background-clip:text;background-clip:text;
+  padding-top:0.22em;margin-top:-0.22em}
+.label{font-family:'Montserrat','Archivo Black',sans-serif;font-weight:900;text-transform:uppercase;color:#fff}

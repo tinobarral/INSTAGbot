@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(/instagbot/fonts/Anton-Regular.ttf)}
+@font-face{font-family:Montserrat;src:url(/instagbot/fonts/Montserrat-Variable.ttf);font-weight:100 900}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 35%,#0F2246 0%,#060B18 55%,#000 100%)}
+#stage>.L{position:absolute;inset:0;width:1080px;height:1920px}
+#closeWrap{transform-origin:540px 1075px}
+#cap{pointer-events:none}
+#topfade{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 18%,rgba(0,0,0,0) 30%)}
+.capb{position:absolute;left:60px;right:60px;top:150px;text-align:center;font-family:Anton;line-height:1.02;color:#fff;text-transform:uppercase}
+.capb .l{white-space:nowrap}
+.capb .w{display:inline-block;transform-origin:50% 80%;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+
+.impact{font-family:'Anton',sans-serif;text-transform:uppercase;color:#fff;letter-spacing:0}
+.impact .l{white-space:nowrap;display:block}
+.kw{color:transparent;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='260'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.11' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -0.95'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#7DBBFF 0%,#3D8BFF 100%);
+  background-size:900px 260px,100% 100%;-webkit-background-clip:text;background-clip:text;
+  padding-top:0.22em;margin-top:-0.22em}
+.label{font-family:'Montserrat','Archivo Black',sans-serif;font-weight:900;text-transform:uppercase;color:#fff}
+
+#sub{position:absolute;left:0;right:0;top:360px;text-align:center;font-family:Montserrat;font-weight:700;font-size:44px;color:#fff;opacity:0}
+.chip{position:absolute;left:50%;margin-left:-390px;width:780px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;
+  font-family:Montserrat;font-weight:800;font-size:36px;color:#fff;background:rgba(61,139,255,.92);box-shadow:0 14px 40px rgba(61,139,255,.35);opacity:0}
+#chip1{top:1660px} #chip2{top:1776px;background:rgba(255,255,255,.14);box-shadow:none;border:3px solid rgba(255,255,255,.5)}
+#flash{background:radial-gradient(circle at 50% 50%,#BFDFFF 0%,#3D8BFF 60%,#0A1A3A 100%);opacity:0;mix-blend-mode:screen}
+#fade{background:#000;opacity:0}
+#vig{background:radial-gradient(130% 90% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
+</style>
+<script type="importmap">{"imports":{"three":"/three_dl/three/build/three.module.js","three/addons/":"/three_dl/three/examples/jsm/"}}</script>
+</head><body><div id="stage">
+<div id="wideL" class="L"></div><div id="closeBg" class="L" style="opacity:0"></div><canvas id="gl" class="L" width="1080" height="1920"></canvas><div id="closeWrap" class="L" style="opacity:0"></div>
+<div id="vig" class="L"></div><div id="topfade" class="L"></div><div id="flash" class="L"></div><div id="cap" class="L"></div>
+<div id="sub">Vérifie dans l'appli officielle</div>
+<div class="chip" id="chip1">✓&nbsp; Appli officielle du transporteur</div><div class="chip" id="chip2">Signale le SMS au 33700</div>
+<div id="fade" class="L"></div></div>
+<script type="module">import { init } from './main.js'; init().catch(e => { window.err = String(e && e.stack || e); });</script>
+</body></html>
