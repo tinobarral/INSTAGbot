@@ -1,0 +1,81 @@
+{
+ "slug": "mots_annee_2026",
+ "jour": "2026-12-03",
+ "format": "carrousel",
+ "pilier": "Tech",
+ "categorie": "TECH",
+ "source_media": "Oxford University Press, Cambridge Dictionary, Collins, Dictionary.com",
+ "cover": {
+  "titre": "Les mots de l'année 2026 décrivent ton fil d'actu",
+  "mot_cle": "ton fil d'actu",
+  "mots_cles": [
+   "ton fil d'actu"
+  ],
+  "sous_titre": "Glisse pour voir"
+ },
+ "photo": {
+  "banque": false,
+  "entite": "",
+  "ambiance": "main tenant un smartphone qui fait défiler un fil d'actualité, nuit"
+ },
+ "carrousel": {
+  "slides": [
+   {
+    "titre": "Oxford choisit « slopaganda »",
+    "mots_cles": [
+     "slopaganda"
+    ],
+    "icone": "robot",
+    "texte": "Annoncé le 1er décembre, ce mot mêle « slop » et propagande : de la **propagande bas de gamme fabriquée par IA**, diffusée surtout sur les réseaux. Son usage a bondi de 1 300 % en un an."
+   },
+   {
+    "titre": "Cambridge choisit « human »",
+    "mots_cles": [
+     "human"
+    ],
+    "icone": "oeil",
+    "texte": "Élu le 18 novembre : l'IA brouille la frontière entre les personnes et les machines. Résultat, on précise de plus en plus qu'un texte ou une image est **« fait par un humain »**."
+   },
+   {
+    "titre": "Collins choisit « mogging »",
+    "mots_cles": [
+     "mogging"
+    ],
+    "icone": "fusee",
+    "texte": "L'argot des générations Z et Alpha pour dire **éclipser quelqu'un**, souvent pour rire. Né dans le milieu de la musculation, son usage a grimpé de 210 % en 2026."
+   },
+   {
+    "titre": "Dictionary.com choisit « maxxing »",
+    "mots_cles": [
+     "maxxing"
+    ],
+    "icone": "graphique",
+    "texte": "Pousser une activité à fond, optimiser un bout de sa vie : sommeil, look, argent… Venu du jeu vidéo, le mot dit aussi **la pression de tout optimiser**."
+   },
+   {
+    "titre": "Ce que ces mots disent de nous",
+    "mots_cles": [
+     "de nous"
+    ],
+    "icone": "smartphone",
+    "texte": "L'IA est au cœur de deux de ces mots, les deux autres ont explosé en ligne. Le défi de l'année : **démêler le vrai du fabriqué** dans ce qui défile sous tes yeux."
+   }
+  ],
+  "fin": {
+   "titre": "Enregistre-le pour ton prochain débat",
+   "mots_cles": [
+    "Enregistre-le"
+   ],
+   "texte": "Envoie ce carrousel à la personne qui scrolle le plus autour de toi."
+  }
+ },
+ "caption": "Tu as vu passer une vidéo trop bizarre pour être vraie ? En 2026, il y a un mot pour ça. 📚\n\nCe qu'il faut savoir\n→ Oxford a élu « slopaganda » : de la propagande bas de gamme fabriquée par IA, dont l'usage a bondi de 1 300 % en un an.\n→ Cambridge a choisi « human », dans une année où l'IA brouille la frontière entre personnes et machines.\n→ Collins a retenu « mogging » : éclipser quelqu'un, souvent pour rire (+210 % d'usage).\n→ Dictionary.com a choisi « maxxing » : pousser à fond, tout optimiser.\n\nCe que ça change pour toi\nDevant une image ou une vidéo choc, le bon réflexe de 2026 : se demander qui l'a fabriquée, et pourquoi.\n\nLequel de ces mots tu utilises déjà ?\n\nSources : Oxford University Press (via UPI et AOL), Cambridge Dictionary, Collins (via AP et Irish Times), Dictionary.com, Time\n\n#motdelannee #ia #langue #tendance #savoirparaitre",
+ "sources": [
+  "https://www.upi.com/Odd_News/2026/12/01/oxford-university-press-word-of-the-year-slopaganda/9791796145538",
+  "https://www.aol.com/articles/oxford-university-press-names-word-081647000.html",
+  "https://www.cambridgeenglish.org/news/view/human-is-the-cambridge-dictionary-word-of-the-year-2026/",
+  "https://www.irishtimes.com/culture/books/2026/11/03/mogging-collins-word-of-the-year-for-2026-has-roots-in-the-manosphere/",
+  "https://dictionary.com/articles/word-of-the-year-2026",
+  "https://time.com/article/2026/11/19/2026-words-of-the-year-dictionary-collins-cambridge-oxford-merriam/"
+ ]
+}
