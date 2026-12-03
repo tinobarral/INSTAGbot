@@ -1,54 +1,54 @@
 {
- "statut": "ElevenLabs, 8 répliques, 607 caractères",
+ "statut": "ElevenLabs, 8 répliques, 741 caractères",
  "style": "illustration",
- "duree_reel": 41.016,
+ "duree_reel": 50.982,
  "lignes": [
   {
    "plan": 0,
    "debut": 0.35,
-   "duree": 4.37,
-   "texte": "Chaque matin, même rituel : un paquet à treize euros cinquante au bureau de tabac."
+   "duree": 2.09,
+   "texte": "Treize euros cinquante, comme chaque matin."
   },
   {
    "plan": 1,
-   "debut": 5.542,
-   "duree": 1.95,
-   "texte": "Et puis un jour, tu décides d'arrêter."
+   "debut": 3.428,
+   "duree": 9.2,
+   "texte": "Une semaine : quatre-vingt-quatorze euros cinquante. Un mois : plus de quatre cents euros. Un an : près de cinq mille euros, partis en fumée."
   },
   {
    "plan": 2,
-   "debut": 8.562,
-   "duree": 3.76,
-   "texte": "Cet argent, tu le gardes : quatre mille neuf cent vingt-huit euros par an."
+   "debut": 13.696,
+   "duree": 2.09,
+   "texte": "Et si tu avais arrêté en deux mille dix-huit ?"
   },
   {
    "plan": 3,
-   "debut": 13.394,
-   "duree": 2.88,
-   "texte": "Chaque mois, tu places ces quatre cent dix euros en bourse."
+   "debut": 16.716,
+   "duree": 5.71,
+   "texte": "Cet argent, placé chaque mois sur un ETF M.S.C.I. World : les grandes entreprises des pays développés."
   },
   {
    "plan": 4,
-   "debut": 17.32,
-   "duree": 3.9,
-   "texte": "Avec les intérêts composés, tes gains rapportent à leur tour des gains."
+   "debut": 23.36,
+   "duree": 8.08,
+   "texte": "Fin deux mille dix-huit, tu perds de l'argent. En deux mille vingt, le Covid fait plonger la bourse. En deux mille vingt-deux, rebelote. Mais tu continues."
   },
   {
    "plan": 5,
-   "debut": 22.152,
-   "duree": 6.27,
-   "texte": "À cinq pour cent par an, ça fait plus de soixante-trois mille euros en dix ans… et près de trois cent trente-cinq mille en trente ans."
+   "debut": 32.42,
+   "duree": 5.94,
+   "texte": "Aujourd'hui : quarante-quatre mille euros versés… et près de quatre-vingt-deux mille euros sur ton compte."
   },
   {
    "plan": 6,
-   "debut": 29.4,
-   "duree": 3.58,
-   "texte": "Attention : la bourse peut aussi baisser, rien n'est garanti."
+   "debut": 39.366,
+   "duree": 3.48,
+   "texte": "C'est le passé : la bourse peut baisser, rien n'est garanti."
   },
   {
    "plan": 7,
-   "debut": 33.93,
-   "duree": 4.55,
+   "debut": 43.896,
+   "duree": 4.41,
    "texte": "Et ta santé, elle, y gagne dès les premières heures. Toi, tu ferais quoi de cet argent ?"
   }
  ]
