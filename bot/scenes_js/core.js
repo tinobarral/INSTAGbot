@@ -1,7 +1,7 @@
 // Moteur de scènes : lit window.__S (script) et window.__TIM (minutage) et dessine l'image au temps t (setT).
 import { cl, seg, lerp, eio, eo, back, wob } from './tl.js';
 import { drawScreen, HOT } from './ui.js';
-import { PERSOS, GESTES, DECORS, ILL_DEFS, persoSVG, iconeSVG, vaisselle, tabac, ECRAN, grosPlanFond, grosPlanDevant } from './illu_lib.js';
+import { PERSOS, GESTES, DECORS, ILL_DEFS, persoSVG, iconeSVG, vaisselle, tabac, paiement, ECRAN, grosPlanFond, grosPlanDevant } from './illu_lib.js';
 
 const S = window.__S, $ = id => document.getElementById(id);
 const plans = S.plans;
@@ -125,6 +125,13 @@ function initIllu() {
     L.svg = div.querySelector("svg.main"); layers.push(L);
   });
 }
+function figurant(p, t, u) {
+  const f = p.figurant; if (!f) return "";
+  const pr = PERSOS[f.perso || "sam"], g0 = GESTES[f.geste || "repos"].debout;
+  const P = { posture: "debout", mainG: g0[0], mainD: g0[1], tete: wob(t, 0.25, 3) * 2, regard: f.regard || [-6, 2], emotion: f.emotion || "content",
+    cligne: [0.8, 2.9, 4.7].some(b => u > b && u < b + 0.11) ? 0.12 : 1, t };
+  return `<g transform="translate(${f.x ?? 860} ${f.y ?? 1180}) scale(${f.echelle ?? 0.92})">${persoSVG(pr, P)}</g>`;
+}
 function sceneSVG(p, u, k, t) {
   const d = DECORS[p._decor] || DECORS.salon, perso = PERSOS[p.perso || "alex"];
   const posture = p.posture || (d.places.assis && p._decor === "salon" ? "assis" : "debout"), base = d.places[posture] || d.places.debout;
@@ -147,6 +154,7 @@ function sceneSVG(p, u, k, t) {
   const dx = wob(t, 0.09, 1) * 6, dy = wob(t, 0.07, 2) * 5;
   let acc = "";
   if (p.accessoire === "tabac") acc = tabac(t);
+  if (p.accessoire === "paiement") acc = paiement(u, k, t, p.prix);
   if (p.accessoire === "vaisselle") { const [a, b] = p.vaisselle || [8, 8]; acc = vaisselle(lerp(a, b, eio(seg(k, 0.25, 0.9)))); }
   let bulle = "";
   if (p.bulle) {
@@ -155,7 +163,7 @@ function sceneSVG(p, u, k, t) {
       <text x="30" y="70" font-family="Montserrat" font-weight="800" font-size="40" fill="#0B1220">${p.bulle.texte}</text></g>`;
   }
   return `${ILL_DEFS}<g transform="translate(${540 + dx} ${960 - UP + dy}) scale(${s}) translate(${-fx} ${-fy})"><rect x="-600" y="1880" width="2280" height="700" fill="#070C19"/>${d.fond}
-    <g transform="translate(${base[0]} ${base[1]}) ${flip ? "" : ""}"><g transform="${p.miroir ? "scale(-1 1)" : ""}">${persoSVG(perso, P)}</g></g>${acc}${d.devant}${bulle}</g>`;
+    <g transform="translate(${base[0]} ${base[1]}) ${flip ? "" : ""}"><g transform="${p.miroir ? "scale(-1 1)" : ""}">${persoSVG(perso, P)}</g></g>${figurant(p, t, u)}${d.devant}${acc}${bulle}</g>`;
 }
 // options.synchro : chaque élément de l'icône (ex. une barre) apparaît quand la voix dit le mot indiqué
 const normMot = x => String(x || "").toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");

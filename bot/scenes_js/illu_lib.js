@@ -26,6 +26,7 @@ export const GESTES = {
   tape: { debout: [[150, -110], [230, -104]], assis: [[244, -78], [310, -72]] },
   lave: { debout: [[200, 6], [268, -4]], assis: [[200, 6], [268, -4]] },
   regarde: { debout: [[-104, -6], [104, -6]], assis: [[-46, -38], [120, -46]] },
+  paie: { debout: [[-104, -6], [300, -205]], assis: [[-46, -38], [282, -190]] },
 };
 const BOUCHE = {
   neutre: "M-18 -362 Q0 -354 20 -362", content: "M-24 -370 Q0 -340 26 -370", surpris: "M-6 -358 a 7 9 0 1 0 14 0 a 7 9 0 1 0 -14 0",
@@ -152,6 +153,40 @@ export const DECORS = {
   },
 };
 
+function etageres() {
+  let s = "";
+  [500, 680, 860].forEach((y, r) => {
+    s += `<rect x="560" y="${y + 84}" width="500" height="16" rx="4" fill="#2E5088"/>`;
+    for (let i = 0; i < 9; i++) { const x = 580 + i * 52, h = 76 - ((i + r) % 3) * 6;
+      s += `<rect x="${x}" y="${y + 84 - h}" width="42" height="${h}" rx="5" fill="#4A4130"/><rect x="${x}" y="${y + 84 - h}" width="42" height="14" rx="5" fill="#3B3426"/><rect x="${x + 6}" y="${y + 84 - h + 30}" width="30" height="20" rx="3" fill="#ECE6D8" opacity=".85"/>`; }
+  });
+  return s;
+}
+DECORS.comptoir = {
+  fond: `<rect width="1080" height="1920" fill="url(#ilWall)"/><circle cx="300" cy="700" r="460" fill="url(#ilWarm)"/>
+    <rect x="540" y="430" width="540" height="560" rx="14" fill="#14284C"/>${etageres()}
+    <g transform="translate(250 560)"><circle r="120" fill="#FF4D4D" opacity=".16"/><path d="M0 -105 L46 0 L0 105 L-46 0 Z" fill="#E0322B" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+      <text x="0" y="8" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="22" fill="#FFFFFF">TABAC</text></g>
+    <rect x="0" y="1600" width="1080" height="320" fill="#080E1D"/>`,
+  devant: `<rect x="520" y="1000" width="580" height="34" rx="8" fill="#3D63A3"/><rect x="540" y="1034" width="560" height="566" fill="#1C345E"/>
+    ${[640, 780, 920].map(x => `<rect x="${x}" y="1080" width="8" height="480" fill="#17294B"/>`).join("")}`,
+  places: { debout: [380, 1180], assis: [380, 1352] }, focus: [560, 1060],
+};
+// accessoire « paiement » : terminal de carte sur le comptoir, paquet qui glisse vers le client, « −13,50 € » qui s'envole
+export function paiement(u, k, t, prix = "13,50 €") {
+  const ok = k > 0.42, fl = ok ? Math.max(0, 1 - (k - 0.42) * 6) : 0, sl = eio(cl((k - 0.5) / 0.25));
+  const pop = cl((k - 0.42) / 0.12), up = eo(cl((k - 0.42) / 0.5));
+  return `<g transform="translate(700 948)"><rect x="-48" y="-62" width="96" height="120" rx="16" fill="#0F1524" stroke="#2E3A55" stroke-width="4"/>
+      <rect x="-38" y="-52" width="76" height="46" rx="6" fill="${ok ? "#2FA36B" : "#1D3B78"}"/>
+      <text x="0" y="-21" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="${ok ? 22 : 18}" fill="#FFFFFF">${ok ? "✓ PAYÉ" : prix}</text>
+      ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${-30 + c * 22}" y="${6 + r * 14}" width="16" height="9" rx="3" fill="#3A4766"/>`).join("")).join("")}
+      <circle r="${60 + fl * 50}" fill="#2FA36B" opacity="${0.35 * fl}"/></g>
+    <g transform="translate(${lerp(960, 600, sl)} 986) rotate(${lerp(-12, 0, sl)})" opacity="${cl((k - 0.45) * 8)}">
+      <rect x="-34" y="-58" width="68" height="62" rx="8" fill="#4A4130"/><rect x="-34" y="-58" width="68" height="16" rx="8" fill="#3B3426"/><rect x="-24" y="-30" width="48" height="24" rx="4" fill="#ECE6D8"/></g>
+    <g transform="translate(690 ${860 - up * 170})" opacity="${pop * (1 - cl((k - 0.85) * 7))}"><rect x="-120" y="-50" width="240" height="78" rx="39" fill="#FF4D4D"/>
+      <text x="0" y="8" text-anchor="middle" font-family="Anton" font-size="56" fill="#FFFFFF">−${prix}</text></g>`;
+}
+
 export const ILL_DEFS = `<defs>
   <linearGradient id="ilWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1D3A"/><stop offset="1" stop-color="#050A16"/></linearGradient>
   <linearGradient id="ilNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132A57"/><stop offset="1" stop-color="#0A1630"/></linearGradient>
@@ -259,6 +294,44 @@ export function iconeSVG(nom, u, k, o = {}) {
           <text x="${cx}" y="${base - ht - 22}" text-anchor="middle" font-family="Anton" font-size="${o.taille || 50}" fill="#FFFFFF" opacity="${cl(gr * 2 - 0.6)}">${x.texte || ""}</text>
           <text x="${cx}" y="${base + 52}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" fill="#9AB0D0" opacity="${cl(gr * 3)}">${x.label || ""}</text>`;
       });
+      return g(s);
+    }
+    case "compteur": {      // calendrier qui défile + somme dépensée qui grimpe (synchro sur la voix)
+      const et = o.etapes || [{ jour: 7 }, { jour: 30 }, { jour: 365 }], ks = (o.departs || et.map((_, i) => 0.2 + i * 0.25)).map(v => v + 0.06);
+      const pts = [[0, 1], ...et.map((e, i) => [ks[i], e.jour])];
+      let jour = pts[pts.length - 1][1];
+      for (let i = 1; i < pts.length; i++) if (k < pts[i][0]) { const [k0, j0] = pts[i - 1], [k1, j1] = pts[i]; jour = j0 + (j1 - j0) * eio(cl((k - k0) / Math.max(0.01, k1 - k0))); break; }
+      jour = Math.max(1, Math.round(jour));
+      const montant = (jour * (o.prix || 13.5)).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const flip = 1 - 0.06 * Math.abs(Math.sin(jour * 0.7 + u * 8)) * (jour < pts[pts.length - 1][1] ? 1 : 0);
+      return g(`<g transform="translate(0 -110) scale(1 ${flip})"><rect x="-190" y="-190" width="380" height="340" rx="34" fill="#F4F6FA"/>
+          <rect x="-190" y="-190" width="380" height="96" rx="34" fill="#FF4D4D"/><rect x="-190" y="-130" width="380" height="36" fill="#FF4D4D"/>
+          <text x="0" y="-122" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#FFFFFF" letter-spacing="6">JOUR</text>
+          <text x="0" y="96" text-anchor="middle" font-family="Anton" font-size="190" fill="#0B1220">${jour}</text></g>
+        <text x="0" y="200" text-anchor="middle" font-family="Anton" font-size="118" fill="#FF5A5A">−${montant} €</text>
+        <text x="0" y="262" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" fill="#9AB0D0" letter-spacing="3">PARTIS EN FUMÉE</text>`);
+    }
+    case "courbe": {        // valeur réelle du placement vs somme versée, tracée au fil de la voix
+      const val = o.valeur || [], ver = o.verse || [], n = val.length, mx = Math.max(...val, ...ver) * 1.08;
+      const X = i => -280 + 560 * i / (n - 1), Y = v => 230 - 500 * v / mx;
+      const rep = o.reperes || [], ks = o.departs || rep.map((_, i) => 0.15 + i * 0.2);
+      const pts = [[0.02, 0], ...rep.map((r, i) => [ks[i] + 0.05, r])];
+      let head = n - 1;
+      for (let i = 1; i < pts.length; i++) if (k < pts[i][0]) { const [k0, a] = pts[i - 1], [k1, b] = pts[i]; head = a + (b - a) * cl((k - k0) / Math.max(0.01, k1 - k0)); break; }
+      if (k < 0.02) head = 0;
+      const h = Math.max(1, Math.floor(head)), path = arr => arr.slice(0, h + 1).map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
+      const area = `${path(val)} L${X(h)} 230 L${X(0)} 230 Z`;
+      const fmt = v => Math.round(v).toLocaleString("fr-FR") + " €";
+      let s = `<defs><linearGradient id="crb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B}" stop-opacity=".45"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></linearGradient></defs>
+        <line x1="-290" y1="230" x2="290" y2="230" stroke="#2E3A55" stroke-width="5"/>
+        ${(o.annees || []).map(([i, lab]) => `<text x="${X(i)}" y="276" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" fill="#9AB0D0">${lab}</text>`).join("")}
+        <rect x="-280" y="-330" width="30" height="30" rx="7" fill="#C9D3E6"/><text x="-238" y="-305" font-family="Montserrat" font-weight="800" font-size="30" fill="#C9D3E6">Versé</text>
+        <rect x="-130" y="-330" width="30" height="30" rx="7" fill="${B}"/><text x="-88" y="-305" font-family="Montserrat" font-weight="800" font-size="30" fill="#7DBBFF">Valeur</text>
+        <path d="${area}" fill="url(#crb)"/><path d="${path(ver)}" fill="none" stroke="#C9D3E6" stroke-width="5" stroke-dasharray="12 10"/>
+        <path d="${path(val)}" fill="none" stroke="${B}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+      (o.notes || []).forEach(([i, lab], j) => { if (head >= i) { const a = cl((head - i) / 3), dy = 62 + (j % 2) * 52; s += `<circle cx="${X(i)}" cy="${Y(val[i])}" r="10" fill="#FF4D4D" opacity="${a}"/><line x1="${X(i)}" y1="${Y(val[i]) - 10}" x2="${X(i)}" y2="${Y(val[i]) - dy + 20}" stroke="#FF4D4D" stroke-width="3" opacity="${a}"/><g opacity="${a}" transform="translate(${X(i)} ${Y(val[i]) - dy})"><rect x="-64" y="-22" width="128" height="40" rx="20" fill="#FF4D4D"/><text y="7" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="22" fill="#FFFFFF">${lab}</text></g>`; } });
+      s += `<circle cx="${X(h)}" cy="${Y(val[h])}" r="14" fill="#FFFFFF"/><circle cx="${X(h)}" cy="${Y(val[h])}" r="26" fill="${B}" opacity=".35"/>
+        <text x="${Math.min(X(h), 170)}" y="${Y(val[h]) - 34}" text-anchor="middle" font-family="Anton" font-size="44" fill="#FFFFFF" opacity="${(o.notes || []).some(([i]) => h > i - 2 && h < i + 22) ? 0 : 1}">${fmt(val[h])}</text>`;
       return g(s);
     }
     default: return g(`<circle r="200" fill="${B}"/>`);

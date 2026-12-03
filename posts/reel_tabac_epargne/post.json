@@ -4,145 +4,432 @@
  "pilier": "Business",
  "angle": "Storytelling",
  "categorie": "BUSINESS",
- "titre": "Arrêter de fumer et placer l'argent du paquet",
- "source_media": "Douane, AMF, Tabac Info Service",
- "note": "Reel illustration demandé par l'utilisateur le 03/12 ; publication à décider avec lui.",
+ "titre": "Arrêter de fumer en 2018 et placer l'argent du paquet",
+ "source_media": "Douane, cours d'un ETF MSCI World (Yahoo Finance), AMF, Tabac Info Service",
+ "note": "Reel illustration demandé par l'utilisateur le 03/12 (accroche refaite le 03/12 au soir) ; publication à décider avec lui.",
  "scenes": {
   "style": "illustration",
   "plans": [
    {
     "type": "scene",
-    "decor": "rue",
+    "decor": "comptoir",
     "perso": "alex",
     "posture": "debout",
-    "geste": "regarde",
+    "geste": "paie",
     "emotion": "fatigue",
-    "accessoire": "tabac",
-    "texte": "Un paquet à 13,50 € chaque matin",
+    "accessoire": "paiement",
+    "prix": "13,50 €",
+    "figurant": {
+     "perso": "sam",
+     "x": 930,
+     "y": 1190,
+     "emotion": "content"
+    },
+    "texte": "13,50 €, comme chaque matin",
     "mots_cles": [
      "13,50 €"
     ],
-    "voix": "Chaque matin, même rituel : un paquet à treize euros cinquante au bureau de tabac.",
+    "voix": "Treize euros cinquante, comme chaque matin.",
     "affichage": {
-     "treize euros cinquante": "13,50 €"
+     "Treize euros cinquante": "13,50 €"
+    }
+   },
+   {
+    "type": "icone",
+    "icone": "compteur",
+    "decor": "comptoir",
+    "options": {
+     "prix": 13.5,
+     "etapes": [
+      {
+       "jour": 7
+      },
+      {
+       "jour": 30
+      },
+      {
+       "jour": 365
+      }
+     ],
+     "synchro": [
+      "94,50 €",
+      "400 €",
+      "5 000 €"
+     ]
+    },
+    "texte": "1 an : près de 5 000 € partis en fumée",
+    "mots_cles": [
+     "5 000 €"
+    ],
+    "voix": "Une semaine : quatre-vingt-quatorze euros cinquante. Un mois : plus de quatre cents euros. Un an : près de cinq mille euros, partis en fumée.",
+    "affichage": {
+     "quatre-vingt-quatorze euros cinquante": "94,50 €",
+     "quatre cents euros": "400 €",
+     "cinq mille euros": "5 000 €"
     }
    },
    {
     "type": "icone",
     "icone": "paquet_barre",
-    "decor": "rue",
-    "texte": "Un jour, tu décides d'arrêter",
+    "decor": "comptoir",
+    "texte": "Et si tu avais arrêté en 2018 ?",
     "mots_cles": [
-     "arrêter"
+     "arrêté"
     ],
-    "voix": "Et puis un jour, tu décides d'arrêter."
+    "voix": "Et si tu avais arrêté en deux mille dix-huit ?",
+    "affichage": {
+     "deux mille dix-huit": "2018"
+    }
+   },
+   {
+    "type": "telephone",
+    "perso": "alex",
+    "decor": "salon",
+    "pouce": "survol",
+    "ecran": {
+     "type": "liste",
+     "titre": "Investissement programmé",
+     "sous_titre": "Depuis janvier 2018",
+     "items": [
+      {
+       "label": "Chaque mois",
+       "valeur": "≈ 410 €"
+      },
+      {
+       "label": "Soit par jour",
+       "valeur": "13,50 €"
+      },
+      {
+       "label": "Placement",
+       "valeur": "ETF MSCI World"
+      },
+      {
+       "label": "Statut",
+       "valeur": "Actif"
+      }
+     ]
+    },
+    "texte": "Placé chaque mois sur un ETF MSCI World",
+    "mots_cles": [
+     "MSCI World"
+    ],
+    "voix": "Cet argent, placé chaque mois sur un ETF M.S.C.I. World : les grandes entreprises des pays développés.",
+    "affichage": {
+     "M.S.C.I. World": "MSCI World"
+    }
+   },
+   {
+    "type": "icone",
+    "icone": "courbe",
+    "decor": "salon",
+    "options": {
+     "valeur": [
+      418,
+      788,
+      1182,
+      1630,
+      2108,
+      2520,
+      2998,
+      3477,
+      3902,
+      4126,
+      4555,
+      4632,
+      5365,
+      5955,
+      6524,
+      7158,
+      7234,
+      7922,
+      8631,
+      8898,
+      9593,
+      9998,
+      10848,
+      11320,
+      11884,
+      11234,
+      10439,
+      11838,
+      12536,
+      13156,
+      13541,
+      14744,
+      14982,
+      15006,
+      16813,
+      17531,
+      18060,
+      18999,
+      20564,
+      21390,
+      21742,
+      23157,
+      24021,
+      25167,
+      25083,
+      26814,
+      27386,
+      28799,
+      27780,
+      27579,
+      29314,
+      28937,
+      28204,
+      26986,
+      30135,
+      29993,
+      28708,
+      30355,
+      30891,
+      29477,
+      31423,
+      31994,
+      32435,
+      32942,
+      34129,
+      35852,
+      37088,
+      37295,
+      37089,
+      36282,
+      38744,
+      40580,
+      42585,
+      44545,
+      46570,
+      46036,
+      47027,
+      49761,
+      50267,
+      50540,
+      51624,
+      52668,
+      56975,
+      57040,
+      59627,
+      58437,
+      54219,
+      52514,
+      56315,
+      57108,
+      60271,
+      60467,
+      62370,
+      65379,
+      65603,
+      66076,
+      66812,
+      67990,
+      65198,
+      70907,
+      75202,
+      76640,
+      76460,
+      78418,
+      80253,
+      81005,
+      80749,
+      81858
+     ],
+     "verse": [
+      418,
+      796,
+      1215,
+      1620,
+      2038,
+      2444,
+      2862,
+      3280,
+      3686,
+      4104,
+      4509,
+      4928,
+      5346,
+      5724,
+      6142,
+      6548,
+      6966,
+      7371,
+      7790,
+      8208,
+      8613,
+      9032,
+      9436,
+      9855,
+      10274,
+      10665,
+      11084,
+      11488,
+      11907,
+      12312,
+      12730,
+      13149,
+      13554,
+      13972,
+      14378,
+      14796,
+      15214,
+      15592,
+      16011,
+      16416,
+      16834,
+      17240,
+      17658,
+      18076,
+      18482,
+      18900,
+      19305,
+      19724,
+      20142,
+      20520,
+      20938,
+      21344,
+      21762,
+      22167,
+      22586,
+      23004,
+      23409,
+      23828,
+      24232,
+      24651,
+      25070,
+      25448,
+      25866,
+      26271,
+      26690,
+      27094,
+      27513,
+      27932,
+      28336,
+      28755,
+      29160,
+      29578,
+      29997,
+      30388,
+      30807,
+      31212,
+      31630,
+      32036,
+      32454,
+      32872,
+      33278,
+      33696,
+      34101,
+      34520,
+      34938,
+      35316,
+      35734,
+      36140,
+      36558,
+      36963,
+      37382,
+      37800,
+      38205,
+      38624,
+      39028,
+      39447,
+      39866,
+      40244,
+      40662,
+      41067,
+      41486,
+      41890,
+      42309,
+      42728,
+      43132,
+      43551,
+      43956,
+      43956
+     ],
+     "reperes": [
+      11,
+      26,
+      56,
+      107
+     ],
+     "synchro": [
+      "2018",
+      "Covid",
+      "2022",
+      "continues"
+     ],
+     "notes": [
+      [
+       11,
+       "PERTE"
+      ],
+      [
+       26,
+       "COVID"
+      ],
+      [
+       56,
+       "BAISSE"
+      ]
+     ],
+     "annees": [
+      [
+       0,
+       "2018"
+      ],
+      [
+       24,
+       "2020"
+      ],
+      [
+       48,
+       "2022"
+      ],
+      [
+       72,
+       "2024"
+      ],
+      [
+       96,
+       "2026"
+      ]
+     ]
+    },
+    "texte": "2018, Covid, 2022… et tu continues",
+    "mots_cles": [
+     "continues"
+    ],
+    "voix": "Fin deux mille dix-huit, tu perds de l'argent. En deux mille vingt, le Covid fait plonger la bourse. En deux mille vingt-deux, rebelote. Mais tu continues.",
+    "affichage": {
+     "deux mille dix-huit": "2018",
+     "deux mille vingt-deux": "2022",
+     "deux mille vingt": "2020"
+    }
    },
    {
     "type": "icone",
     "icone": "tirelire",
     "decor": "salon",
-    "texte": "4 928 € par an mis de côté",
-    "mots_cles": [
-     "4 928 €"
-    ],
-    "voix": "Cet argent, tu le gardes : quatre mille neuf cent vingt-huit euros par an.",
-    "affichage": {
-     "quatre mille neuf cent vingt-huit euros": "4 928 €"
-    }
-   },
-   {
-    "type": "scene",
-    "decor": "salon",
-    "perso": "alex",
-    "posture": "assis",
-    "geste": "telephone",
-    "emotion": "content",
-    "ecran_mini": "ok",
-    "texte": "410 € placés en bourse chaque mois",
-    "mots_cles": [
-     "410 €"
-    ],
-    "voix": "Chaque mois, tu places ces quatre cent dix euros en bourse.",
-    "affichage": {
-     "quatre cent dix euros": "410 €"
-    }
-   },
-   {
-    "type": "icone",
-    "icone": "graphique",
-    "decor": "salon",
-    "options": {
-     "valeurs": [
-      6,
-      10,
-      17,
-      30
-     ]
+    "chiffre": {
+     "valeur": "≈ 81 900 €",
+     "unite": "pour 43 956 € versés"
     },
-    "texte": "Les intérêts composés",
+    "texte": "44 000 € versés, près de 82 000 € aujourd'hui",
     "mots_cles": [
-     "intérêts composés"
+     "82 000 €"
     ],
-    "voix": "Avec les intérêts composés, tes gains rapportent à leur tour des gains."
-   },
-   {
-    "type": "icone",
-    "icone": "epargne",
-    "decor": "salon",
-    "options": {
-     "barres": [
-      {
-       "label": "10 ans",
-       "verse": 49275,
-       "total": 63385,
-       "texte": "63 400 €"
-      },
-      {
-       "label": "20 ans",
-       "verse": 98550,
-       "total": 166633,
-       "texte": "166 600 €"
-      },
-      {
-       "label": "30 ans",
-       "verse": 147825,
-       "total": 334814,
-       "texte": "334 800 €"
-      }
-     ],
-     "depart": 0.12,
-     "ecart": 0.27,
-     "taille": 46,
-     "synchro": [
-      "63 000 €",
-      null,
-      "335 000 €"
-     ]
-    },
-    "texte": "5 % par an : 63 400 € en 10 ans, 334 800 € en 30 ans",
-    "mots_cles": [
-     "5 %",
-     "63 000 €",
-     "335 000"
-    ],
-    "voix": "À cinq pour cent par an, ça fait plus de soixante-trois mille euros en dix ans… et près de trois cent trente-cinq mille en trente ans.",
+    "voix": "Aujourd'hui : quarante-quatre mille euros versés… et près de quatre-vingt-deux mille euros sur ton compte.",
     "affichage": {
-     "cinq pour cent": "5 %",
-     "soixante-trois mille euros": "63 000 €",
-     "dix ans": "10 ans",
-     "trois cent trente-cinq mille": "335 000 €",
-     "trente ans": "30 ans"
+     "quarante-quatre mille euros": "44 000 €",
+     "quatre-vingt-deux mille euros": "82 000 €"
     }
    },
    {
     "type": "icone",
     "icone": "alerte",
     "decor": "salon",
-    "texte": "Rien n'est garanti",
+    "texte": "C'est le passé : rien n'est garanti",
     "mots_cles": [
      "rien n'est garanti"
     ],
-    "voix": "Attention : la bourse peut aussi baisser, rien n'est garanti."
+    "voix": "C'est le passé : la bourse peut baisser, rien n'est garanti."
    },
    {
     "type": "scene",
@@ -159,34 +446,28 @@
    }
   ]
  },
- "caption": "Et si ton paquet de cigarettes devenait un capital ? 🚭\n\nLe calcul\n→ Un paquet à 13,50 € par jour, c'est 4 928 € par an.\n→ Mis de côté chaque mois (410 €) et placé en bourse sur des fonds diversifiés, avec une hypothèse de 5 % par an en moyenne : environ 63 400 € après 10 ans, 166 600 € après 20 ans et 334 800 € après 30 ans.\n→ Au bout de 30 ans, plus de la moitié de la somme viendrait des intérêts composés : des gains qui produisent eux-mêmes des gains.\n\nÀ savoir\n5 %, c'est une hypothèse, proche du rendement moyen observé par l'AMF sur 20 ans d'épargne régulière en actions (5,3 %). Rien n'est garanti : la bourse peut baisser et tu peux perdre une partie de ton capital. Calcul avant frais et impôts. Ce n'est pas un conseil en investissement.\n\nPour arrêter de fumer, tu peux te faire aider gratuitement : Tabac Info Service, 39 89.\n\nEt toi, tu ferais quoi de cet argent ?\n\nSources : douane.gouv.fr (prix du paquet 2026), AMF, Tabac Info Service\n\n#arreterdefumer #epargne #interetscomposes #argent #savoirparaitre",
- "caption_final": "Et si ton paquet de cigarettes devenait un capital ? 🚭\n\nLe calcul\n→ Un paquet à 13,50 € par jour, c'est 4 928 € par an.\n→ Mis de côté chaque mois (410 €) et placé en bourse sur des fonds diversifiés, avec une hypothèse de 5 % par an en moyenne : environ 63 400 € après 10 ans, 166 600 € après 20 ans et 334 800 € après 30 ans.\n→ Au bout de 30 ans, plus de la moitié de la somme viendrait des intérêts composés : des gains qui produisent eux-mêmes des gains.\n\nÀ savoir\n5 %, c'est une hypothèse, proche du rendement moyen observé par l'AMF sur 20 ans d'épargne régulière en actions (5,3 %). Rien n'est garanti : la bourse peut baisser et tu peux perdre une partie de ton capital. Calcul avant frais et impôts. Ce n'est pas un conseil en investissement.\n\nPour arrêter de fumer, tu peux te faire aider gratuitement : Tabac Info Service, 39 89.\n\nEt toi, tu ferais quoi de cet argent ?\n\nSources : douane.gouv.fr (prix du paquet 2026), AMF, Tabac Info Service\n\n#arreterdefumer #epargne #interetscomposes #argent #savoirparaitre",
+ "caption": "Et si ton paquet de cigarettes était devenu un capital ? 🚭\n\nLe calcul\n→ Un paquet à 13,50 € par jour, c'est près de 5 000 € par an.\n→ Si, depuis janvier 2018, cet argent avait été placé chaque mois sur un ETF MSCI World (les grandes entreprises des pays développés), tu aurais versé 43 956 €.\n→ Aujourd'hui, ce placement vaudrait environ 81 900 €, malgré la perte de fin 2018, le Covid en 2020 et la baisse de 2022.\n\nÀ savoir\nCalcul fait avec les cours mensuels d'un ETF MSCI World en euros, de janvier 2018 à décembre 2026, hors frais de courtage et impôts. Les performances passées ne préjugent pas des performances futures : la bourse peut baisser et tu peux perdre une partie de ton capital. Ce n'est pas un conseil en investissement.\n\nPour arrêter de fumer, tu peux te faire aider gratuitement : Tabac Info Service, 39 89.\n\nEt toi, tu ferais quoi de cet argent ?\n\nSources : douane.gouv.fr (prix du paquet 2026), cours d'un ETF MSCI World en euros (Yahoo Finance), AMF, Tabac Info Service\n\n#arreterdefumer #epargne #etf #argent #savoirparaitre",
+ "caption_final": "Et si ton paquet de cigarettes était devenu un capital ? 🚭\n\nLe calcul\n→ Un paquet à 13,50 € par jour, c'est près de 5 000 € par an.\n→ Si, depuis janvier 2018, cet argent avait été placé chaque mois sur un ETF MSCI World (les grandes entreprises des pays développés), tu aurais versé 43 956 €.\n→ Aujourd'hui, ce placement vaudrait environ 81 900 €, malgré la perte de fin 2018, le Covid en 2020 et la baisse de 2022.\n\nÀ savoir\nCalcul fait avec les cours mensuels d'un ETF MSCI World en euros, de janvier 2018 à décembre 2026, hors frais de courtage et impôts. Les performances passées ne préjugent pas des performances futures : la bourse peut baisser et tu peux perdre une partie de ton capital. Ce n'est pas un conseil en investissement.\n\nPour arrêter de fumer, tu peux te faire aider gratuitement : Tabac Info Service, 39 89.\n\nEt toi, tu ferais quoi de cet argent ?\n\nSources : douane.gouv.fr (prix du paquet 2026), cours d'un ETF MSCI World en euros (Yahoo Finance), AMF, Tabac Info Service\n\n#arreterdefumer #epargne #etf #argent #savoirparaitre",
  "calcul": {
-  "paquet": 13.5,
-  "par_an": 4927.5,
-  "par_mois": 410.62,
-  "rendement_hypothese": 0.05,
-  "versements": "mensuels, capitalisation mensuelle",
-  "resultats": {
-   "10 ans": [
-    49275,
-    63385
-   ],
-   "20 ans": [
-    98550,
-    166633
-   ],
-   "30 ans": [
-    147825,
-    334814
-   ]
-  }
+  "donnees": "cours mensuels de clôture de l'ETF Amundi MSCI World UCITS ETF EUR Acc (CW8.PA), Yahoo Finance, déc. 2017 → déc. 2026",
+  "methode": "13,50 € × nombre de jours du mois, investi en fin de mois de janv. 2018 à nov. 2026 (107 mois), valorisé au dernier cours (708,86 €)",
+  "verse": 43956,
+  "valeur": 81858,
+  "fin_2018": [
+   4928,
+   4632
+  ],
+  "mars_2020": [
+   11084,
+   10439
+  ]
  },
  "sources": [
   "https://www.douane.gouv.fr/fiche/la-fiscalite-appliquee-aux-tabacs-manufactures",
-  "https://www.amf-france.org/sites/institutionnel/files/pdf/59277/fr/Les_actions%2C_ce_n%27est_pas_pour_moi__halte_aux_idees_recues_%21.pdf",
+  "https://finance.yahoo.com/quote/CW8.PA/history/",
+  "https://www.boursorama.com/bourse/trackers/cours/performances-risques/1rTCW8/",
+  "https://www.amundietf.fr/pdfDocuments/download/0875a132-9983-45db-aef9-c04a5e6fbd8d/MonthlyFactsheet_2881176_13136_FRA_ENG_ETF_INSTITUTIONNEL_20240331.pdf",
   "https://www.amf-france.org/fr/espace-epargnants/savoir-bien-investir/cadrer-son-projet/les-performances-passees-ne-prejugent-pas-des-performances-futures-pourquoi-cette-mention-0",
-  "https://www.vidal.fr/maladies/psychisme/arreter-fumer-cigarette-tabac.html",
-  "https://www.sante.fr/les-bienfaits-de-larret-du-tabac"
+  "https://www.vidal.fr/maladies/psychisme/arreter-fumer-cigarette-tabac.html"
  ]
 }
