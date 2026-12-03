@@ -1,7 +1,7 @@
-en attente, nouvel essai toutes les 5 minutes : Instagram API : {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'APS_wAaPCPk1vOJTnaz0JeP'}
+en attente, nouvel essai toutes les 5 minutes : Instagram API : {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AOQ_LTJr6VF_N0NHS2eqmcH'}
 /INSTAGbot/bot/publish.py", line 53, in publish_reel
     js = _post(f"{base}/{ig_user_id}/media", {"media_type": "REELS", "video_url": video_url, "caption": caption,
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/INSTAGbot/INSTAGbot/bot/publish.py", line 11, in _post
     raise RuntimeError(f"Instagram API : {js.get('error', r.text)}")
-RuntimeError: Instagram API : {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'APS_wAaPCPk1vOJTnaz0JeP'}
+RuntimeError: Instagram API : {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AOQ_LTJr6VF_N0NHS2eqmcH'}
