@@ -30,6 +30,32 @@ def _cfg_eleven():
     return cfg.get("elevenlabs") or {}
 
 
+class ElevenErreur(RuntimeError):
+    def __init__(self, code, texte):
+        super().__init__(f"ElevenLabs {code} : {texte}")
+        self.code = code
+
+
+def ajouter_voix(voice_id, public_owner_id, nom):
+    """Ajoute une voix de la bibliothèque partagée au compte (nécessaire avant de l'utiliser via l'API)."""
+    import requests
+    r = requests.post(f"{ELEVEN}/voices/add/{public_owner_id}/{voice_id}", timeout=60,
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json={"new_name": nom or voice_id})
+    if r.status_code != 200:
+        raise ElevenErreur(r.status_code, r.text[:300])
+    return r.json().get("voice_id", voice_id)
+
+
+def _bibliotheque(voice_id):
+    try:
+        for v in json.loads((ROOT / "voix" / "elevenlabs_voix.json").read_text(encoding="utf-8")):
+            if v.get("voice_id") == voice_id:
+                return v
+    except Exception:
+        pass
+    return {}
+
+
 def synth_elevenlabs(text, path, voice_id, modele="eleven_multilingual_v2", vitesse=1.0, reglages=None):
     """Voix ElevenLabs (clé API lue dans l'environnement, jamais écrite dans le dépôt)."""
     import requests
@@ -40,7 +66,7 @@ def synth_elevenlabs(text, path, voice_id, modele="eleven_multilingual_v2", vite
                       headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Accept": "audio/mpeg"},
                       json=body, timeout=180)
     if r.status_code != 200:
-        raise RuntimeError(f"ElevenLabs {r.status_code} : {r.text[:300]}")
+        raise ElevenErreur(r.status_code, r.text[:300])
     mp3 = Path(path).with_suffix(".mp3")
     mp3.write_bytes(r.content)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", "44100", str(path)], check=True)
@@ -91,25 +117,42 @@ def synth(text, path, voix="pierre", vitesse=1.0):
 
 
 def main(spec):
+    """Synthèse de chaque réplique. Une réplique peut fixer sa voix ElevenLabs ("voice_id") ou passer par son rôle
+    (config.json → elevenlabs.voix). "moteur": "elevenlabs" = pas de secours Piper (essais de voix)."""
     spec = Path(spec)
     data = json.loads(spec.read_text(encoding="utf-8"))
     out = spec.with_suffix("")
     out.mkdir(parents=True, exist_ok=True)
     el = _cfg_eleven()
     roles = el.get("voix") or {}
-    eleven = bool(os.environ.get("ELEVENLABS_API_KEY")) and bool(roles) and data.get("moteur", "auto") != "piper"
-    durees, moteurs = {}, {}
+    mode = data.get("moteur", "auto")
+    cle = bool(os.environ.get("ELEVENLABS_API_KEY")) and mode != "piper"
+    durees, moteurs, erreurs = {}, {}, {}
     for ligne in data["lignes"]:
         dst = out / f'{ligne["id"]}.wav'
         role = ligne.get("role", "narrateur")
+        vid = ligne.get("voice_id") or roles.get(role)
+        reglages = {**((el.get("reglages") or {}).get(role) or {}), **(ligne.get("reglages") or {})}
         d = None
-        if eleven and roles.get(role):
+        if cle and vid:
+            args = (ligne["texte"], dst, vid, ligne.get("modele") or el.get("modele", "eleven_multilingual_v2"),
+                    ligne.get("vitesse", 1.0), reglages)
             try:
-                d = synth_elevenlabs(ligne["texte"], dst, roles[role], el.get("modele", "eleven_multilingual_v2"),
-                                     ligne.get("vitesse", 1.0), (el.get("reglages") or {}).get(role))
-                moteurs[ligne["id"]] = f"elevenlabs:{role}"
+                try:
+                    d = synth_elevenlabs(*args)
+                except ElevenErreur as e:
+                    biblio = _bibliotheque(vid)
+                    if e.code not in (400, 404) or not biblio.get("public_owner_id"):
+                        raise
+                    print(f"[voix] {ligne['id']} : voix pas encore dans le compte → ajout de « {biblio.get('nom')} »")
+                    vid = ajouter_voix(vid, biblio["public_owner_id"], biblio.get("nom"))
+                    d = synth_elevenlabs(ligne["texte"], dst, vid, *args[3:])
+                moteurs[ligne["id"]] = f"elevenlabs:{vid}"
             except Exception as e:   # on ne bloque jamais la production : Piper prend le relais
-                print(f"[voix] ElevenLabs indisponible pour {ligne['id']} ({e}) → Piper")
+                erreurs[ligne["id"]] = str(e)[:300]
+                print(f"[voix] ElevenLabs indisponible pour {ligne['id']} ({e})" + (" → Piper" if mode != "elevenlabs" else ""))
+        if d is None and mode == "elevenlabs":
+            continue
         if d is None:
             d = synth(ligne["texte"], dst, ligne.get("voix", "pierre"), ligne.get("vitesse", 1.0))
             moteurs[ligne["id"]] = f"piper:{ligne.get('voix', 'pierre')}"
@@ -117,6 +160,8 @@ def main(spec):
         print(f'[voix] {ligne["id"]} ({moteurs[ligne["id"]]}) : {d:.2f} s')
     (out / "durees.json").write_text(json.dumps(durees, indent=2), encoding="utf-8")
     (out / "moteur.json").write_text(json.dumps(moteurs, indent=2), encoding="utf-8")
+    if erreurs:
+        (out / "erreurs.json").write_text(json.dumps(erreurs, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

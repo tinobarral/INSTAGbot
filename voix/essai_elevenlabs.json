@@ -1,0 +1,82 @@
+{
+ "film": "Essai des voix ElevenLabs (choix du narrateur et du proche)",
+ "moteur": "elevenlabs",
+ "lignes": [
+  {
+   "id": "n1",
+   "role": "narrateur",
+   "voice_id": "qowfwNUBXFUici0bHFip",
+   "nom": "Philotope",
+   "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton. Sauf que ton frère... ne t'a jamais appelé.",
+   "vitesse": 1.0
+  },
+  {
+   "id": "n2",
+   "role": "narrateur",
+   "voice_id": "3BZLNrQEzQVYs6kPOW4S",
+   "nom": "Justin Doré - Documentary Narrator",
+   "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton. Sauf que ton frère... ne t'a jamais appelé.",
+   "vitesse": 1.0
+  },
+  {
+   "id": "n3",
+   "role": "narrateur",
+   "voice_id": "6DEjyaHWnTHsvXM5Byys",
+   "nom": "Hugo - Deep French Storyteller",
+   "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton. Sauf que ton frère... ne t'a jamais appelé.",
+   "vitesse": 1.0
+  },
+  {
+   "id": "n4",
+   "role": "narrateur",
+   "voice_id": "ecxPjiGTvAfpGEams6ec",
+   "nom": "Paul K — French Ad & Trailer Voice",
+   "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton. Sauf que ton frère... ne t'a jamais appelé.",
+   "vitesse": 1.0
+  },
+  {
+   "id": "n5",
+   "role": "narrateur",
+   "voice_id": "3fxbs2pB9bs8S6Z1N38A",
+   "nom": "Céline - Warm & Immersive",
+   "texte": "Tu reconnais la voix de ton frère. Tu ouvres ta banque. Ton doigt approche du bouton. Sauf que ton frère... ne t'a jamais appelé.",
+   "vitesse": 1.0
+  },
+  {
+   "id": "p1",
+   "role": "proche",
+   "voice_id": "xU6On3LjUXqeTQyn96xT",
+   "nom": "Zak - Young Frenchman",
+   "texte": "J'ai un problème. Tu peux m'envoyer de l'argent ?",
+   "vitesse": 1.0,
+   "reglages": {
+    "stability": 0.3,
+    "style": 0.5
+   }
+  },
+  {
+   "id": "p2",
+   "role": "proche",
+   "voice_id": "eSBW1907M7GAnEZqQCXV",
+   "nom": "Niet ",
+   "texte": "J'ai un problème. Tu peux m'envoyer de l'argent ?",
+   "vitesse": 1.0,
+   "reglages": {
+    "stability": 0.3,
+    "style": 0.5
+   }
+  },
+  {
+   "id": "p3",
+   "role": "proche",
+   "voice_id": "ZLI7yULK3cOkcZl6GABN",
+   "nom": "Maxime - Young and Clear",
+   "texte": "J'ai un problème. Tu peux m'envoyer de l'argent ?",
+   "vitesse": 1.0,
+   "reglages": {
+    "stability": 0.3,
+    "style": 0.5
+   }
+  }
+ ]
+}
