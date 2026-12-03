@@ -34,8 +34,9 @@
   "user_agent": "SavoirParaitreBot/1.0 (bot Instagram d'actu tech; contact: a-remplacer@exemple.fr)",
   "musique_reels": {
     "fichier": "assets/musique/inspiring_violins_2.mp3",
-    "debut": 29.04,
+    "debut": 0.0,
     "temps": 0.604,
-    "note": "Musique fournie par l'utilisateur (03/12), ajoutée à tous les Reels d'actu ; départ sur un temps fort, transitions calées sur le tempo (99 BPM)"
+    "note": "Musique fournie par l'utilisateur (03/12), ajoutée à tous les Reels d'actu, lue depuis le début ; transitions calées sur le tempo (99 BPM)",
+    "phase": 0.058
   }
 }

@@ -425,7 +425,8 @@ def build(post, cfg):
         arrive.append(t)
         t += h + (moves[i] if i < len(moves) else 0)
         if temps:
-            t = math.ceil(t / temps - 0.15) * temps
+            ph = (cfg.get("musique_reels") or {}).get("phase", 0.0)
+            t = ph + math.ceil((t - ph) / temps - 0.15) * temps
     holds = [arrive[i + 1] - moves[i] - arrive[i] for i in range(len(arrive) - 1)] + [holds[-1]]
     duree = arrive[-1] + holds[-1]
     traj = _trajectoire(pts, arrive, holds, duree, overview)
