@@ -1,0 +1,121 @@
+{
+ "slug": "retour_black_friday",
+ "jour": "2026-12-03",
+ "format": "reel",
+ "pilier": "Business",
+ "angle": "How-to",
+ "categorie": "BUSINESS",
+ "source_media": "justice.fr, ministère de l'Économie, UFC-Que Choisir",
+ "cover": {
+  "titre": "Black Friday : renvoyer ton achat en 3 réflexes",
+  "mot_cle": "renvoyer",
+  "mots_cles": [
+   "renvoyer"
+  ],
+  "sous_titre": ""
+ },
+ "photo": {
+  "banque": false,
+  "entite": "",
+  "ambiance": "colis carton ouvert sur une table"
+ },
+ "motion": {
+  "accroche": {
+   "texte": "Un achat du Black Friday que tu regrettes ?",
+   "mots_cles": [
+    "tu regrettes"
+   ],
+   "icone": "telechargement",
+   "voix": "Ton colis du Black Friday est arrivé, et tu le regrettes déjà ? Tu peux le renvoyer."
+  },
+  "etapes": [
+   {
+    "texte": "En ligne : 14 jours pour changer d'avis",
+    "mots_cles": [
+     "14 jours"
+    ],
+    "visuel": {
+     "type": "chiffre",
+     "valeur": "14",
+     "unite": "jours après la réception"
+    },
+    "voix": "Acheté en ligne ? Tu as quatorze jours pour changer d'avis, dès le lendemain de la réception. Même en promo."
+   },
+   {
+    "texte": "Utilise le bouton « Rétractation » du site",
+    "mots_cles": [
+     "Rétractation"
+    ],
+    "visuel": {
+     "type": "icone",
+     "icone": "smartphone",
+     "label": "Obligatoire depuis le 19 juin 2026"
+    },
+    "voix": "Depuis juin, les sites doivent proposer une fonction « Rétractation ». Sinon, envoie le formulaire."
+   },
+   {
+    "texte": "Renvoyer le colis sans prévenir ne suffit pas",
+    "mots_cles": [
+     "ne suffit pas"
+    ],
+    "visuel": {
+     "type": "icone",
+     "icone": "alerte",
+     "effet": "doute"
+    },
+    "voix": "Attention : renvoyer le colis sans prévenir ne suffit pas."
+   },
+   {
+    "texte": "Remboursé, frais de livraison compris",
+    "mots_cles": [
+     "frais de livraison"
+    ],
+    "visuel": {
+     "type": "etapes",
+     "items": [
+      {
+       "icone": "message",
+       "label": "Tu préviens"
+      },
+      {
+       "icone": "telechargement",
+       "label": "Tu renvoies"
+      },
+      {
+       "icone": "euro",
+       "label": "Remboursé"
+      }
+     ]
+    },
+    "voix": "Tu as ensuite quatorze jours pour le renvoyer. Le vendeur te rembourse, livraison comprise."
+   },
+   {
+    "texte": "En magasin : pas de droit de rétractation",
+    "mots_cles": [
+     "En magasin"
+    ],
+    "visuel": {
+     "type": "icone",
+     "icone": "panneau",
+     "label": "Un échange reste un geste du commerçant"
+    },
+    "voix": "En magasin, en revanche, ce droit n'existe pas."
+   }
+  ],
+  "fin": {
+   "texte": "Tu renvoies quoi cette année ?",
+   "mots_cles": [
+    "renvoies quoi"
+   ],
+   "voix": "Et toi, tu renvoies quoi ? Envoie ça à quelqu'un qui a craqué."
+  }
+ },
+ "caption": "Le colis du Black Friday est arrivé… et tu regrettes déjà ? 📦\n\nCe qu'il faut savoir\n→ Pour un achat en ligne, tu as 14 jours pour changer d'avis, dès le lendemain de la réception, même sur un produit en promo.\n→ Depuis le 19 juin 2026, les sites marchands doivent proposer une fonction « Rétractation » gratuite et facile d'accès.\n→ Renvoyer le colis sans prévenir le vendeur ne suffit pas : il faut déclarer ta rétractation.\n→ Tu as ensuite 14 jours pour renvoyer l'article. Le vendeur rembourse tout ce que tu as payé, livraison comprise ; le retour reste en principe à ta charge.\n\nAttention\nEn magasin, il n'y a pas de droit de rétractation : un échange ou un remboursement est un geste du commerçant. Certains produits sont aussi exclus (personnalisés, périssables, produits d'hygiène ouverts…).\n\nEt toi, tu renvoies quoi cette année ?\n\nSources : justice.fr, ministère de l'Économie, UFC-Que Choisir\n\n#blackfriday #consommation #droits #astuce #savoirparaitre",
+ "sources": [
+  "https://www.justice.fr/fiche/vente-distance-droit-retractation-consommateur",
+  "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-le-black-friday",
+  "https://www.quechoisir.org/actualite-achats-en-ligne-les-sites-doivent-desormais-proposer-un-bouton-de-retractation-n177246/",
+  "https://www.entreprises.cci-paris-idf.fr/actualites/e-commerce-et-droit-de-retractation-une-nouvelle-obligation-pour-les-professionnels",
+  "https://www.economiematin.fr/?p=243239"
+ ]
+}
