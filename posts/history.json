@@ -100,5 +100,30 @@
       "https://news.osu.edu/ending-prices-with-99-can-backfire-on-sellers/"
     ],
     "banque": null
+  },
+  {
+    "date": "2026-12-03",
+    "dir": "2026-12-03_mots_annee_2026",
+    "sources": [
+      "https://www.upi.com/Odd_News/2026/12/01/oxford-university-press-word-of-the-year-slopaganda/9791796145538",
+      "https://www.aol.com/articles/oxford-university-press-names-word-081647000.html",
+      "https://www.cambridgeenglish.org/news/view/human-is-the-cambridge-dictionary-word-of-the-year-2026/",
+      "https://www.irishtimes.com/culture/books/2026/11/03/mogging-collins-word-of-the-year-for-2026-has-roots-in-the-manosphere/",
+      "https://dictionary.com/articles/word-of-the-year-2026",
+      "https://time.com/article/2026/11/19/2026-words-of-the-year-dictionary-collins-cambridge-oxford-merriam/"
+    ],
+    "banque": null
+  },
+  {
+    "date": "2026-12-03",
+    "dir": "2026-12-03_retour_black_friday",
+    "sources": [
+      "https://www.justice.fr/fiche/vente-distance-droit-retractation-consommateur",
+      "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-le-black-friday",
+      "https://www.quechoisir.org/actualite-achats-en-ligne-les-sites-doivent-desormais-proposer-un-bouton-de-retractation-n177246/",
+      "https://www.entreprises.cci-paris-idf.fr/actualites/e-commerce-et-droit-de-retractation-une-nouvelle-obligation-pour-les-professionnels",
+      "https://www.economiematin.fr/?p=243239"
+    ],
+    "banque": null
   }
 ]
