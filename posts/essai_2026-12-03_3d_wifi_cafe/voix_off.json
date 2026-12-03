@@ -1,35 +1,35 @@
 {
- "statut": "ElevenLabs, 5 répliques, 382 caractères",
+ "statut": "ElevenLabs, 5 répliques, 379 caractères",
  "style": "3d",
- "duree_reel": 27.426,
+ "duree_reel": 27.728,
  "lignes": [
   {
    "plan": 0,
    "debut": 0.35,
    "duree": 3.07,
-   "texte": "Tu te connectes au Wi-Fi gratuit du café ? Attends deux secondes."
+   "texte": "Tu te connectes au Wi-Fi gratuit du café ? Attends 2 secondes."
   },
   {
    "plan": 1,
    "debut": 4.334,
-   "duree": 4.64,
+   "duree": 4.27,
    "texte": "Sur un réseau public, tout ce que tu envoies passe par une box que tu ne contrôles pas."
   },
   {
    "plan": 2,
-   "debut": 10.072,
-   "duree": 3.67,
+   "debut": 9.468,
+   "duree": 4.13,
    "texte": "Et n'importe qui peut créer un faux réseau, avec exactement le même nom."
   },
   {
    "plan": 3,
    "debut": 14.602,
-   "duree": 4.41,
+   "duree": 4.69,
    "texte": "Sur un site, vérifie qu'il y a bien le cadenas, et une adresse en https."
   },
   {
    "plan": 4,
-   "debut": 20.038,
+   "debut": 20.34,
    "duree": 4.88,
    "texte": "Et pour payer ou voir ta banque, la CNIL conseille d'éviter ces réseaux : passe en 4G."
   }
