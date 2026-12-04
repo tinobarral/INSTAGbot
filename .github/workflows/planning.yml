@@ -51,7 +51,9 @@ jobs:
             if [ -z "$attente" ]; then echo "Plus rien de programmé."; break; fi
             ecoule=$(( $(date +%s) - debut ))
             if [ $(( ecoule + attente )) -gt 20400 ]; then
-              echo "Prochaine publication dans ${attente} s : relance d'un nouveau job."
+              reste=$(( 20400 - ecoule ))
+              if [ $reste -gt 60 ]; then echo "Attente ${reste} s avant relance"; sleep $reste; fi
+              echo "Relance d'un nouveau job pour la suite."
               gh workflow run planning.yml --ref main
               break
             fi
