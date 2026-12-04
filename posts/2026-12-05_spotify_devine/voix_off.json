@@ -1,0 +1,58 @@
+{
+ "statut": "ElevenLabs, 7 répliques, 498 caractères",
+ "voix": {
+  "narrateur": "Hugo"
+ },
+ "duree_reel": 35.26,
+ "lignes": [
+  {
+   "bloc": 0,
+   "role": "narrateur",
+   "debut": 0.25,
+   "duree": 3.48,
+   "texte": "Ton récap Spotify arrive. Mais comment l'appli devine ce que tu aimes ?"
+  },
+  {
+   "bloc": 1,
+   "role": "narrateur",
+   "debut": 4.24,
+   "duree": 5.2,
+   "texte": "En deux mille quinze, il y a trop de titres, et sa page Découvertes est très peu utilisée."
+  },
+  {
+   "bloc": 2,
+   "role": "narrateur",
+   "debut": 9.98,
+   "duree": 5.06,
+   "texte": "Alors Spotify lance Discover Weekly : chaque lundi, trente titres rien que pour toi."
+  },
+  {
+   "bloc": 3,
+   "role": "narrateur",
+   "debut": 15.71,
+   "duree": 5.15,
+   "texte": "Le secret : si deux chansons reviennent dans les mêmes playlists, qui aime l'une aimera l'autre."
+  },
+  {
+   "bloc": 4,
+   "role": "narrateur",
+   "debut": 21.45,
+   "duree": 1.9,
+   "texte": "Ça s'appelle le filtrage collaboratif."
+  },
+  {
+   "bloc": 5,
+   "role": "narrateur",
+   "debut": 24.47,
+   "duree": 3.67,
+   "texte": "Résultat : un milliard sept cents millions d'écoutes en cinq mois."
+  },
+  {
+   "bloc": 6,
+   "role": "narrateur",
+   "debut": 31.26,
+   "duree": 2.6,
+   "texte": "Et toi, ta meilleure découverte Spotify, c'est quoi ?"
+  }
+ ]
+}
