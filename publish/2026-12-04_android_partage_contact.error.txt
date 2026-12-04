@@ -1,7 +1,1 @@
-en attente, nouvel essai toutes les 5 minutes : Instagram API : {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AVmVfIHo6GXgQFsyM10dwQG'}
-TAGbot/bot/publish.py", line 45, in publish_single
-    js = _post(f"{base}/{ig_user_id}/media", {"image_url": image_url, "caption": caption, "access_token": token})
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/INSTAGbot/INSTAGbot/bot/publish.py", line 11, in _post
-    raise RuntimeError(f"Instagram API : {js.get('error', r.text)}")
-RuntimeError: Instagram API : {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AVmVfIHo6GXgQFsyM10dwQG'}
+non publié : plus de 3 h de retard sur 2026-12-04T07:47:00+01:00
