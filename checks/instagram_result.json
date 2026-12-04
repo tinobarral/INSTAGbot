@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T19:13:21.375642+00:00",
+  "date": "2026-12-04T06:18:12.463537+00:00",
   "api": "https://graph.facebook.com/v21.0",
   "secret_IG_USER_ID": true,
   "secret_IG_ACCESS_TOKEN": true,
@@ -17,7 +17,7 @@
         "type": "OAuthException",
         "code": 200,
         "error_subcode": 5258005,
-        "fbtrace_id": "AK-VtMlH2jqo1aUqr_Z6vxw"
+        "fbtrace_id": "AQCSPLX8-ftYGm2qTv2djUH"
       }
     }
   ],
@@ -29,7 +29,7 @@
         "type": "OAuthException",
         "code": 200,
         "error_subcode": 5258005,
-        "fbtrace_id": "A3FKU750ChYsDZrLrs0hwNe"
+        "fbtrace_id": "AcQRtFMGUc7Jo5fvG6vfEDa"
       }
     }
   ],
@@ -41,7 +41,7 @@
         "type": "OAuthException",
         "code": 200,
         "error_subcode": 5258005,
-        "fbtrace_id": "AAkRtx4RgAA0dbT8Tt7L4K9"
+        "fbtrace_id": "AzGrefOH_0BanLF-wIZAdQb"
       }
     }
   ],
@@ -49,7 +49,7 @@
   "validite_jeton": {
     "type": null,
     "expire_le": {
-      "erreur": "{\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AB5sDC7pzChSN90yjy0ii-Y\"}}"
+      "erreur": "{\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"A8BrA6BzHRFte53-uRneStP\"}}"
     },
     "acces_donnees_expire_le": null,
     "valide": null
@@ -62,7 +62,7 @@
         "code": 200,
         "type": "OAuthException",
         "error_subcode": 5258005,
-        "fbtrace_id": "ABV12MKw70NHnDlRhld8Efe"
+        "fbtrace_id": "AU7GtMLxxl11C0Jfor9h3vG"
       }
     }
   ],
@@ -74,7 +74,7 @@
         "code": 200,
         "type": "OAuthException",
         "error_subcode": 5258005,
-        "fbtrace_id": "AsD9wFDP8BAPjugjqq_H_1i"
+        "fbtrace_id": "Ael5gHoTV5F3PiPyaATUs_Z"
       }
     }
   ]
