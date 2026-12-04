@@ -1,0 +1,25 @@
+🎧 Ton récap Spotify de l'année arrive… mais comment l'appli sait-elle ce que tu vas aimer ?
+
+Ce qu'il faut savoir
+→ En 2015, Spotify a un problème : un catalogue immense et une page « Découvertes » très peu utilisée.
+→ En juillet 2015, une petite équipe lance Discover Weekly, né d'un projet interne : chaque lundi, une playlist de 30 titres personnalisée.
+→ Le moteur, c'est le filtrage collaboratif : si deux titres reviennent souvent dans les mêmes playlists créées par les utilisateurs, celui qui aime l'un aimera probablement l'autre.
+→ Résultat : 1,7 milliard d'écoutes en 5 mois.
+
+Ce que ça change pour toi
+Tes écoutes et tes playlists nourrissent ces recommandations : plus elles te ressemblent, plus les suggestions tombent juste.
+
+Ta meilleure découverte grâce à une playlist automatique, c'est quoi ?
+
+Sources : Time, Fast Company, TechCrunch, IEEE Spectrum, MIT Technology Review
+📸 Photo : Sebastian Banasiewcz / Unsplash
+
+#spotify #musique #algorithme #tech #savoirparaitre
+
+---
+Sources (à vérifier, ne pas publier) :
+https://time.com/4131520/spotify-discover-weekly-playlists
+https://www.fastcompany.com/3054176/w_750
+https://techcrunch.com/?p=1327570
+https://spectrum.ieee.org/amp/the-little-hack-that-could-the-story-of-spotifys-discover-weekly-recommendation-engine-2650274671
+https://www.technologyreview.com/2022/07/13/1057108/i-was-there-when-ai-became-the-dj/amp/

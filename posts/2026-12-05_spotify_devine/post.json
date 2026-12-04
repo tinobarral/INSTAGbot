@@ -1,0 +1,128 @@
+{
+  "slug": "spotify_devine",
+  "jour": "2026-12-05",
+  "format": "reel",
+  "pilier": "Tech",
+  "angle": "Case study",
+  "categorie": "TECH",
+  "source_media": "Time, Fast Company, TechCrunch, IEEE Spectrum, MIT Technology Review",
+  "cover": {
+    "titre": "Comment Spotify devine ce que tu aimes",
+    "mot_cle": "devine",
+    "mots_cles": [
+      "devine"
+    ],
+    "sous_titre": ""
+  },
+  "photo": {
+    "banque": false,
+    "entite": "",
+    "ambiance": "casque audio et smartphone, musique, nuit"
+  },
+  "motion": {
+    "accroche": {
+      "texte": "Comment Spotify devine ce que tu vas aimer ?",
+      "mots_cles": [
+        "devine"
+      ],
+      "icone": "oeil",
+      "voix": "Ton récap Spotify arrive. Mais comment l'appli devine ce que tu aimes ?"
+    },
+    "etapes": [
+      {
+        "texte": "2015 : trop de titres, une page Découvertes boudée",
+        "mots_cles": [
+          "trop de titres"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "graphique",
+          "label": "Des dizaines de millions de morceaux"
+        },
+        "voix": "En deux mille quinze, il y a trop de titres, et sa page Découvertes est très peu utilisée."
+      },
+      {
+        "texte": "La décision : 30 titres rien que pour toi, chaque lundi",
+        "mots_cles": [
+          "chaque lundi"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "calendrier",
+          "label": "Discover Weekly, juillet 2015"
+        },
+        "voix": "Alors Spotify lance Discover Weekly : chaque lundi, trente titres rien que pour toi."
+      },
+      {
+        "texte": "Le secret : les playlists des autres",
+        "mots_cles": [
+          "les playlists des autres"
+        ],
+        "visuel": {
+          "type": "flux",
+          "de": {
+            "icone": "smartphone",
+            "label": "Tes écoutes"
+          },
+          "vers": {
+            "icone": "etincelles",
+            "label": "Playlists similaires"
+          }
+        },
+        "voix": "Le secret : si deux chansons reviennent dans les mêmes playlists, qui aime l'une aimera l'autre."
+      },
+      {
+        "texte": "Ça s'appelle le filtrage collaboratif",
+        "mots_cles": [
+          "filtrage collaboratif"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "puce",
+          "label": "« Ceux qui aiment ça aiment aussi… »"
+        },
+        "voix": "Ça s'appelle le filtrage collaboratif."
+      },
+      {
+        "texte": "Résultat : 1,7 milliard d'écoutes en 5 mois",
+        "mots_cles": [
+          "1,7 milliard"
+        ],
+        "visuel": {
+          "type": "chiffre",
+          "valeur": "1,7 Md",
+          "unite": "d'écoutes en 5 mois"
+        },
+        "voix": "Résultat : un milliard sept cents millions d'écoutes en cinq mois."
+      }
+    ],
+    "fin": {
+      "texte": "Ta meilleure découverte Spotify ?",
+      "mots_cles": [
+        "meilleure découverte"
+      ],
+      "voix": "Et toi, ta meilleure découverte Spotify, c'est quoi ?"
+    }
+  },
+  "caption": "🎧 Ton récap Spotify de l'année arrive… mais comment l'appli sait-elle ce que tu vas aimer ?\n\nCe qu'il faut savoir\n→ En 2015, Spotify a un problème : un catalogue immense et une page « Découvertes » très peu utilisée.\n→ En juillet 2015, une petite équipe lance Discover Weekly, né d'un projet interne : chaque lundi, une playlist de 30 titres personnalisée.\n→ Le moteur, c'est le filtrage collaboratif : si deux titres reviennent souvent dans les mêmes playlists créées par les utilisateurs, celui qui aime l'un aimera probablement l'autre.\n→ Résultat : 1,7 milliard d'écoutes en 5 mois.\n\nCe que ça change pour toi\nTes écoutes et tes playlists nourrissent ces recommandations : plus elles te ressemblent, plus les suggestions tombent juste.\n\nTa meilleure découverte grâce à une playlist automatique, c'est quoi ?\n\nSources : Time, Fast Company, TechCrunch, IEEE Spectrum, MIT Technology Review\n\n#spotify #musique #algorithme #tech #savoirparaitre",
+  "sources": [
+    "https://time.com/4131520/spotify-discover-weekly-playlists",
+    "https://www.fastcompany.com/3054176/w_750",
+    "https://techcrunch.com/?p=1327570",
+    "https://spectrum.ieee.org/amp/the-little-hack-that-could-the-story-of-spotifys-discover-weekly-recommendation-engine-2650274671",
+    "https://www.technologyreview.com/2022/07/13/1057108/i-was-there-when-ai-became-the-dj/amp/"
+  ],
+  "caption_final": "🎧 Ton récap Spotify de l'année arrive… mais comment l'appli sait-elle ce que tu vas aimer ?\n\nCe qu'il faut savoir\n→ En 2015, Spotify a un problème : un catalogue immense et une page « Découvertes » très peu utilisée.\n→ En juillet 2015, une petite équipe lance Discover Weekly, né d'un projet interne : chaque lundi, une playlist de 30 titres personnalisée.\n→ Le moteur, c'est le filtrage collaboratif : si deux titres reviennent souvent dans les mêmes playlists créées par les utilisateurs, celui qui aime l'un aimera probablement l'autre.\n→ Résultat : 1,7 milliard d'écoutes en 5 mois.\n\nCe que ça change pour toi\nTes écoutes et tes playlists nourrissent ces recommandations : plus elles te ressemblent, plus les suggestions tombent juste.\n\nTa meilleure découverte grâce à une playlist automatique, c'est quoi ?\n\nSources : Time, Fast Company, TechCrunch, IEEE Spectrum, MIT Technology Review\n📸 Photo : Sebastian Banasiewcz / Unsplash\n\n#spotify #musique #algorithme #tech #savoirparaitre",
+  "photo_info": {
+    "path": "/home/runner/work/INSTAGbot/INSTAGbot/posts/2026-12-05_spotify_devine/background.jpg",
+    "credit": "Photo : Sebastian Banasiewcz / Unsplash",
+    "page": "https://unsplash.com/photos/black-and-white-photo-of-headphones-oXXc-s5nNy8"
+  },
+  "photo_log": [
+    "banque : désactivée pour ce post",
+    "wikimedia : aucun résultat"
+  ],
+  "slides_files": [
+    "slide_1.jpg"
+  ]
+}

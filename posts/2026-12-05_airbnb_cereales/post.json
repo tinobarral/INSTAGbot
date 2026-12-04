@@ -1,0 +1,127 @@
+{
+  "slug": "airbnb_cereales",
+  "jour": "2026-12-05",
+  "format": "reel",
+  "pilier": "Motivation",
+  "angle": "Storytelling",
+  "categorie": "MOTIVATION",
+  "source_media": "Fortune, CNBC, TechCrunch, Business Insider, Polsky Center (université de Chicago)",
+  "cover": {
+    "titre": "Airbnb : sauvée par des boîtes de céréales",
+    "mot_cle": "céréales",
+    "mots_cles": [
+      "céréales"
+    ],
+    "sous_titre": ""
+  },
+  "photo": {
+    "banque": false,
+    "entite": "",
+    "ambiance": "boîte de céréales sur une table de cuisine, lumière du matin"
+  },
+  "motion": {
+    "voix_off": false,
+    "accroche": {
+      "texte": "Endettés, ils ont vendu des céréales pour tenir",
+      "mots_cles": [
+        "des céréales"
+      ],
+      "icone": "alerte"
+    },
+    "etapes": [
+      {
+        "texte": "2008 : leur idée, louer un matelas chez soi",
+        "mots_cles": [
+          "un matelas"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "etincelles",
+          "label": "« Air Bed & Breakfast »"
+        }
+      },
+      {
+        "texte": "Les investisseurs n'y croient pas",
+        "mots_cles": [
+          "n'y croient pas"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "alerte",
+          "effet": "doute",
+          "label": "« Dormir chez des inconnus ? »"
+        }
+      },
+      {
+        "texte": "Ils s'endettent avec un classeur de cartes de crédit",
+        "mots_cles": [
+          "cartes de crédit"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "cadenas",
+          "label": "Des dizaines de milliers de dollars de dettes"
+        }
+      },
+      {
+        "texte": "L'idée folle : des céréales aux couleurs de la présidentielle",
+        "mots_cles": [
+          "des céréales"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "etincelles",
+          "label": "Boîtes collées à la main, 2008"
+        }
+      },
+      {
+        "texte": "40 $ la boîte : environ 30 000 $ récoltés",
+        "mots_cles": [
+          "30 000 $"
+        ],
+        "visuel": {
+          "type": "chiffre",
+          "valeur": "30 000 $",
+          "unite": "grâce aux céréales"
+        }
+      },
+      {
+        "texte": "Ce culot convainc Y Combinator. La suite, tu la connais",
+        "mots_cles": [
+          "Y Combinator"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "fusee",
+          "label": "20 000 $ en 2008 · en bourse depuis 2020"
+        }
+      }
+    ],
+    "fin": {
+      "texte": "Et toi, ton plan B quand ça coince ?",
+      "mots_cles": [
+        "ton plan B"
+      ]
+    }
+  },
+  "caption": "🥣 Fin de mois difficile ? Les fondateurs d'Airbnb ont connu pire.\n\nCe qu'il faut savoir\n→ En 2008, Brian Chesky, Joe Gebbia et Nathan Blecharczyk lancent « Air Bed & Breakfast » : louer un matelas chez soi. Les investisseurs n'y croient pas.\n→ Pour tenir, ils s'endettent avec un classeur rempli de cartes de crédit.\n→ Pendant la présidentielle américaine, ils assemblent à la main des boîtes de céréales aux couleurs des deux candidats et les vendent 40 $ pièce : environ 30 000 $ récoltés.\n→ Ce culot convainc l'accélérateur Y Combinator, qui leur apporte 20 000 $. Airbnb est entrée en bourse en 2020.\n\nCe que ça change pour toi\nQuand rien ne passe, une idée bancale mais concrète vaut parfois mieux qu'un plan parfait qui attend.\n\nEt toi, c'est quoi ton plan B quand ça coince ?\n\nSources : Fortune, CNBC, TechCrunch, Business Insider, Polsky Center (université de Chicago)\n\n#airbnb #entrepreneur #motivation #startup #savoirparaitre",
+  "sources": [
+    "https://fortune.com/2023/04/19/airbnb-ceo-cereal-box-investors-changed-everything-billion-dollar-company/",
+    "https://www.cnbc.com/2023/04/18/airbnb-ceo-says-he-wooed-first-investors-with-boxes-of-cereal.html",
+    "https://techcrunch.com/2015/08/19/airbnb-and-the-humble-hustle",
+    "https://businessinsider.in/tech/How-A-Box-Of-Cereal-And-Acting-Like-A-Cockroach-Helped-Airbnb-Become-A-Billion-Dollar-Business/articleshow/21270791.cms",
+    "https://polsky.uchicago.edu/2021/05/24/fireside-chat-polsky-airbnb-cofounder-nathan-blecharczyk/"
+  ],
+  "caption_final": "🥣 Fin de mois difficile ? Les fondateurs d'Airbnb ont connu pire.\n\nCe qu'il faut savoir\n→ En 2008, Brian Chesky, Joe Gebbia et Nathan Blecharczyk lancent « Air Bed & Breakfast » : louer un matelas chez soi. Les investisseurs n'y croient pas.\n→ Pour tenir, ils s'endettent avec un classeur rempli de cartes de crédit.\n→ Pendant la présidentielle américaine, ils assemblent à la main des boîtes de céréales aux couleurs des deux candidats et les vendent 40 $ pièce : environ 30 000 $ récoltés.\n→ Ce culot convainc l'accélérateur Y Combinator, qui leur apporte 20 000 $. Airbnb est entrée en bourse en 2020.\n\nCe que ça change pour toi\nQuand rien ne passe, une idée bancale mais concrète vaut parfois mieux qu'un plan parfait qui attend.\n\nEt toi, c'est quoi ton plan B quand ça coince ?\n\nSources : Fortune, CNBC, TechCrunch, Business Insider, Polsky Center (université de Chicago)\n\n#airbnb #entrepreneur #motivation #startup #savoirparaitre",
+  "photo_info": null,
+  "photo_log": [
+    "banque : désactivée pour ce post",
+    "wikimedia : aucun résultat",
+    "unsplash : aucun résultat",
+    "pexels : secret PEXELS_API_KEY absent",
+    "pexels : aucun résultat"
+  ],
+  "slides_files": [
+    "slide_1.jpg"
+  ]
+}

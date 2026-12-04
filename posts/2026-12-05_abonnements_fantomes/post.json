@@ -1,0 +1,101 @@
+{
+  "slug": "abonnements_fantomes",
+  "jour": "2026-12-05",
+  "format": "carrousel",
+  "pilier": "Business",
+  "categorie": "BUSINESS",
+  "source_media": "Spliiit, Ipsos/Sharesub, BearingPoint, service-public.fr",
+  "cover": {
+    "titre": "Ces abonnements que tu paies sans le savoir",
+    "mot_cle": "sans le savoir",
+    "mots_cles": [
+      "sans le savoir"
+    ],
+    "sous_titre": "Glisse pour voir"
+  },
+  "photo": {
+    "banque": false,
+    "entite": "",
+    "ambiance": "relevé de compte bancaire papier, calculatrice, stylo, bureau"
+  },
+  "carrousel": {
+    "slides": [
+      {
+        "titre": "1 Français sur 3 paie un abonnement oublié",
+        "mots_cles": [
+          "1 Français sur 3"
+        ],
+        "icone": "euro",
+        "texte": "Selon une étude Spliiit, environ **15 % des abonnements payés ne sont pas utilisés**. Les 18-24 ans sont les plus touchés : 45 % ont déjà payé pour un service oublié."
+      },
+      {
+        "titre": "44 % ont déjà oublié de résilier",
+        "mots_cles": [
+          "44 %"
+        ],
+        "icone": "horloge",
+        "texte": "D'après Ipsos pour Sharesub (janvier 2026), 44 % des sondés ont déjà **payé pour rien faute d'avoir résilié**. Le renouvellement automatique fait le reste."
+      },
+      {
+        "titre": "41 € par mois en abonnements en ligne",
+        "mots_cles": [
+          "41 €"
+        ],
+        "icone": "graphique",
+        "texte": "C'est la dépense moyenne des foyers en 2026 selon BearingPoint : **8 € de moins qu'en 2025**, une première baisse après quatre ans de hausse."
+      },
+      {
+        "titre": "Fouille ton relevé bancaire",
+        "mots_cles": [
+          "relevé bancaire"
+        ],
+        "icone": "oeil",
+        "texte": "Repère chaque prélèvement qui revient sur 2 ou 3 mois : streaming, applis, cloud, salle de sport… **Note ce que tu n'as pas utilisé ce mois-ci.**"
+      },
+      {
+        "titre": "Résilie en 3 clics",
+        "mots_cles": [
+          "3 clics"
+        ],
+        "icone": "smartphone",
+        "texte": "Depuis 2023, un service qu'on peut souscrire en ligne doit pouvoir **se résilier en ligne, gratuitement**, via un bouton facile à trouver."
+      }
+    ],
+    "fin": {
+      "titre": "Enregistre-le avant ton prochain relevé",
+      "mots_cles": [
+        "Enregistre-le"
+      ],
+      "texte": "Et envoie-le à quelqu'un qui paie **trois plateformes** pour n'en regarder qu'une."
+    }
+  },
+  "caption": "💸 Ton relevé bancaire de fin de mois cache peut-être des abonnements fantômes.\n\nCe qu'il faut savoir\n→ Environ 15 % des abonnements payés ne sont pas utilisés, et 1 Français sur 3 a déjà payé pour un service oublié (Spliiit).\n→ 44 % des sondés ont déjà oublié de résilier un abonnement (Ipsos pour Sharesub, janvier 2026).\n→ Les foyers dépensent en moyenne 41 € par mois en abonnements en ligne en 2026, 8 € de moins qu'en 2025 (BearingPoint).\n→ Depuis 2023, un service qu'on peut souscrire en ligne doit pouvoir se résilier en ligne en quelques clics.\n\nCe que ça change pour toi\nPrends 10 minutes : liste tes prélèvements des 3 derniers mois et coupe ce qui ne sert plus.\n\nCombien d'abonnements tu paies en ce moment ?\n\nSources : Spliiit (via CB News et Économie Matin), Ipsos pour Sharesub, BearingPoint (via Tout sur mes finances), service-public.fr, INC\n\n#abonnements #budget #argent #astuce #savoirparaitre",
+  "sources": [
+    "https://www.cbnews.fr/etudes/spliiit-les-plateformes-numeriques-face-aux-abonnements-fantomes",
+    "https://www.economiematin.fr/?p=205749",
+    "https://www.economiematin.fr/abonnements-depenses-budget-francais",
+    "https://www.toutsurmesfinances.com/actualites/?p=821",
+    "https://www.journaldugeek.com/2026/06/15/netflix-canal-et-spotify-les-francais-reduisent-drastiquement-leur-budget/",
+    "https://www.service-public.gouv.fr/particuliers/actualites/A16599?lang=fr",
+    "https://www.inc-conso.fr/content/vous-pouvez-resilier-votre-contrat-dabonnement-en-quelques-clics"
+  ],
+  "caption_final": "💸 Ton relevé bancaire de fin de mois cache peut-être des abonnements fantômes.\n\nCe qu'il faut savoir\n→ Environ 15 % des abonnements payés ne sont pas utilisés, et 1 Français sur 3 a déjà payé pour un service oublié (Spliiit).\n→ 44 % des sondés ont déjà oublié de résilier un abonnement (Ipsos pour Sharesub, janvier 2026).\n→ Les foyers dépensent en moyenne 41 € par mois en abonnements en ligne en 2026, 8 € de moins qu'en 2025 (BearingPoint).\n→ Depuis 2023, un service qu'on peut souscrire en ligne doit pouvoir se résilier en ligne en quelques clics.\n\nCe que ça change pour toi\nPrends 10 minutes : liste tes prélèvements des 3 derniers mois et coupe ce qui ne sert plus.\n\nCombien d'abonnements tu paies en ce moment ?\n\nSources : Spliiit (via CB News et Économie Matin), Ipsos pour Sharesub, BearingPoint (via Tout sur mes finances), service-public.fr, INC\n📸 Photo : Behnam Norouzi / Unsplash\n\n#abonnements #budget #argent #astuce #savoirparaitre",
+  "photo_info": {
+    "path": "/home/runner/work/INSTAGbot/INSTAGbot/posts/2026-12-05_abonnements_fantomes/background.jpg",
+    "credit": "Photo : Behnam Norouzi / Unsplash",
+    "page": "https://unsplash.com/photos/a-calculator-on-a-table-wBKWM-DLhzg"
+  },
+  "photo_log": [
+    "banque : désactivée pour ce post",
+    "wikimedia : aucun résultat"
+  ],
+  "slides_files": [
+    "slide_1.jpg",
+    "slide_2.jpg",
+    "slide_3.jpg",
+    "slide_4.jpg",
+    "slide_5.jpg",
+    "slide_6.jpg",
+    "slide_7.jpg"
+  ]
+}
