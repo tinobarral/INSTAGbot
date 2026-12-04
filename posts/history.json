@@ -150,5 +150,16 @@
       "https://www.economiematin.fr/?p=243239"
     ],
     "banque": null
+  },
+  {
+    "date": "2026-12-04",
+    "dir": "2026-12-04_android_partage_contact",
+    "sources": [
+      "https://www.clubic.com/actualite-642244-android-les-nouveautes-du-pixel-drop-de-decembre-2026-devoilees.html",
+      "https://www.techrepublic.com/article/news-android-december-update-2026-features-supported-phones/",
+      "https://www.netcost-security.fr/mobilite/277844/7-nouveautes-pour-les-smartphones-android-en-decembre/",
+      "https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/"
+    ],
+    "banque": "sundar-pichai/2.jpg"
   }
 ]
