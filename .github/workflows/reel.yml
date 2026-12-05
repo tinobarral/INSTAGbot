@@ -43,6 +43,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           THREE_DIR: /tmp/three/node_modules/three
         run: |
+          set -o pipefail
           for f in reels/*.txt; do
             case "$f" in *.error.txt) continue;; esac
             d=$(basename "$f" .txt)
@@ -52,7 +53,7 @@ jobs:
               *.voix) mode="voix"; d0="${d%.voix}";;
               *) d0="$d";;
             esac
-            if python -m bot.main reel "posts/$d0" $mode > "/tmp/$d.log" 2>&1; then
+            if timeout 50m python -m bot.main reel "posts/$d0" $mode 2>&1 | tee "/tmp/$d.log"; then
               git rm -q "$f"; rm -f "reels/$d.error.txt"
             else
               tail -25 "/tmp/$d.log" > "reels/$d.error.txt"; git rm -q "$f"

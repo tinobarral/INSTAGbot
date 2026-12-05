@@ -183,11 +183,13 @@ def make_scene_reel(post, out_path, cfg, frames=None):
             nproc = 1 if frames or len(jobs) < 400 else max(1, min(4, (os.cpu_count() or 2)))
             if nproc == 1:
                 _render_frames(url, jobs)
-            else:   # plusieurs navigateurs en parallèle : chacun dessine une tranche de la vidéo
+            else:   # plusieurs navigateurs en parallèle (processus « spawn » : pas de blocage dû à fork + threads)
                 import multiprocessing as mp
+                from concurrent.futures import ProcessPoolExecutor
                 parts = [jobs[j::nproc] for j in range(nproc)]
-                with mp.get_context("fork").Pool(nproc) as pool:
-                    pool.starmap(_render_frames, [(url, part) for part in parts])
+                print(f"[scenes] {len(jobs)} images à {fps} i/s, {nproc} navigateurs", flush=True)
+                with ProcessPoolExecutor(nproc, mp_context=mp.get_context("spawn")) as ex:
+                    list(ex.map(_render_frames, [url] * nproc, parts))
         finally:
             srv.shutdown()
         if frames:
@@ -234,9 +236,11 @@ def _render_frames(url, jobs):
         err = pg.evaluate("window.err || ''")
         if err:
             raise RuntimeError(f"page des scènes : {err[:400]}")
-        for i, t, name in jobs:
+        for n, (i, t, name) in enumerate(jobs):
             pg.evaluate(f"setT({t})")
             pg.screenshot(path=name, type="jpeg", quality=92, clip={"x": 0, "y": 0, "width": 1080, "height": 1920})
+            if n and n % 250 == 0:
+                print(f"[scenes] {os.getpid()} : {n}/{len(jobs)} images", flush=True)
         b.close()
 
 
