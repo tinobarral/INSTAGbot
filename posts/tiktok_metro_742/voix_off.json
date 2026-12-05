@@ -1,4 +1,73 @@
 {
  "statut": "ElevenLabs, 11 répliques, 794 caractères",
- "voix_seule": true
+ "style": "illustration",
+ "duree_reel": 57.324,
+ "lignes": [
+  {
+   "plan": 0,
+   "debut": 0.35,
+   "duree": 5.39,
+   "texte": "Pendant six ans, Thomas a pris le même métro, à la même heure. Aujourd'hui, sa pub est affichée dans ce métro."
+  },
+  {
+   "plan": 1,
+   "debut": 6.75,
+   "duree": 2.69,
+   "texte": "Métro, boulot, dodo. Le même jour, en boucle."
+  },
+  {
+   "plan": 2,
+   "debut": 10.374,
+   "duree": 4.18,
+   "texte": "Un soir, une question l'empêche de dormir : et si je construisais quelque chose à moi ?"
+  },
+  {
+   "plan": 3,
+   "debut": 15.508,
+   "duree": 3.2,
+   "texte": "Une sauce ? Sérieux ? T'as un CDI, reste tranquille."
+  },
+  {
+   "plan": 4,
+   "debut": 19.736,
+   "duree": 1.21,
+   "texte": "Au bureau, on rigole."
+  },
+  {
+   "plan": 5,
+   "debut": 22.152,
+   "duree": 5.62,
+   "texte": "Le soir, il cuisine. Le week-end, il vend sur les marchés. Premier dimanche : trois pots."
+  },
+  {
+   "plan": 6,
+   "debut": 28.796,
+   "duree": 4.83,
+   "texte": "Ceux qui te disent de rester à ta place, c'est souvent qu'ils n'oseraient jamais quitter la leur."
+  },
+  {
+   "plan": 7,
+   "debut": 34.534,
+   "duree": 3.62,
+   "texte": "Un an plus tard, il démissionne. Il a peur. Il le fait quand même."
+  },
+  {
+   "plan": 8,
+   "debut": 39.064,
+   "duree": 4.88,
+   "texte": "Les épiceries suivent. Puis un supermarché. Au bureau, plus personne ne rigole."
+  },
+  {
+   "plan": 9,
+   "debut": 44.802,
+   "duree": 2.6,
+   "texte": "Eh… c'est ta sauce sur l'affiche ? Respect."
+  },
+  {
+   "plan": 10,
+   "debut": 48.426,
+   "duree": 6.41,
+   "texte": "La matrice, ce n'est pas ton travail. C'est de ne jamais essayer. Et toi, c'est quoi ton projet du soir ?"
+  }
+ ]
 }
