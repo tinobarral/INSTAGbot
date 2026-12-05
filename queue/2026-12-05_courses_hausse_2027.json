@@ -1,0 +1,29 @@
+{
+ "slug": "courses_hausse_2027",
+ "jour": "2026-12-05",
+ "format": "post",
+ "pilier": "Business",
+ "categorie": "BUSINESS",
+ "source_media": "ICI (Radio France) / CNews",
+ "cover": {
+  "titre": "Courses : les prix pourraient grimper de 4 % en 2027",
+  "mot_cle": "4 %",
+  "mots_cles": [
+   "4 %"
+  ],
+  "sous_titre": "Tous les détails en description"
+ },
+ "photo": {
+  "banque": false,
+  "entite": "chariot de supermarché",
+  "ambiance": "chariot de courses dans un rayon de supermarché"
+ },
+ "caption": "🛒 Ton ticket de caisse a déjà pris du poids ? Il pourrait encore grossir début 2027.\n\nCe qu'il faut savoir\n→ Depuis le 1er décembre, industriels et supermarchés négocient le prix des produits de grandes marques pour l'an prochain. Les discussions durent jusqu'au 1er mars.\n→ Le ministre du Commerce, Serge Papin, juge l'inflation alimentaire « inévitable » et évoque une hausse d'environ 4 % début 2027.\n→ Ce chiffre avait d'abord été avancé par Michel-Édouard Leclerc, côté grande distribution.\n→ Les marques de distributeur ne passent pas par ces négociations.\n\nCe que ça change pour toi\nLes hausses négociées concernent les grandes marques : comparer avec les marques de distributeur peut limiter la note.\n\nTu as déjà basculé sur les marques de distributeur ?\n\nSource : ICI (Radio France), CNews, News de Conso\n\n#courses #prix #supermarche #consommation #budget",
+ "sources": [
+  "https://ici.fr/infos/economie-social/prix-de-l-alimentaire-les-negociations-commerciales-s-ouvrent-quelles-consequences-dans-les-supermarches-en-2027-2683163",
+  "https://www.ici.fr/infos/economie-social/les-prix-des-produits-alimentaires-vont-augmenter-avertit-le-ministre-du-commerce-serge-papin-4738354",
+  "https://www.cnews.fr/france/2026-12-04/conserves-volaille-bouteilles-deau-smartphones-ces-produits-qui-pourraient-couter",
+  "https://newsdeconso.fr/2026/12/04/negociations-commerciales-une-hausse-de-4-attendue-en-2027-voici-les-produits-qui-pourraient-couter-plus-cher/",
+  "https://www.actualitefrance.com/actualites/hausse-prix-alimentaires-2027/"
+ ]
+}
