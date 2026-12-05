@@ -185,7 +185,7 @@ function updateIllu(t) {
     const { t0, t1 } = TIM.plans[L.i], u = t - t0, k = cl(u / (t1 - t0)), p = L.p; p._i = L.i;
     const vis = t >= t0 - 0.02 && t <= t1 + 0.35;
     L.div.style.display = vis ? "block" : "none"; if (!vis) return;
-    const fin = eio(cl(u / 0.32)), fout = 1 - eio(cl((t - t1) / 0.32));
+    const fin = L.i === 0 ? 1 : eio(cl(u / 0.32)), fout = 1 - eio(cl((t - t1) / 0.32));   // le premier plan est visible dès la première image (accroche)
     L.div.style.opacity = Math.min(fin, fout);
     L.div.style.transform = `scale(${lerp(1.06, 1, eo(cl(u / 0.5))) * lerp(1, 0.97, 1 - fout)})`;
     if (p.type === "icone") {

@@ -373,8 +373,8 @@ export function iconeSVG(nom, u, k, o = {}) {
         <rect x="-250" y="180" width="500" height="30" rx="8" fill="#F4F6FA"/><rect x="-280" y="210" width="560" height="30" rx="8" fill="#C9D3E6"/>
         <g transform="translate(0 -70) scale(${p})"><text y="22" text-anchor="middle" font-family="Anton" font-size="78" fill="#0B1220">%</text></g>
         <g transform="translate(200 -170)" opacity="${cl(fl * 3)}"><path d="M0 ${-260 * fl} L-56 ${-260 * fl + 70} H-22 V40 H22 V${-260 * fl + 70} H56 Z" fill="#FF4D4D"/></g>
-        <g transform="translate(${-200 - 260 * ej} ${-200 + 520 * ej * ej}) rotate(${-200 * ej})" opacity="${1 - cl((ej - 0.7) * 3.3)}">${btcSVG(62)}</g>
-        <g opacity="${cl((k - ks[0]) * 6)}"><rect x="-120" y="270" width="240" height="56" rx="28" fill="#FF4D4D"/><text y="309" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="#fff">${o.label || "TAUX ↑"}</text></g>`);
+        <g transform="translate(${-210 - 260 * ej} ${-150 + 520 * ej * ej}) rotate(${-200 * ej})" opacity="${1 - cl((ej - 0.7) * 3.3)}">${btcSVG(62)}</g>
+        <g opacity="${cl((k - ks[0]) * 6)}"><rect x="-150" y="-330" width="240" height="56" rx="28" fill="#FF4D4D"/><text x="-30" y="-291" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="#fff">${o.label || "TAUX ↑"}</text></g>`);
     }
     case "fuite": {         // coffre ouvert, billets qui s'échappent, compteur des sorties ; departs = [compteur, tampon]
       const ks = o.departs || [0.2, 0.7], c = eo(cl((k - ks[0]) / 0.3)), tp = back(cl((k - ks[1]) / 0.14)), v = (o.valeur || 6.2) * c;
@@ -389,8 +389,8 @@ export function iconeSVG(nom, u, k, o = {}) {
         <path d="M-260 -280 L-372 -236 V30 L-260 70 Z" fill="#7A8FB0" stroke="#9AB0D0" stroke-width="8" stroke-linejoin="round"/>
         <g transform="translate(-316 -104) scale(0.8 1)"><circle r="44" fill="none" stroke="#E6ECF5" stroke-width="9"/>${roue}<circle r="12" fill="#E6ECF5"/></g>
         ${billets}
-        <text x="0" y="200" text-anchor="middle" font-family="Anton" font-size="120" fill="#FF5A5A">−${v.toFixed(1).replace(".", ",")} Md$</text>
-        <text x="0" y="262" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#9AB0D0" letter-spacing="2">${o.label || "SORTIS DES ETF BITCOIN · NOVEMBRE"}</text>
+        <g opacity="${cl((k - ks[0] + 0.04) * 12)}"><text x="0" y="200" text-anchor="middle" font-family="Anton" font-size="120" fill="#FF5A5A">−${v.toFixed(1).replace(".", ",")} Md$</text>
+        <text x="0" y="262" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#9AB0D0" letter-spacing="2">${o.label || "SORTIS DES ETF BITCOIN · NOVEMBRE"}</text></g>
         <g transform="translate(190 -250) rotate(10) scale(${Math.max(0.001, tp)})" opacity="${cl(tp * 2)}"><rect x="-130" y="-46" width="260" height="92" rx="18" fill="none" stroke="#FF4D4D" stroke-width="9"/><text y="22" text-anchor="middle" font-family="Anton" font-size="62" fill="#FF4D4D">RECORD</text></g>`);
     }
     case "dominos": {       // une alerte fait tomber le premier domino, puis tous les autres ; departs = [alerte, chute, fin]

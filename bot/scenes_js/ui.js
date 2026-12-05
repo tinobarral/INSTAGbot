@@ -136,11 +136,12 @@ export function drawScreen(ctx, W, H, e, k = 1, t = 0) {
     [-9, 5].forEach(dx => { ctx.fillRect(px(110 + dx), px(116), px(5), px(12)); ctx.fillRect(px(110 + dx), px(168), px(5), px(12)); });   // les deux barres du symbole bitcoin
     ctx.fillStyle = "#fff"; ctx.font = `800 ${px(40)}px ${F}`; ctx.fillText(e.titre || "Bitcoin", px(176), px(140));
     ctx.fillStyle = "#8A94A8"; ctx.font = `600 ${px(26)}px ${F}`; ctx.fillText(e.sous_titre || "BTC · USD", px(176), px(182));
-    const a = e.de ?? 52200, b = e.a ?? 41980, q = eo(cl((k - 0.05) / 0.6)), j = q < 1 ? Math.sin(t * 37) * 0.004 * (1 - q) : 0;
-    const prix = (a + (b - a) * q) * (1 + j), pct = ((prix - a) / a) * 100;
+    // la chute est déjà entamée à la première image (accroche), puis le prix tremble en descendant
+    const a = e.de ?? 52200, b = e.a ?? 41980, q = eo(cl((k + (e.avance ?? 0.1)) / 0.65)), j = q < 1 ? -Math.abs(Math.sin(t * 37)) * 0.004 * (1 - q) : 0;
+    const prix = Math.min(a, (a + (b - a) * q) * (1 + j)), pct = ((prix - a) / a) * 100;
     ctx.fillStyle = q > 0.02 ? "#FF5A5A" : "#fff"; ctx.font = `900 ${px(110)}px ${F}`;
     ctx.fillText(Math.round(prix).toLocaleString("fr-FR").replace(/ | /g, " ") + " $", px(60), px(390));
-    const lab = (pct < -0.05 ? "−" : "") + Math.abs(pct).toFixed(1).replace(".", ",") + " %";
+    const lab = (pct < 0 ? "−" : "") + Math.abs(pct).toFixed(1).replace(".", ",") + " %";
     ctx.font = `900 ${px(44)}px ${F}`; const lw = ctx.measureText(lab).width + px(60);
     rr(ctx, px(60), px(436), lw, px(76), px(38)); ctx.fillStyle = "rgba(255,77,77,0.2)"; ctx.fill();
     ctx.fillStyle = "#FF6B6B"; ctx.fillText(lab, px(90), px(490));
