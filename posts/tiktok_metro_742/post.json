@@ -812,6 +812,7 @@
     ],
     "pose_fixe": true
    }
-  ]
+  ],
+  "voix_seule": true
  }
 }

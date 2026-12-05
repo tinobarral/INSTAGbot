@@ -162,6 +162,10 @@ def make_scene_reel(post, out_path, cfg, frames=None):
         # voix off (même règles que les Reels motion : Hugo, voix secondaire Niet, tout ou rien)
         vo, statut = voix_plans(sc, cfg, str(tmp))
         print(f"[scenes] voix off : {statut}")
+        if sc.get("voix_seule"):    # étape 1 d'un rendu local : GitHub synthétise les voix (mises en cache), l'image se fait ailleurs
+            with open(os.path.join(os.path.dirname(out_path) or ".", "voix_off.json"), "w", encoding="utf-8") as fh:
+                json.dump({"statut": statut, "voix_seule": True}, fh, ensure_ascii=False, indent=1)
+            return None
         tim = timings(plans, vo, cfg)
         # page : fichiers JS + three.js + polices servis par un petit serveur local
         site = tmp / "site"
@@ -295,7 +299,7 @@ def voix_plans(sc, cfg, dossier):
         return {}, "voix off désactivée"
     if not roles.get("narrateur"):
         return {}, "aucune voix de narrateur dans config.json"
-    if not os.environ.get("ELEVENLABS_API_KEY"):
+    if not os.environ.get("ELEVENLABS_API_KEY") and not (ROOT / "voix" / "cache").exists():
         return {}, "secret ELEVENLABS_API_KEY absent"
     champ = "voix" if any((p.get("voix") or "").strip() for p in plans) else "texte"
     lignes = [(i, p[champ].strip(), p.get("role") if roles.get(p.get("role")) else "narrateur")
