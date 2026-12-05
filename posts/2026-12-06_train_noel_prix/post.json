@@ -17,7 +17,7 @@
   "photo": {
     "banque": false,
     "entite": "",
-    "ambiance": "train grande vitesse quai de gare hiver"
+    "ambiance": "train station platform"
   },
   "motion": {
     "accroche": {
@@ -128,16 +128,17 @@
     "https://www.economiematin.fr/?p=232915",
     "https://www.traincomplet.fr/blog/billet-train-derniere-minute"
   ],
-  "caption_final": "Hier, ton billet pour Noël était moins cher ? Ce n'est pas un bug. 🚄\n\nCe qu'il faut savoir\n→ La SNCF pratique le yield management : plus un train se remplit, plus les prix y sont élevés.\n→ Chaque train a plusieurs niveaux de prix, avec un nombre limité de places à chacun. Les moins chères partent en premier.\n→ Le prix qui grimpe entre deux visites, ce sont donc surtout les petits prix qui disparaissent.\n→ Pour les fêtes, les ventes ont ouvert le 30 septembre, pour les trajets à partir du 13 décembre.\n\nCe que ça change pour toi\nDans l'appli SNCF Connect, tu peux poser une option pour bloquer le prix d'un billet le temps de te décider, et activer les alertes petits prix. Avec une carte Avantage, le prix des TGV INOUI est plafonné.\n\nTu as déjà payé ton billet plein pot ?\n\nSources : SNCF Voyageurs, SNCF Connect, Ouest-France, Le Journal de l'économie, FranceTransactions\n\n#train #sncf #noel #bonplan #savoirparaitre",
-  "photo_info": null,
+  "photo_info": {
+    "path": "/home/runner/work/INSTAGbot/INSTAGbot/posts/2026-12-06_train_noel_prix/background.jpg",
+    "credit": "Photo : Alviansyah Kuswidyatama / Unsplash",
+    "page": "https://unsplash.com/photos/a-train-parked-at-a-train-station-next-to-a-platform-m178puh9Dxs"
+  },
   "photo_log": [
     "banque : désactivée pour ce post",
-    "wikimedia : aucun résultat",
-    "unsplash : aucun résultat",
-    "pexels : secret PEXELS_API_KEY absent",
-    "pexels : aucun résultat"
+    "wikimedia : aucun résultat"
   ],
   "slides_files": [
     "slide_1.jpg"
-  ]
+  ],
+  "caption_final": "Hier, ton billet pour Noël était moins cher ? Ce n'est pas un bug. 🚄\n\nCe qu'il faut savoir\n→ La SNCF pratique le yield management : plus un train se remplit, plus les prix y sont élevés.\n→ Chaque train a plusieurs niveaux de prix, avec un nombre limité de places à chacun. Les moins chères partent en premier.\n→ Le prix qui grimpe entre deux visites, ce sont donc surtout les petits prix qui disparaissent.\n→ Pour les fêtes, les ventes ont ouvert le 30 septembre, pour les trajets à partir du 13 décembre.\n\nCe que ça change pour toi\nDans l'appli SNCF Connect, tu peux poser une option pour bloquer le prix d'un billet le temps de te décider, et activer les alertes petits prix. Avec une carte Avantage, le prix des TGV INOUI est plafonné.\n\nTu as déjà payé ton billet plein pot ?\n\nSources : SNCF Voyageurs, SNCF Connect, Ouest-France, Le Journal de l'économie, FranceTransactions\n📸 Photo : Alviansyah Kuswidyatama / Unsplash\n\n#train #sncf #noel #bonplan #savoirparaitre"
 }

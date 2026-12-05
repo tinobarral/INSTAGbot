@@ -267,5 +267,31 @@
       "https://www.traincomplet.fr/blog/billet-train-derniere-minute"
     ],
     "banque": null
+  },
+  {
+    "date": "2026-12-06",
+    "dir": "2026-12-06_regle_2_minutes",
+    "sources": [
+      "https://time.com/4242052/2-minute-rule-procrastinating",
+      "https://jamesclear.com/?p=40545",
+      "https://todoist.com/es/inspiration/two-minute-rule",
+      "https://thedigitalprojectmanager.com/fr/productivite/regle-des-2-minutes/"
+    ],
+    "banque": null
+  },
+  {
+    "date": "2026-12-06",
+    "dir": "2026-12-06_train_noel_prix",
+    "sources": [
+      "https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/en-france/actualites/reservez-vos-billets-pour-les-fetes-de-fin-dannee/",
+      "https://apps.apple.com/FR/app/id343889987",
+      "https://www.ouest-france.fr/economie/transports/sncf/noel-on-a-regarde-les-prix-des-billets-de-train-sncf-pendant-deux-mois-voici-ce-quon-a-appris-e2e8e8fe-b3e8-11ef-92cc-87419da1008e",
+      "https://www.journaldeleconomie.fr/billets-tgv-sncf-ventes-jusquen-juillet/",
+      "https://www.francetransactions.com/idees-recues/prix-billets-train-sncf.html",
+      "https://www.senioractu.com/La-SNCF-ouvre-sa-billetterie-de-Noel-et-les-prix-grimpent-vite-apres-60-ans-votre-carte-Avantage-plafonne-votre-billet_a28106.html",
+      "https://www.economiematin.fr/?p=232915",
+      "https://www.traincomplet.fr/blog/billet-train-derniere-minute"
+    ],
+    "banque": null
   }
 ]
