@@ -1,0 +1,58 @@
+{
+ "statut": "ElevenLabs, 7 répliques, 529 caractères",
+ "voix": {
+  "narrateur": "Hugo"
+ },
+ "duree_reel": 36.01,
+ "lignes": [
+  {
+   "bloc": 0,
+   "role": "narrateur",
+   "debut": 0.25,
+   "duree": 3.81,
+   "texte": "Ton billet de train pour Noël a encore pris quelques euros depuis hier ?"
+  },
+  {
+   "bloc": 1,
+   "role": "narrateur",
+   "debut": 4.54,
+   "duree": 4.41,
+   "texte": "Chaque train a plusieurs niveaux de prix, avec un nombre de places limité à chacun."
+  },
+  {
+   "bloc": 2,
+   "role": "narrateur",
+   "debut": 9.67,
+   "duree": 3.67,
+   "texte": "Les moins chères partent en premier. Ensuite, tu vois le niveau suivant."
+  },
+  {
+   "bloc": 3,
+   "role": "narrateur",
+   "debut": 13.9,
+   "duree": 4.88,
+   "texte": "Ce n'est pas ta visite qui fait grimper le prix : ce sont les petits prix qui disparaissent."
+  },
+  {
+   "bloc": 4,
+   "role": "narrateur",
+   "debut": 19.34,
+   "duree": 2.97,
+   "texte": "Pour Noël, les ventes ont ouvert le trente septembre."
+  },
+  {
+   "bloc": 5,
+   "role": "narrateur",
+   "debut": 22.96,
+   "duree": 4.5,
+   "texte": "L'astuce : dans l'appli, pose une option pour bloquer le prix, le temps de te décider."
+  },
+  {
+   "bloc": 6,
+   "role": "narrateur",
+   "debut": 30.66,
+   "duree": 3.95,
+   "texte": "Tu as déjà payé plein pot ? Envoie ça à quelqu'un qui rentre pour Noël."
+  }
+ ]
+}
