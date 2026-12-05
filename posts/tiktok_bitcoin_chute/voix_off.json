@@ -1,0 +1,43 @@
+{
+ "statut": "ElevenLabs, 6 répliques, 503 caractères",
+ "style": "illustration",
+ "duree_reel": 34.372,
+ "lignes": [
+  {
+   "plan": 0,
+   "debut": 0.35,
+   "duree": 2.55,
+   "texte": "En une nuit, le bitcoin a perdu près de vingt pour cent."
+  },
+  {
+   "plan": 1,
+   "debut": 3.73,
+   "duree": 4.04,
+   "texte": "Cent vingt-six mille dollars au sommet. Moins de quarante-deux mille cette nuit. Pourquoi ?"
+  },
+  {
+   "plan": 2,
+   "debut": 8.864,
+   "duree": 4.27,
+   "texte": "Un : les taux remontent. Quand l'argent coûte cher, on lâche ce qui est risqué."
+  },
+  {
+   "plan": 3,
+   "debut": 13.998,
+   "duree": 5.29,
+   "texte": "Deux : les gros fonds partent. Six milliards sortis des ETF bitcoin en novembre. Record."
+  },
+  {
+   "plan": 4,
+   "debut": 20.34,
+   "duree": 7.01,
+   "texte": "Trois : la panique. Une alerte sur les ordinateurs quantiques, et ceux qui ont acheté à crédit doivent vendre. En cascade."
+  },
+  {
+   "plan": 5,
+   "debut": 28.192,
+   "duree": 3.62,
+   "texte": "Prochain test : la Fed, le neuf décembre. Abonne-toi pour la suite."
+  }
+ ]
+}
