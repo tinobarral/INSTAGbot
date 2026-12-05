@@ -1,0 +1,817 @@
+{
+ "slug": "tiktok_metro_742",
+ "format": "tiktok",
+ "pilier": "Motivation",
+ "angle": "Storytelling",
+ "categorie": "MOTIVATION",
+ "titre": "Le métro de 7 h 42",
+ "note": "Vidéo TikTok demandée par l'utilisateur le 05/12 (histoire inventée, self made man). Script et hook validés. L'utilisateur la publie lui-même sur TikTok : ne pas planifier sur Instagram.",
+ "scenes": {
+  "style": "illustration",
+  "ultra": true,
+  "fps": 60,
+  "format": "tiktok",
+  "musique": false,
+  "max_caracteres": 900,
+  "plans": [
+   {
+    "type": "scene",
+    "decor": "metro",
+    "perso": "thomas",
+    "posture": "debout",
+    "geste": "barre",
+    "emotion": "fatigue",
+    "voute": 1,
+    "cravate": true,
+    "decor_options": {
+     "heure": "07:42"
+    },
+    "figurants": [
+     {
+      "perso": "noa",
+      "x": 820,
+      "y": 1190,
+      "echelle": 0.9,
+      "geste": "telephone",
+      "emotion": "fatigue",
+      "voute": 0.6,
+      "miroir": true
+     },
+     {
+      "perso": "sam",
+      "x": 215,
+      "y": 1175,
+      "echelle": 0.84,
+      "geste": "repos",
+      "emotion": "fatigue",
+      "voute": 0.7,
+      "plan": "fond"
+     }
+    ],
+    "camera": {
+     "de": [
+      520,
+      840,
+      1.2
+     ],
+     "a": [
+      500,
+      830,
+      1.3
+     ],
+     "secousse": 1
+    },
+    "etalonnage": "matrice",
+    "ambiance": "metro",
+    "voix": "Pendant six ans, Thomas a pris le même métro, à la même heure. Aujourd'hui, sa pub est affichée dans ce métro.",
+    "affichage": {
+     "six ans": "6 ans"
+    },
+    "mots_cles": [
+     "6 ans",
+     "même métro",
+     "sa pub"
+    ],
+    "sequence": [
+     {
+      "mot": "Aujourd'hui",
+      "decor": "quai",
+      "perso": "aucun",
+      "figurants": [],
+      "camera": {
+       "de": [
+        540,
+        780,
+        1.0
+       ],
+       "a": [
+        540,
+        760,
+        1.14
+       ]
+      },
+      "etalonnage": "vif",
+      "ambiance": [],
+      "sons": [
+       {
+        "son": "portes",
+        "de": 0.45
+       }
+      ]
+     }
+    ],
+    "pose_fixe": true
+   },
+   {
+    "type": "scene",
+    "perso": "thomas",
+    "cravate": true,
+    "voute": 0.8,
+    "emotion": "fatigue",
+    "etalonnage": "matrice",
+    "transition": "whip",
+    "voix": "Métro, boulot, dodo. Le même jour, en boucle.",
+    "mots_cles": [
+     "en boucle"
+    ],
+    "boucle": {
+     "n": 12,
+     "puissance": 0.55,
+     "compteur": {
+      "label": "JOUR",
+      "de": 1,
+      "a": 2190
+     },
+     "scenes": [
+      {
+       "decor": "chambre",
+       "posture": "assis",
+       "geste": "repos",
+       "decor_options": {
+        "sonne": true,
+        "heure": "06:30"
+       },
+       "camera": {
+        "de": [
+         440,
+         1060,
+         1.2
+        ],
+        "a": [
+         440,
+         1040,
+         1.28
+        ]
+       }
+      },
+      {
+       "decor": "metro",
+       "posture": "debout",
+       "geste": "barre",
+       "figurants": [
+        {
+         "perso": "noa",
+         "x": 820,
+         "y": 1190,
+         "echelle": 0.9,
+         "geste": "telephone",
+         "emotion": "fatigue",
+         "voute": 0.6,
+         "miroir": true
+        },
+        {
+         "perso": "sam",
+         "x": 215,
+         "y": 1175,
+         "echelle": 0.84,
+         "geste": "repos",
+         "emotion": "fatigue",
+         "voute": 0.7,
+         "plan": "fond"
+        }
+       ],
+       "camera": {
+        "de": [
+         500,
+         860,
+         1.3
+        ],
+        "a": [
+         500,
+         850,
+         1.36
+        ],
+        "secousse": 1
+       },
+       "decor_options": {
+        "heure": "07:42"
+       },
+       "pose_fixe": true
+      },
+      {
+       "decor": "openspace",
+       "posture": "assis",
+       "position": [
+        400,
+        1290
+       ],
+       "geste": "tape",
+       "decor_options": {
+        "excel_actif": true
+       },
+       "camera": {
+        "de": [
+         580,
+         1080,
+         1.2
+        ],
+        "a": [
+         580,
+         1060,
+         1.26
+        ]
+       }
+      },
+      {
+       "decor": "salon",
+       "posture": "assis",
+       "geste": "telephone",
+       "camera": {
+        "de": [
+         540,
+         1160,
+         1.2
+        ],
+        "a": [
+         540,
+         1140,
+         1.26
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "scene",
+    "perso": "thomas",
+    "transition": "fondu",
+    "decor": "chambre",
+    "posture": "assis",
+    "geste": "pense",
+    "emotion": "pensif",
+    "decor_options": {
+     "heure": "02:14",
+     "reveil": true
+    },
+    "camera": {
+     "de": [
+      440,
+      1000,
+      1.32
+     ],
+     "a": [
+      440,
+      960,
+      1.46
+     ]
+    },
+    "etalonnage": "matrice",
+    "voix": "Un soir, une question l'empêche de dormir : et si je construisais quelque chose à moi ?",
+    "mots_cles": [
+     "quelque chose à moi"
+    ],
+    "sequence": [
+     {
+      "mot": "si",
+      "decor": "cuisine_soir",
+      "perso": "thomas_libre",
+      "posture": "debout",
+      "geste": "remue",
+      "emotion": "content",
+      "accessoire": "sauce",
+      "camera": {
+       "de": [
+        560,
+        1040,
+        1.2
+       ],
+       "a": [
+        610,
+        1060,
+        1.34
+       ]
+      },
+      "etalonnage": "chaud",
+      "ambiance": "cuisine",
+      "decor_options": {}
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "cafe_bureau",
+    "role": "secondaire",
+    "perso": "leo",
+    "parle": true,
+    "geste": "tasse",
+    "emotion": "content",
+    "position": [
+     380,
+     1190
+    ],
+    "figurants": [
+     {
+      "perso": "ines",
+      "x": 600,
+      "y": 1150,
+      "echelle": 0.8,
+      "emotion": "rire",
+      "geste": "tasse",
+      "plan": "fond"
+     },
+     {
+      "perso": "thomas",
+      "x": 800,
+      "y": 1200,
+      "echelle": 0.96,
+      "geste": "tasse",
+      "emotion": "inquiet",
+      "cravate": true,
+      "miroir": true
+     }
+    ],
+    "camera": {
+     "de": [
+      560,
+      980,
+      1.3
+     ],
+     "a": [
+      540,
+      960,
+      1.4
+     ]
+    },
+    "etalonnage": "bureau",
+    "ambiance": "bureau",
+    "sons": [
+     {
+      "son": "cafe",
+      "de": 0.0
+     }
+    ],
+    "transition": "whip",
+    "voix": "Une sauce ? Sérieux ? T'as un CDI, reste tranquille.",
+    "mots_cles": [
+     "CDI"
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "cafe_bureau",
+    "perso": "thomas",
+    "position": [
+     800,
+     1200
+    ],
+    "miroir": true,
+    "geste": "tasse",
+    "emotion": "inquiet",
+    "cravate": true,
+    "voute": 0.5,
+    "figurants": [
+     {
+      "perso": "leo",
+      "x": 330,
+      "y": 1190,
+      "geste": "pointe",
+      "emotion": "rire"
+     },
+     {
+      "perso": "ines",
+      "x": 560,
+      "y": 1165,
+      "echelle": 0.9,
+      "emotion": "rire",
+      "geste": "tasse"
+     }
+    ],
+    "rires": {
+     "x": 300,
+     "y": 760
+    },
+    "camera": {
+     "de": [
+      560,
+      1000,
+      1.16
+     ],
+     "a": [
+      720,
+      1010,
+      1.4
+     ]
+    },
+    "etalonnage": "bureau",
+    "ambiance": "bureau",
+    "transition": "cut",
+    "voix": "Au bureau, on rigole.",
+    "mots_cles": [
+     "on rigole"
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "cuisine_soir",
+    "perso": "thomas_libre",
+    "posture": "debout",
+    "geste": "lave",
+    "emotion": "content",
+    "accessoire": "etiquettes",
+    "camera": {
+     "de": [
+      620,
+      1060,
+      1.3
+     ],
+     "a": [
+      660,
+      1080,
+      1.42
+     ]
+    },
+    "etalonnage": "chaud",
+    "ambiance": "cuisine",
+    "transition": "zoom",
+    "voix": "Le soir, il cuisine. Le week-end, il vend sur les marchés. Premier dimanche : trois pots.",
+    "affichage": {
+     "trois pots": "3 pots"
+    },
+    "mots_cles": [
+     "3 pots",
+     "marchés"
+    ],
+    "chiffre": {
+     "valeur": "3 POTS",
+     "unite": "PREMIER DIMANCHE",
+     "mot": "3 pots",
+     "position": "haut"
+    },
+    "sequence": [
+     {
+      "mot": "week-end",
+      "decor": "marche",
+      "geste": "etale",
+      "emotion": "neutre",
+      "accessoire": [],
+      "camera": {
+       "de": [
+        540,
+        1000,
+        1.08
+       ],
+       "a": [
+        540,
+        1060,
+        1.22
+       ]
+      },
+      "etalonnage": "pluie",
+      "ambiance": [
+       "pluie",
+       "foule"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "openspace",
+    "perso": "aucun",
+    "accessoire": "reves",
+    "sans_devant": true,
+    "figurants": [
+     {
+      "perso": "leo",
+      "x": 250,
+      "y": 1330,
+      "posture": "assis",
+      "geste": "tape",
+      "emotion": "fatigue",
+      "echelle": 0.8
+     },
+     {
+      "perso": "ines",
+      "x": 560,
+      "y": 1300,
+      "posture": "assis",
+      "geste": "telephone",
+      "emotion": "fatigue",
+      "echelle": 0.8
+     },
+     {
+      "perso": "noa",
+      "x": 860,
+      "y": 1330,
+      "posture": "assis",
+      "geste": "repos",
+      "emotion": "neutre",
+      "echelle": 0.8,
+      "miroir": true
+     }
+    ],
+    "reves": {
+     "items": [
+      {
+       "x": 250,
+       "y": 760,
+       "ic": "avion"
+      },
+      {
+       "x": 560,
+       "y": 720,
+       "ic": "guitare"
+      },
+      {
+       "x": 860,
+       "y": 760,
+       "ic": "boutique"
+      }
+     ],
+     "departs": [
+      0.06,
+      0.18,
+      0.3
+     ],
+     "croix_mot": "jamais"
+    },
+    "camera": {
+     "de": [
+      400,
+      1020,
+      1.1
+     ],
+     "a": [
+      680,
+      1020,
+      1.16
+     ]
+    },
+    "etalonnage": "matrice",
+    "ambiance": "bureau",
+    "transition": "fondu",
+    "voix": "Ceux qui te disent de rester à ta place, c'est souvent qu'ils n'oseraient jamais quitter la leur.",
+    "mots_cles": [
+     "rester à ta place",
+     "jamais"
+    ],
+    "chaises": true
+   },
+   {
+    "type": "scene",
+    "decor": "bureau",
+    "perso": "thomas",
+    "posture": "debout",
+    "geste": "pose_lettre",
+    "emotion": "inquiet",
+    "emotion_fin": "soulage",
+    "emotion_k": 0.72,
+    "cravate": true,
+    "tremble": 1,
+    "accessoire": "lettre",
+    "camera": {
+     "de": [
+      520,
+      1000,
+      1.45
+     ],
+     "a": [
+      530,
+      1010,
+      1.58
+     ],
+     "lineaire": true
+    },
+    "etalonnage": {
+     "de": "matrice",
+     "a": "vif",
+     "debut": 0.55,
+     "fin": 0.95
+    },
+    "sons": [
+     {
+      "son": "papier",
+      "mot": "démissionne"
+     },
+     {
+      "son": "coeur",
+      "mot": "peur"
+     },
+     {
+      "son": "coeur",
+      "de": 0.6
+     }
+    ],
+    "transition": "zoom",
+    "voix": "Un an plus tard, il démissionne. Il a peur. Il le fait quand même.",
+    "mots_cles": [
+     "démissionne",
+     "quand même"
+    ],
+    "acc_devant": true
+   },
+   {
+    "type": "scene",
+    "decor": "rayon",
+    "perso": "aucun",
+    "decor_options": {
+     "pots": 3
+    },
+    "camera": {
+     "de": [
+      540,
+      960,
+      1.25
+     ],
+     "a": [
+      540,
+      940,
+      1.34
+     ]
+    },
+    "etalonnage": "vif",
+    "transition": "whip",
+    "compteur": {
+     "de": 3,
+     "a": 1200,
+     "label": "POTS VENDUS",
+     "y": 300
+    },
+    "sons": [
+     {
+      "son": "caisse",
+      "de": 0.3
+     }
+    ],
+    "voix": "Les épiceries suivent. Puis un supermarché. Au bureau, plus personne ne rigole.",
+    "mots_cles": [
+     "supermarché",
+     "plus personne"
+    ],
+    "sequence": [
+     {
+      "mot": "supermarché",
+      "decor_options": {
+       "pots": 7
+      },
+      "camera": {
+       "de": [
+        540,
+        980,
+        1.0
+       ],
+       "a": [
+        540,
+        940,
+        1.12
+       ]
+      },
+      "compteur": {
+       "de": 1200,
+       "a": 100000,
+       "label": "POTS VENDUS",
+       "y": 300
+      },
+      "sons": [
+       {
+        "son": "caisse",
+        "de": 0.15
+       },
+       {
+        "son": "caisse",
+        "de": 0.55
+       }
+      ]
+     },
+     {
+      "mot": "bureau",
+      "decor": "cafe_bureau",
+      "perso": "leo",
+      "position": [
+       380,
+       1190
+      ],
+      "geste": "telephone",
+      "emotion": "surpris",
+      "compteur": null,
+      "figurants": [
+       {
+        "perso": "ines",
+        "x": 720,
+        "y": 1180,
+        "echelle": 0.9,
+        "geste": "telephone",
+        "emotion": "surpris",
+        "miroir": true
+       }
+      ],
+      "camera": {
+       "de": [
+        540,
+        1000,
+        1.3
+       ],
+       "a": [
+        540,
+        980,
+        1.42
+       ]
+      },
+      "etalonnage": "bureau",
+      "ambiance": "bureau",
+      "sons": []
+     }
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "quai",
+    "role": "secondaire",
+    "perso": "leo",
+    "position": [
+     300,
+     1240
+    ],
+    "parle": true,
+    "geste": "photo",
+    "emotion": "surpris",
+    "emotion_fin": "content",
+    "echelle": 1.05,
+    "camera": {
+     "de": [
+      460,
+      980,
+      1.18
+     ],
+     "a": [
+      430,
+      960,
+      1.28
+     ]
+    },
+    "etalonnage": "vif",
+    "sons": [
+     {
+      "son": "portes",
+      "de": 0.05
+     }
+    ],
+    "transition": "flash",
+    "voix": "Eh… c'est ta sauce sur l'affiche ? Respect.",
+    "mots_cles": [
+     "Respect"
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "metro",
+    "perso": "thomas_libre",
+    "posture": "debout",
+    "geste": "barre",
+    "emotion": "content",
+    "voute": 0,
+    "respire": 0.02,
+    "decor_options": {
+     "heure": "07:42",
+     "vitre_affiche": true
+    },
+    "figurants": [
+     {
+      "perso": "noa",
+      "x": 820,
+      "y": 1190,
+      "echelle": 0.9,
+      "geste": "telephone",
+      "emotion": "fatigue",
+      "voute": 0.6,
+      "miroir": true
+     },
+     {
+      "perso": "sam",
+      "x": 215,
+      "y": 1175,
+      "echelle": 0.84,
+      "geste": "repos",
+      "emotion": "fatigue",
+      "voute": 0.7,
+      "plan": "fond"
+     }
+    ],
+    "camera": {
+     "de": [
+      500,
+      860,
+      1.3
+     ],
+     "a": [
+      520,
+      920,
+      1.2
+     ],
+     "secousse": 0.8
+    },
+    "etalonnage": "vif",
+    "ambiance": "metro",
+    "transition": "fondu",
+    "mention": "Histoire inventée.",
+    "voix": "La matrice, ce n'est pas ton travail. C'est de ne jamais essayer. Et toi, c'est quoi ton projet du soir ?",
+    "mots_cles": [
+     "ne jamais essayer",
+     "ton projet"
+    ],
+    "pose_fixe": true
+   }
+  ]
+ }
+}

@@ -56,6 +56,8 @@ def timings(plans, vo, cfg=None):
         if pas:
             fin = ph + math.ceil((fin - ph) / pas - 1e-6) * pas
         out.append({"t0": round(t, 3), "t1": round(fin, 3), "voix": round(t + 0.35, 3)})
+        if i in vo and len(vo[i]) > 2:
+            out[-1]["role"] = vo[i][2]
         if i in vo and len(vo[i]) > 4 and vo[i][4]:
             out[-1]["sous"] = sous_titres(vo[i][4], t + 0.35, fin, p.get("mots_cles"), p.get("affichage"))
         t = fin
@@ -172,22 +174,20 @@ def make_scene_reel(post, out_path, cfg, frames=None):
                 .replace("__TIM__", json.dumps(tim)))
         (site / "js" / "index.html").write_text(page, encoding="utf-8")
         srv = _serve(site)
+        fps = int(sc.get("fps") or FPS)
         try:
-            with sync_playwright() as p:
-                b = _launch_gl(p)
-                pg = b.new_page(viewport={"width": 1080, "height": 1920})
-                pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/js/index.html")
-                pg.wait_for_function("window.ready || window.err", timeout=90000)
-                err = pg.evaluate("window.err || ''")
-                if err:
-                    raise RuntimeError(f"page des scènes : {err[:400]}")
-                ts = [float(x) for x in frames] if frames else [i / FPS for i in range(int(tim["duree"] * FPS))]
-                fdir = tmp / "f"; fdir.mkdir()
-                for i, t in enumerate(ts):
-                    pg.evaluate(f"setT({t})")
-                    name = f"{os.path.splitext(out_path)[0]}_t{t:.2f}.jpg" if frames else str(fdir / f"f_{i:04d}.jpg")
-                    pg.screenshot(path=name, type="jpeg", quality=90, clip={"x": 0, "y": 0, "width": 1080, "height": 1920})
-                b.close()
+            url = f"http://127.0.0.1:{srv.server_address[1]}/js/index.html"
+            ts = [float(x) for x in frames] if frames else [i / fps for i in range(int(tim["duree"] * fps))]
+            fdir = tmp / "f"; fdir.mkdir()
+            jobs = [(i, t, f"{os.path.splitext(out_path)[0]}_t{t:.2f}.jpg" if frames else str(fdir / f"f_{i:05d}.jpg")) for i, t in enumerate(ts)]
+            nproc = 1 if frames or len(jobs) < 400 else max(1, min(4, (os.cpu_count() or 2)))
+            if nproc == 1:
+                _render_frames(url, jobs)
+            else:   # plusieurs navigateurs en parallèle : chacun dessine une tranche de la vidéo
+                import multiprocessing as mp
+                parts = [jobs[j::nproc] for j in range(nproc)]
+                with mp.get_context("fork").Pool(nproc) as pool:
+                    pool.starmap(_render_frames, [(url, part) for part in parts])
         finally:
             srv.shutdown()
         if frames:
@@ -195,6 +195,9 @@ def make_scene_reel(post, out_path, cfg, frames=None):
         # son : musique de l'utilisateur, voix, bruitages aux changements de plan
         events = []
         for i, pt in enumerate(tim["plans"]):
+            if sc.get("ultra"):
+                events += _sons_ultra(plans[i], pt, i)
+                continue
             if i:
                 events.append((pt["t0"] - 0.05, "whoosh"))
             events.append((pt["t0"] + 0.3, "softpop" if plans[i].get("type") in ("scene", None) else "pop"))
@@ -208,15 +211,74 @@ def make_scene_reel(post, out_path, cfg, frames=None):
         wav = audio.make_audio(str(tmp / "son.wav"), tim["duree"], events, mood="aucune" if sans else "motion",
                                piste=None if sans else (piste if piste and piste.exists() else None), piste_debut=mus.get("debut", 0.0), voices=voices or None)
         tmp_out = out_path + ".tmp.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "f/f_%04d.jpg"), "-i", wav,
-                        "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp_out], check=True)
+        qual = ["-preset", "medium", "-crf", "16", "-tune", "animation", "-maxrate", "24M", "-bufsize", "48M"] if sc.get("ultra") else ["-preset", "veryfast", "-crf", "20"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(tmp / "f/f_%05d.jpg"), "-i", wav,
+                        "-shortest", "-c:v", "libx264", *qual, "-pix_fmt", "yuv420p", "-r", str(fps),
+                        "-c:a", "aac", "-b:a", "256k" if sc.get("ultra") else "192k", "-movflags", "+faststart", tmp_out], check=True)
         os.replace(tmp_out, out_path)
     trace = {"statut": statut, "style": sc.get("style"), "duree_reel": tim["duree"],
              "lignes": [{"plan": i, "debut": tim["plans"][i]["voix"], "duree": round(vo[i][1], 2), "texte": vo[i][3]} for i in sorted(vo)]}
     with open(os.path.join(os.path.dirname(out_path) or ".", "voix_off.json"), "w", encoding="utf-8") as fh:
         json.dump(trace, fh, ensure_ascii=False, indent=1)
     return out_path
+
+
+def _render_frames(url, jobs):
+    """Ouvre la page dans un navigateur et enregistre les images demandées [(i, t, fichier)]."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = _launch_gl(p)
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.goto(url)
+        pg.wait_for_function("window.ready || window.err", timeout=90000)
+        err = pg.evaluate("window.err || ''")
+        if err:
+            raise RuntimeError(f"page des scènes : {err[:400]}")
+        for i, t, name in jobs:
+            pg.evaluate(f"setT({t})")
+            pg.screenshot(path=name, type="jpeg", quality=92, clip={"x": 0, "y": 0, "width": 1080, "height": 1920})
+        b.close()
+
+
+def _mot_t(pt, mot):
+    for g in pt.get("sous") or []:
+        for m in g["mots"]:
+            if _norm(m.get("d", "")) == _norm(mot) or _norm(m["w"]) == _norm(mot):
+                return m["a"]
+    return None
+
+
+def _sons_ultra(p, pt, i):
+    """Bruitages d'un plan « ultra » : transition, ambiance continue, sons ponctuels, coupes des sous-scènes."""
+    t0, t1 = pt["t0"], pt["t1"]
+    ev = []
+    tr = p.get("transition", "fondu")
+    if i:
+        ev.append((t0 - 0.05, "impact" if tr == "flash" else "whoosh" if tr in ("whip", "zoom") else "whoosh_doux"))
+    # sous-scènes : début de chaque morceau (mot dit ou fraction du plan)
+    morceaux = [(t0, p)]
+    for e in p.get("sequence") or []:
+        a = (_mot_t(pt, e["mot"]) if e.get("mot") else None)
+        a = (a - 0.08) if a is not None else t0 + e.get("de", 0) * (t1 - t0)
+        if a > t0 + 0.05:
+            morceaux.append((a, {**p, **e}))
+            ev.append((a, "whoosh"))
+    if p.get("boucle"):
+        n, pw = p["boucle"].get("n", 10), p["boucle"].get("puissance", 0.6)
+        for j in range(1, n):
+            ev.append((t0 + ((j / n) ** pw) * (t1 - t0), "tick"))
+    for j, (a, q) in enumerate(morceaux):
+        b = morceaux[j + 1][0] if j + 1 < len(morceaux) else t1
+        for amb in [q["ambiance"]] if isinstance(q.get("ambiance"), str) else (q.get("ambiance") or []):
+            ev.append((a - 0.1, "amb_" + amb, b - a + 0.45))
+        for son in q.get("sons") or []:
+            at = _mot_t(pt, son["mot"]) if son.get("mot") else None
+            ev.append((at if at is not None else a + son.get("de", 0.2) * (b - a), son["son"]))
+    if (p.get("chiffre") or {}).get("mot"):
+        at = _mot_t(pt, p["chiffre"]["mot"])
+        if at is not None:
+            ev.append((at, "impact"))
+    return ev
 
 
 def voix_plans(sc, cfg, dossier):
@@ -235,7 +297,7 @@ def voix_plans(sc, cfg, dossier):
     lignes = [(i, p[champ].strip(), p.get("role") if roles.get(p.get("role")) else "narrateur")
               for i, p in enumerate(plans) if (p.get(champ) or "").strip()]
     total = sum(len(t) for _, t, _ in lignes)
-    if total > el.get("max_caracteres_reel", 800):
+    if total > max(el.get("max_caracteres_reel", 800), sc.get("max_caracteres") or 0):
         return {}, f"texte de voix off trop long ({total} caractères)"
     vitesse = 1 / float(el.get("vitesse_reels", 1.0))
     out = {}

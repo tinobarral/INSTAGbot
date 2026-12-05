@@ -6,6 +6,11 @@ export const PERSOS = {
   alex: { skin: "#EDB389", skin2: "#D99A70", hair: "#221D35", coiffure: "court", haut: "#3D8BFF", haut2: "#2E6FD8", bas: "#1D2949", bas2: "#17213C", chaussures: "#F4F6FA" },
   sam: { skin: "#A86F4C", skin2: "#8A5638", hair: "#17121F", coiffure: "chignon", haut: "#FF7A59", haut2: "#E0603F", bas: "#2A2140", bas2: "#211A33", chaussures: "#F4F6FA" },
   noa: { skin: "#F3C9A6", skin2: "#DDAA85", hair: "#8A4B2A", coiffure: "boucles", haut: "#2FA36B", haut2: "#23885A", bas: "#1D2949", bas2: "#17213C", chaussures: "#F4F6FA" },
+  // 05/12 : salarié en chemise (Thomas) et collègues de bureau (personnages inventés)
+  thomas: { skin: "#EDB389", skin2: "#D99A70", hair: "#2A2238", coiffure: "court", haut: "#BFD4F2", haut2: "#9DB8E0", bas: "#2B3550", bas2: "#222B42", chaussures: "#1B2233" },
+  thomas_libre: { skin: "#EDB389", skin2: "#D99A70", hair: "#2A2238", coiffure: "court", haut: "#FF7A3D", haut2: "#E05E24", bas: "#1D2949", bas2: "#17213C", chaussures: "#F4F6FA" },
+  leo: { skin: "#C98E68", skin2: "#B07552", hair: "#3B2A20", coiffure: "court", haut: "#7B8AA6", haut2: "#66748F", bas: "#2A2F3F", bas2: "#212534", chaussures: "#1B2233", lunettes: true },
+  ines: { skin: "#8E5B3E", skin2: "#774A31", hair: "#16111C", coiffure: "chignon", haut: "#C9A7E8", haut2: "#AF8AD3", bas: "#2A2140", bas2: "#211A33", chaussures: "#1B2233" },
 };
 const SH = [[-76, -246], [76, -246]];               // épaules (gauche, droite) par rapport aux hanches
 function ik(S, P, a, b, out) {
@@ -27,6 +32,12 @@ export const GESTES = {
   lave: { debout: [[200, 6], [268, -4]], assis: [[200, 6], [268, -4]] },
   regarde: { debout: [[-104, -6], [104, -6]], assis: [[-46, -38], [120, -46]] },
   paie: { debout: [[-104, -6], [300, -205]], assis: [[-46, -38], [282, -190]] },
+  barre: { debout: [[-104, -6], [118, -520]], assis: [[-46, -38], [118, -520]] },          // tient la barre du métro
+  tasse: { debout: [[-104, -6], [70, -190]], assis: [[-46, -38], [70, -190]] },             // une tasse contre la poitrine
+  remue: { debout: [[150, -150], [236, -96]], assis: [[150, -150], [236, -96]] },          // remue une casserole
+  photo: { debout: [[-20, -330], [70, -360]], assis: [[-20, -330], [70, -360]] },          // téléphone levé pour une photo
+  pose_lettre: { debout: [[-104, -6], [250, -30]], assis: [[-46, -38], [250, -30]] },
+  etale: { debout: [[-150, -60], [150, -60]], assis: [[-150, -60], [150, -60]] },          // mains sur l'étal
 };
 const BOUCHE = {
   neutre: "M-18 -362 Q0 -354 20 -362", content: "M-24 -370 Q0 -340 26 -370", surpris: "M-6 -358 a 7 9 0 1 0 14 0 a 7 9 0 1 0 -14 0",
@@ -54,7 +65,7 @@ export function persoSVG(d, P) {
        <path d="M-32 0 L172 10 L182 210" fill="none" stroke="${d.bas}" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="206" cy="224" rx="50" ry="22" fill="${d.chaussures}"/>`
     : `<path d="M34 0 L44 200 L52 404" fill="none" stroke="${d.bas2}" stroke-width="78" stroke-linecap="round"/><ellipse cx="68" cy="418" rx="52" ry="22" fill="${d.chaussures}"/>
        <path d="M-34 0 L-40 200 L-48 404" fill="none" stroke="${d.bas}" stroke-width="82" stroke-linecap="round"/><ellipse cx="-58" cy="418" rx="52" ry="22" fill="${d.chaussures}"/>`;
-  const resp = 1 + 0.012 * Math.sin((P.t || 0) * 2.4);
+  const resp = 1 + (P.respire ?? 0.012) * Math.sin((P.t || 0) * 2.4), vo = P.voute || 0;
   const tel = P.telephone ? `<g transform="translate(${hR[0] + 6} ${hR[1] - 46}) rotate(${P.telephone.rot ?? -6})">
       <circle r="110" fill="url(#ilBlueGlow)" opacity="${0.6 * (P.telephone.lit ?? 1)}"/>
       <rect x="-38" y="-70" width="76" height="140" rx="15" fill="#0F1524" stroke="#2E3A55" stroke-width="3"/>
@@ -65,20 +76,24 @@ export function persoSVG(d, P) {
   return `<g>${jambes}
     <path d="M${SH[0]} L${eL} L${hL}" fill="none" stroke="${d.haut2}" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="${hL[0]}" cy="${hL[1]}" r="29" fill="${d.skin}"/>${pouce}
-    <g transform="translate(0 0) scale(1 ${resp})"><path d="M-92 0 Q-104 -202 -70 -268 Q0 -312 72 -268 Q108 -202 96 0 Z" fill="${d.haut}"/>
+    <g transform="translate(${6 * vo} ${10 * vo}) scale(1 ${resp * (1 - 0.035 * vo)})"><path d="M-92 0 Q-104 -202 -70 -268 Q0 -312 72 -268 Q108 -202 96 0 Z" fill="${d.haut}"/>
     <path d="M-60 -102 Q0 -116 62 -102 L54 -42 Q0 -32 -52 -42 Z" fill="${d.haut2}" opacity=".6"/>
+    ${P.cravate ? `<path d="M-30 -270 L0 -248 L30 -270 L22 -284 L0 -276 L-22 -284 Z" fill="#F4F6FA"/><path d="M-11 -256 L11 -256 L16 -110 L0 -88 L-16 -110 Z" fill="${P.cravate === true ? "#22304F" : P.cravate}"/>` : ""}
     <rect x="-20" y="-344" width="42" height="60" rx="12" fill="${d.skin2}"/><ellipse cx="0" cy="-276" rx="76" ry="24" fill="${d.haut2}"/></g>
-    <g transform="rotate(${P.tete || 0} 0 -322)">
+    <g transform="translate(${14 * vo} ${26 * vo}) rotate(${(P.tete || 0) + 9 * vo} 0 -322)">
       <circle cx="-88" cy="-398" r="17" fill="${d.skin2}"/><circle cx="0" cy="-412" r="90" fill="${d.skin}"/>
       ${P.ecranVisage ? `<circle cx="40" cy="-380" r="100" fill="#7DBBFF" opacity="${P.ecranVisage}" clip-path="url(#ilFace)"/>` : ""}
       ${cheveux(d.coiffure, d.hair)}${yeux}
       <path d="M-42 ${-430 + br[0]} L-12 ${-434 + br[0] + (em === "inquiet" ? -6 : 0)} M14 ${-434 + br[1] + (em === "inquiet" ? -6 : 0)} L44 ${-430 + br[1]}" stroke="${d.hair}" stroke-width="7" stroke-linecap="round" fill="none"/>
       <circle cx="-42" cy="-366" r="15" fill="#FF8C8C" opacity="${em === "content" || em === "rire" || em === "soulage" ? 0.5 : 0.28}"/><circle cx="44" cy="-366" r="15" fill="#FF8C8C" opacity="${em === "content" || em === "rire" || em === "soulage" ? 0.5 : 0.28}"/>
-      <path d="${BOUCHE[em] || BOUCHE.neutre}" fill="${em === "rire" ? "#5A2A2A" : "none"}" stroke="#5A2A2A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${P.parle > 0.05 ? `<ellipse cx="2" cy="-360" rx="${15 + 4 * P.parle}" ry="${3 + 15 * P.parle}" fill="#5A2A2A"/><ellipse cx="2" cy="${-360 + 9 * P.parle}" rx="${9 + 2 * P.parle}" ry="${2 + 5 * P.parle}" fill="#E0707A" opacity=".8"/>`
+        : `<path d="${BOUCHE[em] || BOUCHE.neutre}" fill="${em === "rire" ? "#5A2A2A" : "none"}" stroke="#5A2A2A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`}
+      ${d.lunettes ? `<g fill="none" stroke="#1B1830" stroke-width="5"><rect x="-52" y="-422" width="48" height="38" rx="12"/><rect x="6" y="-422" width="48" height="38" rx="12"/><path d="M-4 -404 H6 M-52 -406 L-84 -414 M54 -406 L84 -414"/></g>` : ""}
       ${em === "fatigue" ? `<path d="M-40 -384 Q-26 -378 -12 -384 M14 -384 Q28 -378 42 -384" stroke="${d.skin2}" stroke-width="4" fill="none"/>` : ""}
     </g>
     <path d="M${SH[1]} L${eR} L${hR}" fill="none" stroke="${d.haut}" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
-    ${tel}<circle cx="${hR[0]}" cy="${hR[1]}" r="29" fill="${d.skin}"/>${doigt}</g>`;
+    ${tel}${P.tasse ? `<g transform="translate(${hR[0] - 6} ${hR[1] - 30})"><rect x="-30" y="-38" width="60" height="70" rx="12" fill="#F4F6FA"/><path d="M30 -20 q26 0 26 22 q0 22 -26 22" fill="none" stroke="#F4F6FA" stroke-width="9"/><rect x="-30" y="-38" width="60" height="14" rx="6" fill="#6B4A36"/>
+      ${[0, 1].map(j => `<path d="M${-10 + j * 18} ${-52 - ((P.t * 30 + j * 20) % 40)} q8 -12 0 -24" stroke="#fff" stroke-width="5" fill="none" opacity="${0.35 - ((P.t * 30 + j * 20) % 40) / 140}"/>`).join("")}</g>` : ""}<circle cx="${hR[0]}" cy="${hR[1]}" r="29" fill="${d.skin}"/>${doigt}</g>`;
 }
 
 // ── Décors (1080×1920) : fond, premier plan, emplacements du personnage ───────────────────

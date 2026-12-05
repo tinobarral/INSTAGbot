@@ -191,6 +191,104 @@ def _load_track(fichier, debut, n):
     return x[:n]
 
 
+
+# ── bruitages d'ambiance (05/12, vidéos « ultra ») : tout est synthétisé, aucun son tiers ──────────────
+def _fade(x, a=0.25, r=0.35):
+    n = len(x); e = np.ones(n)
+    ia, ir = min(n, int(a * SR)), min(n, int(r * SR))
+    if ia: e[:ia] = np.linspace(0, 1, ia)
+    if ir: e[-ir:] = np.minimum(e[-ir:], np.linspace(1, 0, ir))
+    return x * e
+
+
+def _brown(rng, n):
+    x = np.cumsum(rng.standard_normal(n)); x = x - np.convolve(x, np.ones(2001) / 2001, mode="same")
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
+def amb_metro(rng, d):
+    n = int(d * SR); t = np.arange(n) / SR
+    rum = _lp(_brown(rng, n), 140) * 2.2 * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * t))
+    hiss = _bp(rng.standard_normal(n), 900, 3000) * 0.05
+    clack = np.zeros(n)
+    for c in np.arange(0.2, d, 0.86):
+        for off in (0, 0.11):
+            _add(clack, _bp(rng.standard_normal(int(0.05 * SR)), 200, 1600) * _env(int(0.05 * SR), 0.001, 0.012), c + off, 0.9)
+    whine = np.sin(2 * np.pi * (620 + 40 * np.sin(2 * np.pi * 0.2 * t)) * t) * 0.012
+    return _fade(rum + hiss + clack + whine)
+
+
+def portes(rng):
+    out = np.zeros(int(1.4 * SR))
+    for i, m in enumerate([76, 72]):
+        tt = _t(0.45); _add(out, (np.sin(2 * np.pi * _note(m) * tt) + 0.3 * np.sin(4 * np.pi * _note(m) * tt)) * _env(len(tt), 0.005, 0.25), i * 0.32, 0.5)
+    h = _hp(rng.standard_normal(int(0.7 * SR)), 2500) * _env(int(0.7 * SR), 0.02, 0.18)
+    _add(out, h, 0.75, 0.35)
+    return out
+
+
+def cafe(rng, d=2.2):
+    n = int(d * SR); t = np.arange(n) / SR
+    grind = _bp(rng.standard_normal(n), 250, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t)) * (t < 1.2)
+    steam = _hp(rng.standard_normal(n), 3000) * 0.6 * ((t > 1.1) & (t < 2.0))
+    return _fade((grind * 0.7 + steam * 0.5), 0.05, 0.3)
+
+
+def amb_pluie(rng, d):
+    n = int(d * SR)
+    x = _hp(rng.standard_normal(n), 1800) * 0.35
+    drops = np.zeros(n)
+    for c in rng.uniform(0, d, int(d * 18)):
+        _add(drops, _bp(rng.standard_normal(int(0.015 * SR)), 2000, 7000) * _env(int(0.015 * SR), 0.0005, 0.004), c, rng.uniform(0.2, 0.8))
+    return _fade(x + drops, 0.4, 0.4)
+
+
+def amb_cuisine(rng, d):
+    n = int(d * SR)
+    x = _bp(rng.standard_normal(n), 2500, 9000) * 0.25
+    for c in rng.uniform(0, d, int(d * 40)):
+        _add(x, rng.standard_normal(int(0.004 * SR)) * _env(int(0.004 * SR), 0.0002, 0.001), c, rng.uniform(0.3, 1.0))
+    return _fade(x, 0.3, 0.4)
+
+
+def amb_bureau(rng, d):
+    n = int(d * SR)
+    x = _lp(_brown(rng, n), 300) * 0.25
+    for c in np.cumsum(rng.uniform(0.07, 0.22, int(d * 9))):
+        if c < d:
+            _add(x, _bp(rng.standard_normal(int(0.02 * SR)), 1500, 5000) * _env(int(0.02 * SR), 0.0005, 0.005), c, rng.uniform(0.15, 0.4))
+    return _fade(x, 0.3, 0.4)
+
+
+def amb_foule(rng, d):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = _bp(rng.standard_normal(n), 250, 1300) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t) * np.sin(2 * np.pi * 0.37 * t))
+    return _fade(x * 0.5, 0.4, 0.4)
+
+
+def caisse():
+    out = np.zeros(int(0.5 * SR))
+    for i in range(2):
+        tt = _t(0.09); _add(out, np.sign(np.sin(2 * np.pi * 2350 * tt)) * 0.4 * _env(len(tt), 0.002, 0.08), i * 0.16, 1)
+    return out
+
+
+def papier(rng):
+    n = int(0.55 * SR); t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 1200, 5000) * np.sin(np.pi * t / 0.55) ** 2
+
+
+def coeur():
+    out = np.zeros(int(0.8 * SR))
+    for at, g in ((0, 1), (0.26, 0.7)):
+        tt = _t(0.25); f = 48 + 30 * np.exp(-tt * 30)
+        _add(out, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 14), at, g)
+    return out
+
+
+AMBIANCES = {"metro": (amb_metro, 0.30), "pluie": (amb_pluie, 0.22), "cuisine": (amb_cuisine, 0.20), "bureau": (amb_bureau, 0.22), "foule": (amb_foule, 0.16)}
+
+
 def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None, piste_debut=0.0):
     """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime.
     piste : fichier musical fourni par l'utilisateur (remplace la musique générée), lu à partir de piste_debut.
@@ -246,8 +344,25 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None
                 note = chord[(beat * 4 + s16) % 3] + (12 if (beat + s16) % 4 == 3 else 0)
                 _add(music, pluck(_note(note)), tb + s16 * BEAT / 4, 0.07)
 
-    for at, kind in events:
-        if kind == "impact":
+    for ev in events:
+        at, kind = ev[0], ev[1]
+        dur = ev[2] if len(ev) > 2 else None
+        if kind.startswith("amb_") and kind[4:] in AMBIANCES:
+            f, g = AMBIANCES[kind[4:]]
+            _add(sfx, f(rng, max(0.5, dur or 2.0)), max(at, 0), g * (ev[3] if len(ev) > 3 else 1))
+        elif kind == "portes":
+            _add(sfx, portes(rng), at, 0.5)
+        elif kind == "cafe":
+            _add(sfx, cafe(rng), at, 0.35)
+        elif kind == "caisse":
+            _add(sfx, caisse(), at, 0.3)
+        elif kind == "papier":
+            _add(sfx, papier(rng), at, 0.4)
+        elif kind == "coeur":
+            _add(sfx, coeur(), at, 0.8)
+        elif kind == "whoosh_doux":
+            _add(sfx, whoosh(rng), max(at - 0.3, 0), 0.12)
+        elif kind == "impact":
             _add(sfx, impact(rng), at, 0.55)
         elif kind == "tick":
             _add(sfx, tick(), at, 0.25)
