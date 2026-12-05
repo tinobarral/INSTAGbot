@@ -193,7 +193,8 @@ def _load_track(fichier, debut, n):
 
 def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None, piste_debut=0.0):
     """events : liste de (instant_s, type) avec type parmi impact, tick, whoosh, pop, chime.
-    piste : fichier musical fourni par l'utilisateur (remplace la musique générée), lu à partir de piste_debut."""
+    piste : fichier musical fourni par l'utilisateur (remplace la musique générée), lu à partir de piste_debut.
+    mood="aucune" : pas de musique (voix et bruitages seulement, pour ajouter un son au moment de publier)."""
     if piste:
         mood = "piste"
     rng = np.random.default_rng(seed)
@@ -231,7 +232,7 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None
         lo = _lp(music, 700)
         w = np.clip(np.arange(n) / SR / 2.5, 0, 1)   # le filtre s'ouvre vite
         music = lo * (1 - w) + music * w
-    for b in (range(nb_bars) if mood not in ("sobre", "motion", "piste") else []):
+    for b in (range(nb_bars) if mood not in ("sobre", "motion", "piste", "aucune") else []):
         root, chord = prog[b % 4]
         t0 = b * bar
         _add(music, pad([_note(x - 12) for x in chord], bar + 0.3), t0, 0.16)
@@ -312,7 +313,7 @@ def make_audio(path, duree, events, seed=7, mood="tech", voices=None, piste=None
     # léger élargissement stéréo : retard de quelques ms sur un canal pour la musique
     d = int(0.012 * SR)
     left = mix
-    right = np.concatenate([np.zeros(d), mix[:-d]]) * 0.5 + mix * 0.5
+    right = mix if mood == "aucune" else np.concatenate([np.zeros(d), mix[:-d]]) * 0.5 + mix * 0.5   # voix seule : pas d'élargissement
     stereo = np.stack([left, right], axis=1)
     data = (stereo * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:

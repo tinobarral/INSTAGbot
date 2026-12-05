@@ -1,5 +1,5 @@
 // Écrans génériques (téléphone 720×1560 ou ordinateur 1280×800), pilotés par le script.
-// ecran = {type: verrouille|message|alerte|ok|liste|jauge|wifi|appel, …} ; k = avancement du plan (0 → 1)
+// ecran = {type: verrouille|message|alerte|ok|liste|jauge|wifi|cours|appel, …} ; k = avancement du plan (0 → 1)
 const F = "Montserrat, sans-serif";
 export const cl = v => Math.max(0, Math.min(1, v));
 const eo = k => 1 - Math.pow(1 - cl(k), 3);
@@ -129,6 +129,37 @@ export function drawScreen(ctx, W, H, e, k = 1, t = 0) {
         ctx.beginPath(); ctx.arc(lx, ly, px(14), Math.PI, 0); ctx.stroke(); ctx.fillStyle = "#8A94A8"; rr(ctx, lx - px(22), ly, px(44), px(34), px(6)); ctx.fill(); }
       ctx.globalAlpha = 1;
     });
+  } else if (ty === "cours") {          // appli de marché générique : le prix dégringole en direct
+    ctx.fillStyle = flat; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#F7931A"; ctx.beginPath(); ctx.arc(px(110), px(150), px(44), 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = `900 ${px(52)}px ${F}`; ctx.textAlign = "center"; ctx.fillText("B", px(110), px(169)); ctx.textAlign = "left";
+    [-9, 5].forEach(dx => { ctx.fillRect(px(110 + dx), px(116), px(5), px(12)); ctx.fillRect(px(110 + dx), px(168), px(5), px(12)); });   // les deux barres du symbole bitcoin
+    ctx.fillStyle = "#fff"; ctx.font = `800 ${px(40)}px ${F}`; ctx.fillText(e.titre || "Bitcoin", px(176), px(140));
+    ctx.fillStyle = "#8A94A8"; ctx.font = `600 ${px(26)}px ${F}`; ctx.fillText(e.sous_titre || "BTC · USD", px(176), px(182));
+    const a = e.de ?? 52200, b = e.a ?? 41980, q = eo(cl((k - 0.05) / 0.6)), j = q < 1 ? Math.sin(t * 37) * 0.004 * (1 - q) : 0;
+    const prix = (a + (b - a) * q) * (1 + j), pct = ((prix - a) / a) * 100;
+    ctx.fillStyle = q > 0.02 ? "#FF5A5A" : "#fff"; ctx.font = `900 ${px(110)}px ${F}`;
+    ctx.fillText(Math.round(prix).toLocaleString("fr-FR").replace(/ | /g, " ") + " $", px(60), px(390));
+    const lab = (pct < -0.05 ? "−" : "") + Math.abs(pct).toFixed(1).replace(".", ",") + " %";
+    ctx.font = `900 ${px(44)}px ${F}`; const lw = ctx.measureText(lab).width + px(60);
+    rr(ctx, px(60), px(436), lw, px(76), px(38)); ctx.fillStyle = "rgba(255,77,77,0.2)"; ctx.fill();
+    ctx.fillStyle = "#FF6B6B"; ctx.fillText(lab, px(90), px(490));
+    ctx.fillStyle = "#8A94A8"; ctx.font = `600 ${px(30)}px ${F}`; ctx.fillText(e.periode || "en 10 heures", px(80) + lw, px(488));
+    // courbe : quelques soubresauts puis la chute, tracée au fil du prix
+    const gx = px(40), gw = W - px(80), gy = px(640), gh = px(560), n = 60;
+    const pts = Array.from({ length: n + 1 }, (_, i) => { const f = i / n, base = f < 0.18 ? 0.06 * Math.sin(f * 40) : (f - 0.18) / 0.82;
+      return [gx + gw * f, gy + gh * (0.08 + 0.84 * Math.min(1, Math.max(0, base * (1 + 0.12 * Math.sin(i * 1.9)) + 0.03 * Math.sin(i * 2.7))))]; });
+    const m = Math.max(1, Math.round(n * q));
+    const gr = ctx.createLinearGradient(0, gy, 0, gy + gh); gr.addColorStop(0, "rgba(255,77,77,0.35)"); gr.addColorStop(1, "rgba(255,77,77,0)");
+    ctx.beginPath(); ctx.moveTo(pts[0][0], gy + gh); for (let i = 0; i <= m; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[m][0], gy + gh); ctx.closePath(); ctx.fillStyle = gr; ctx.fill();
+    ctx.beginPath(); for (let i = 0; i <= m; i++) i ? ctx.lineTo(pts[i][0], pts[i][1]) : ctx.moveTo(pts[i][0], pts[i][1]);
+    ctx.strokeStyle = "#FF4D4D"; ctx.lineWidth = px(9); ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(pts[m][0], pts[m][1], px(13), 0, 7); ctx.fill();
+    ctx.fillStyle = "#5C6780"; ctx.font = `600 ${px(26)}px ${F}`; (e.heures || []).forEach((h, i, arr) => { ctx.textAlign = i === 0 ? "left" : i === arr.length - 1 ? "right" : "center"; ctx.fillText(h, gx + gw * i / Math.max(1, arr.length - 1), gy + gh + px(56)); }); ctx.textAlign = "left";
+    // plus haut / plus bas de la période (cartes neutres, sans bouton d'achat ou de vente)
+    const fmt = v => Math.round(v).toLocaleString("fr-FR").replace(/ | /g, " ") + " $";
+    [["Plus haut", fmt(a), "#C9D3E6"], ["Plus bas", q > 0.98 ? fmt(b) : "…", "#FF7A7A"]].forEach(([s, v, c], i) => { const x = px(40) + i * (W / 2 - px(20)); rr(ctx, x, H - px(260), W / 2 - px(60), px(150), px(36)); ctx.fillStyle = "#1A2335"; ctx.fill();
+      ctx.fillStyle = "#8A94A8"; ctx.font = `600 ${px(28)}px ${F}`; ctx.fillText(s, x + px(30), H - px(205)); ctx.fillStyle = c; ctx.font = `800 ${px(40)}px ${F}`; ctx.fillText(v, x + px(30), H - px(145)); });
   } else if (ty === "appel") {
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     center("Appel entrant", px(260), 30, 600, "#C9D3E6"); center(e.nom || "Inconnu", px(360), 56, 800); center(e.numero || "", px(420), 32, 500, "#C9D3E6");

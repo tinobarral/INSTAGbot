@@ -36,6 +36,7 @@ function layoutCaption(txt, kws) {
 function buildCaptions() {
   if (DYN) {
     $("stage").classList.add("dyn");
+    if (S.format === "tiktok") $("stage").classList.add("tiktok");   // zones de l'interface TikTok : sous-titres et chiffre un peu plus loin des bords
     $("nums").innerHTML = plans.map((p, i) => p.chiffre ? `<div class="num ${p.chiffre.position || "haut"}" id="num${i}"><div class="v kw">${p.chiffre.valeur}</div><div class="u">${p.chiffre.unite || ""}</div></div>` : "").join("");
     return;
   }

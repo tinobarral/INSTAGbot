@@ -215,6 +215,13 @@ export function vaisselle(n) {
 }
 
 // ── Icônes plates animées (centrées sur 0,0, environ 460 px) ─────────────────────────────
+// pièce bitcoin (le symbole est dessiné : « B » + deux barres, pour ne pas dépendre d'une police)
+export function btcSVG(r) {
+  const b = (x, y) => `<rect x="${x}" y="${y}" width="${r * 0.11}" height="${r * 0.24}" rx="${r * 0.04}" fill="#FFFFFF"/>`;
+  return `<circle r="${r}" fill="#D9780C"/><circle r="${r * 0.86}" fill="#F7931A"/>
+    <text y="${r * 0.37}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${r * 1.04}" fill="#FFFFFF">B</text>
+    ${b(-r * 0.2, -r * 0.66)}${b(r * 0.06, -r * 0.66)}${b(-r * 0.2, r * 0.42)}${b(r * 0.06, r * 0.42)}`;
+}
 export function iconeSVG(nom, u, k, o = {}) {
   const pop = back(cl(u / 0.45));
   const g = inner => `<g transform="scale(${0.3 + 0.7 * pop})">${inner}</g>`;
@@ -339,6 +346,69 @@ export function iconeSVG(nom, u, k, o = {}) {
       s += `<circle cx="${X(h)}" cy="${Y(val[h])}" r="14" fill="#FFFFFF"/><circle cx="${X(h)}" cy="${Y(val[h])}" r="26" fill="${B}" opacity=".35"/>
         <text x="${Math.min(X(h), 170)}" y="${Y(val[h]) - 34}" text-anchor="middle" font-family="Anton" font-size="44" fill="#FFFFFF" opacity="${(o.notes || []).some(([i]) => h > i - 2 && h < i + 22) ? 0 : 1}">${fmt(val[h])}</text>`;
       return g(s);
+    }
+    case "escalier": {      // la pièce bitcoin dévale les marches, du record au plus bas ; departs = [sommet, plus bas, pourcentage]
+      const ks = o.departs || [0.1, 0.4, 0.75], n = 5, w = 112, x0 = -280, y0 = -150, dh = 88, r = 50;
+      let st = `<path d="M${x0} 300 V${y0}`;
+      for (let i = 0; i < n; i++) st += ` H${x0 + (i + 1) * w}${i < n - 1 ? ` V${y0 + (i + 1) * dh}` : ""}`;
+      st += ` V300 Z" fill="#1D2949"/>`;
+      for (let i = 0; i < n; i++) st += `<rect x="${x0 + i * w}" y="${y0 + i * dh - 6}" width="${w}" height="12" rx="6" fill="#3A4A70"/>`;
+      const s = cl((k - ks[0] - 0.04) / Math.max(0.05, ks[1] - ks[0])) * (n - 1), i = Math.min(n - 2, Math.floor(s)), f = s - i;
+      const cx = x0 + w / 2 + (i + f) * w, cy = y0 + (i + eio(f)) * dh - r - 70 * Math.sin(Math.PI * f) * (s < n - 1 ? 1 : 0);
+      const arrive = cl((k - ks[1]) * 8), haut = eo(cl((k - ks[0] + 0.02) * 6)), pc = back(cl((k - ks[2]) / 0.12));
+      return g(`${st}
+        <g opacity="${haut}" transform="translate(${x0} ${y0 - 150})"><text y="0" font-family="Anton" font-size="84" fill="#FFFFFF">${o.haut || "126 000 $"}</text>
+          <rect y="22" width="300" height="46" rx="23" fill="#F7931A"/><text x="150" y="54" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="24" fill="#0B1220">${o.haut_label || "RECORD · OCT. 2025"}</text></g>
+        <g opacity="${arrive}" transform="translate(${x0 + n * w} ${y0 + (n - 1) * dh - 175})"><text text-anchor="end" font-family="Anton" font-size="84" fill="#FF5A5A">${o.bas || "41 980 $"}</text>
+          <rect x="-260" y="22" width="260" height="46" rx="23" fill="#FF4D4D"/><text x="-130" y="54" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="24" fill="#FFFFFF">${o.bas_label || "PLUS BAS"}</text></g>
+        <g transform="translate(${cx} ${cy}) rotate(${s * 90})">${btcSVG(r)}</g>
+        <g transform="translate(110 -175) rotate(-8) scale(${Math.max(0.001, pc)})" opacity="${cl(pc * 2)}"><rect x="-170" y="-78" width="340" height="140" rx="26" fill="none" stroke="#FF4D4D" stroke-width="10"/>
+          <text y="38" text-anchor="middle" font-family="Anton" font-size="112" fill="#FF4D4D">${o.pct || "−67 %"}</text></g>`);
+    }
+    case "taux": {          // banque centrale générique, flèche des taux qui grimpe, la pièce bitcoin éjectée ; departs = [flèche, éjection]
+      const ks = o.departs || [0.15, 0.6], fl = eo(cl((k - ks[0]) / 0.25)), ej = eio(cl((k - ks[1]) / 0.35)), p = 1 + 0.05 * Math.sin(u * 6);
+      const col = [-150, -50, 50, 150].map(x => `<rect x="${x - 24}" y="-10" width="48" height="190" rx="8" fill="#C9D3E6"/>`).join("");
+      return g(`<circle cy="40" r="300" fill="${B}" opacity=".08"/>
+        <path d="M-240 -40 L0 -160 L240 -40 Z" fill="#F4F6FA"/><rect x="-230" y="-44" width="460" height="34" rx="6" fill="#F4F6FA"/>${col}
+        <rect x="-250" y="180" width="500" height="30" rx="8" fill="#F4F6FA"/><rect x="-280" y="210" width="560" height="30" rx="8" fill="#C9D3E6"/>
+        <g transform="translate(0 -70) scale(${p})"><text y="22" text-anchor="middle" font-family="Anton" font-size="78" fill="#0B1220">%</text></g>
+        <g transform="translate(200 -170)" opacity="${cl(fl * 3)}"><path d="M0 ${-260 * fl} L-56 ${-260 * fl + 70} H-22 V40 H22 V${-260 * fl + 70} H56 Z" fill="#FF4D4D"/></g>
+        <g transform="translate(${-200 - 260 * ej} ${-200 + 520 * ej * ej}) rotate(${-200 * ej})" opacity="${1 - cl((ej - 0.7) * 3.3)}">${btcSVG(62)}</g>
+        <g opacity="${cl((k - ks[0]) * 6)}"><rect x="-120" y="270" width="240" height="56" rx="28" fill="#FF4D4D"/><text y="309" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="#fff">${o.label || "TAUX ↑"}</text></g>`);
+    }
+    case "fuite": {         // coffre ouvert, billets qui s'échappent, compteur des sorties ; departs = [compteur, tampon]
+      const ks = o.departs || [0.2, 0.7], c = eo(cl((k - ks[0]) / 0.3)), tp = back(cl((k - ks[1]) / 0.14)), v = (o.valeur || 6.2) * c;
+      let billets = "";
+      for (let i = 0; i < 9; i++) { const q = (u * 0.7 + i / 9) % 1, x = -100 + 420 * q, y = -110 - 170 * Math.sin(q * Math.PI) + (i % 3) * 40, op = q < 0.85 ? 1 : (1 - q) / 0.15;
+        billets += `<g transform="translate(${x} ${y}) rotate(${-20 + 60 * q + i * 9})" opacity="${op * cl(u * 2)}"><rect x="-46" y="-24" width="92" height="48" rx="8" fill="#2FA36B"/><rect x="-38" y="-16" width="76" height="32" rx="6" fill="none" stroke="#9BE3BE" stroke-width="3"/><text y="11" text-anchor="middle" font-family="Anton" font-size="30" fill="#E9FFF2">$</text></g>`; }
+      const roue = Array.from({ length: 3 }, (_, j) => `<rect x="-4" y="-38" width="8" height="76" rx="4" fill="#E6ECF5" transform="rotate(${j * 60 + u * 50})"/>`).join("");
+      return g(`<circle cy="-80" r="270" fill="#2FA36B" opacity=".07"/>
+        <rect x="-230" y="60" width="46" height="26" rx="6" fill="#3A4A70"/><rect x="0" y="60" width="46" height="26" rx="6" fill="#3A4A70"/>
+        <rect x="-260" y="-280" width="330" height="350" rx="30" fill="#5C6E8F"/><rect x="-236" y="-256" width="282" height="302" rx="18" fill="#0B1220"/>
+        <rect x="-214" y="-30" width="90" height="34" rx="6" fill="#D9A32E"/><rect x="-118" y="-30" width="90" height="34" rx="6" fill="#D9A32E" opacity="${1 - cl((k - 0.5) * 3)}"/><rect x="-170" y="-62" width="90" height="34" rx="6" fill="#F3C14B" opacity="${1 - cl((k - 0.3) * 3)}"/>
+        <path d="M-260 -280 L-372 -236 V30 L-260 70 Z" fill="#7A8FB0" stroke="#9AB0D0" stroke-width="8" stroke-linejoin="round"/>
+        <g transform="translate(-316 -104) scale(0.8 1)"><circle r="44" fill="none" stroke="#E6ECF5" stroke-width="9"/>${roue}<circle r="12" fill="#E6ECF5"/></g>
+        ${billets}
+        <text x="0" y="200" text-anchor="middle" font-family="Anton" font-size="120" fill="#FF5A5A">−${v.toFixed(1).replace(".", ",")} Md$</text>
+        <text x="0" y="262" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#9AB0D0" letter-spacing="2">${o.label || "SORTIS DES ETF BITCOIN · NOVEMBRE"}</text>
+        <g transform="translate(190 -250) rotate(10) scale(${Math.max(0.001, tp)})" opacity="${cl(tp * 2)}"><rect x="-130" y="-46" width="260" height="92" rx="18" fill="none" stroke="#FF4D4D" stroke-width="9"/><text y="22" text-anchor="middle" font-family="Anton" font-size="62" fill="#FF4D4D">RECORD</text></g>`);
+    }
+    case "dominos": {       // une alerte fait tomber le premier domino, puis tous les autres ; departs = [alerte, chute, fin]
+      const ks = o.departs || [0.15, 0.45, 0.8], n = 6, w = 58, h = 210, sp = 98, xb = -(n - 1) * sp / 2, base = 150;
+      const al = back(cl((k - ks[0]) / 0.16)), d0 = ks[1] - 0.03, d1 = Math.max(d0 + 0.1, ks[2] - 0.08);
+      let s = `<rect x="-330" y="${base}" width="660" height="14" rx="7" fill="#2E3A55"/>`;
+      for (let i = n - 1; i >= 0; i--) {
+        const a = d0 + (d1 - d0) * i / n, e = eio(cl((k - a) / ((d1 - d0) / n * 1.6))), ang = (i === n - 1 ? 84 : 64) * e, x = xb + i * sp;
+        s += `<g transform="rotate(${ang} ${x + w / 2} ${base})"><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" rx="12" fill="#F4F6FA"/>
+          <rect x="${x - w / 2 + 6}" y="${base - h / 2 - 3}" width="${w - 12}" height="6" rx="3" fill="#C9D3E6"/>
+          <g transform="translate(${x} ${base - h * 0.75})">${btcSVG(20)}</g><circle cx="${x}" cy="${base - h * 0.25}" r="9" fill="#FF4D4D"/></g>`;
+      }
+      const fin = back(cl((k - ks[2]) / 0.14));
+      return g(`<circle cy="20" r="300" fill="#FF4D4D" opacity=".07"/>${s}
+        <g transform="translate(${xb - 40} -210) scale(${Math.max(0.001, al)})" opacity="${cl(al * 2)}">
+          <circle r="64" fill="#7C5CFF"/><g stroke="#fff" stroke-width="7" fill="none"><ellipse rx="46" ry="16"/><ellipse rx="46" ry="16" transform="rotate(60)"/><ellipse rx="46" ry="16" transform="rotate(-60)"/></g><circle r="9" fill="#fff"/>
+          <rect x="80" y="-30" width="300" height="60" rx="30" fill="#7C5CFF"/><text x="230" y="11" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" fill="#fff">${o.alerte || "ALERTE QUANTIQUE"}</text></g>
+        <g transform="translate(0 255) scale(${Math.max(0.001, fin)})" opacity="${cl(fin * 2)}"><rect x="-250" y="-44" width="500" height="88" rx="44" fill="#FF4D4D"/><text y="15" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="42" fill="#fff">${o.label || "VENTES FORCÉES"}</text></g>`);
     }
     default: return g(`<circle r="200" fill="${B}"/>`);
   }

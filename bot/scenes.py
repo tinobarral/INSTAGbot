@@ -204,8 +204,9 @@ def make_scene_reel(post, out_path, cfg, frames=None):
         voices = [(tim["plans"][i]["voix"], vo[i][0]) for i in sorted(vo)]
         mus = cfg.get("musique_reels") or {}
         piste = ROOT / mus["fichier"] if mus.get("fichier") else None
-        wav = audio.make_audio(str(tmp / "son.wav"), tim["duree"], events, mood="motion",
-                               piste=piste if piste and piste.exists() else None, piste_debut=mus.get("debut", 0.0), voices=voices or None)
+        sans = sc.get("musique") is False      # ex. vidéo TikTok : le son tendance est ajouté à la publication
+        wav = audio.make_audio(str(tmp / "son.wav"), tim["duree"], events, mood="aucune" if sans else "motion",
+                               piste=None if sans else (piste if piste and piste.exists() else None), piste_debut=mus.get("debut", 0.0), voices=voices or None)
         tmp_out = out_path + ".tmp.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "f/f_%04d.jpg"), "-i", wav,
                         "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",

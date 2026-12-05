@@ -1,0 +1,165 @@
+{
+ "slug": "tiktok_bitcoin_chute",
+ "format": "tiktok",
+ "pilier": "Business",
+ "angle": "Explainer",
+ "categorie": "BUSINESS",
+ "titre": "Pourquoi le bitcoin s'effondre",
+ "note": "Vidéo TikTok demandée par l'utilisateur le 05/12 (illustration, ~30 s, Hugo, sans musique). L'utilisateur la publie lui-même sur TikTok : ne pas planifier sur Instagram.",
+ "scenes": {
+  "style": "illustration",
+  "musique": false,
+  "plans": [
+   {
+    "type": "telephone",
+    "perso": "alex",
+    "decor": "salon",
+    "pouce": "aucun",
+    "ecran": {
+     "type": "cours",
+     "titre": "Bitcoin",
+     "sous_titre": "BTC · USD",
+     "de": 52200,
+     "a": 41980,
+     "periode": "en 10 heures",
+     "heures": [
+      "Vendredi soir",
+      "Samedi matin"
+     ]
+    },
+    "texte": "−20 % en une nuit",
+    "voix": "En une nuit, le bitcoin a perdu près de vingt pour cent.",
+    "affichage": {
+     "vingt pour cent": "20 %"
+    },
+    "mots_cles": [
+     "20 %"
+    ]
+   },
+   {
+    "type": "icone",
+    "icone": "escalier",
+    "decor": "salon",
+    "options": {
+     "haut": "126 000 $",
+     "haut_label": "RECORD · OCT. 2025",
+     "bas": "41 980 $",
+     "bas_label": "5 DÉC. 2026",
+     "pct": "−67 %",
+     "synchro": [
+      "126 000 $",
+      "42 000 $",
+      "Pourquoi"
+     ]
+    },
+    "texte": "126 000 $ → moins de 42 000 $",
+    "voix": "Cent vingt-six mille dollars au sommet. Moins de quarante-deux mille cette nuit. Pourquoi ?",
+    "affichage": {
+     "Cent vingt-six mille dollars": "126 000 $",
+     "quarante-deux mille": "42 000 $"
+    },
+    "mots_cles": [
+     "126 000 $",
+     "42 000 $"
+    ]
+   },
+   {
+    "type": "icone",
+    "icone": "taux",
+    "decor": "bureau",
+    "options": {
+     "synchro": [
+      "remontent",
+      "risqué"
+     ]
+    },
+    "texte": "1. Les taux remontent",
+    "voix": "Un : les taux remontent. Quand l'argent coûte cher, on lâche ce qui est risqué.",
+    "affichage": {
+     "Un": "1."
+    },
+    "mots_cles": [
+     "taux",
+     "risqué"
+    ]
+   },
+   {
+    "type": "icone",
+    "icone": "fuite",
+    "decor": "bureau",
+    "options": {
+     "valeur": 6.2,
+     "synchro": [
+      "6 milliards",
+      "Record"
+     ]
+    },
+    "texte": "2. Les gros fonds partent",
+    "voix": "Deux : les gros fonds partent. Six milliards sortis des ETF bitcoin en novembre. Record.",
+    "affichage": {
+     "Deux": "2.",
+     "Six milliards": "6 milliards"
+    },
+    "mots_cles": [
+     "6 milliards",
+     "Record"
+    ]
+   },
+   {
+    "type": "icone",
+    "icone": "dominos",
+    "decor": "bureau",
+    "options": {
+     "synchro": [
+      "quantiques",
+      "crédit",
+      "cascade"
+     ]
+    },
+    "texte": "3. La panique",
+    "voix": "Trois : la panique. Une alerte sur les ordinateurs quantiques, et ceux qui ont acheté à crédit doivent vendre. En cascade.",
+    "affichage": {
+     "Trois": "3."
+    },
+    "mots_cles": [
+     "panique",
+     "quantiques",
+     "crédit"
+    ]
+   },
+   {
+    "type": "scene",
+    "decor": "salon",
+    "perso": "alex",
+    "posture": "assis",
+    "geste": "telephone",
+    "emotion": "inquiet",
+    "ecran_mini": "alerte",
+    "chiffre": {
+     "valeur": "9 DÉC.",
+     "unite": "DÉCISION DE LA FED",
+     "position": "haut"
+    },
+    "texte": "Prochain test : la Fed, le 9 décembre",
+    "voix": "Prochain test : la Fed, le neuf décembre. Abonne-toi pour la suite.",
+    "affichage": {
+     "neuf décembre": "9 décembre"
+    },
+    "mots_cles": [
+     "9 décembre"
+    ]
+   }
+  ],
+  "format": "tiktok"
+ },
+ "caption": "Le bitcoin a perdu près de 20 % en une nuit. Voici pourquoi 👇\n\n1. Les taux remontent : la Fed a relevé ses taux en septembre, et une nouvelle hausse est attendue le 9 décembre.\n2. Les gros fonds partent : 6,2 milliards de dollars sont sortis des ETF bitcoin américains en novembre, un record.\n3. La panique : après une alerte de la NSA sur les ordinateurs quantiques, plus de 3,6 milliards de dollars de positions achetées à crédit ont été liquidées en 24 h.\n\nDu record de 126 000 $ (octobre 2025) au plus bas de 41 980 $ ce 5 décembre : −67 %.\n\nCe n'est pas un conseil en investissement.\n\nSources : CoinDesk, Cryptoticker, FinScans, BitcoinWorld, Admiral Markets, TMGM\n\n#bitcoin #crypto #bourse #finance #savoirparaitre",
+ "sources": [
+  "finscans.com 05/12/2026 (52 200 $ → 41 980 $ en 10 h)",
+  "forex.quebec 05/12/2026 (près de 20 % en 10 h)",
+  "kucoin.com (record 126 210 $ le 06/10/2025)",
+  "coinstats / BitcoinWorld 02/12/2026 (ETF : −6,2 Md$ en novembre, record)",
+  "admiralmarkets.com (Fed : hausse le 16/09/2026, décision le 09/12/2026)",
+  "mitrade / beincrypto 03/12/2026 (alerte de la NSA)",
+  "tmgm.com 05/12/2026 (3,65 Md$ de liquidations)"
+ ]
+}
