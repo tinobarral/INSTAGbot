@@ -1,0 +1,113 @@
+{
+  "slug": "streaming_plus_cher",
+  "jour": "2026-12-06",
+  "format": "carrousel",
+  "pilier": "Tech",
+  "categorie": "TECH",
+  "source_media": "iPhoneSoft, Ariase, Selectra, Clubic, JeChange",
+  "cover": {
+    "titre": "Streaming : Netflix a pris 67 %, et ce n'est pas fini",
+    "mot_cle": "67 %",
+    "mots_cles": [
+      "67 %"
+    ],
+    "sous_titre": "Glisse pour voir"
+  },
+  "carrousel": {
+    "slides": [
+      {
+        "titre": "Netflix : de 8,99 € à 14,99 € par mois",
+        "mots_cles": [
+          "14,99 €"
+        ],
+        "icone": "graphique",
+        "texte": "L'offre Standard coûtait 8,99 € quand Netflix est arrivé en France, en 2014. Elle est à 14,99 € depuis avril 2025 : **+67 %**. Et pour la 4K, il faut l'offre Premium à 21,99 €."
+      },
+      {
+        "titre": "Disney+ : 6,99 € hier, 10,99 € aujourd'hui",
+        "mots_cles": [
+          "10,99 €"
+        ],
+        "icone": "etincelles",
+        "texte": "En 2020, Disney+ avait une seule offre à 6,99 €. Ce prix correspond aujourd'hui à la formule **avec publicité**. Sans pub, compte 10,99 € par mois."
+      },
+      {
+        "titre": "Prime Video : la pub, sauf si tu paies",
+        "mots_cles": [
+          "la pub"
+        ],
+        "icone": "oeil",
+        "texte": "Depuis 2024, Prime Video diffuse de la publicité par défaut. Pour la retirer, il faut ajouter **1,99 € par mois** à l'abonnement Prime, déjà à 6,99 € par mois ou 69,90 € par an."
+      },
+      {
+        "titre": "Canal+ : les options grimpent en janvier",
+        "mots_cles": [
+          "en janvier"
+        ],
+        "icone": "calendrier",
+        "texte": "Dès la facture de janvier 2027, la location du décodeur passe de 7 à 8 € et un écran en plus de 5 à 7 € par mois. **L'abonnement principal ne bouge pas.**"
+      },
+      {
+        "titre": "La TVA de la télé payante a failli doubler",
+        "mots_cles": [
+          "doubler"
+        ],
+        "icone": "alerte",
+        "texte": "Le budget 2027 prévoyait de passer de 10 à 20 % la TVA de la télé payante, comme Canal+. Le Sénat a supprimé cette hausse le 26 novembre : **la version finale du budget est attendue en décembre**."
+      },
+      {
+        "titre": "Le réflexe : un seul abonnement à la fois",
+        "mots_cles": [
+          "un seul abonnement"
+        ],
+        "icone": "euro",
+        "texte": "Les offres sans engagement se résilient à tout moment. Garde **celle que tu regardes vraiment** ce mois-ci et change le mois suivant. Chez Canal+, les options se résilient sans frais."
+      }
+    ],
+    "fin": {
+      "titre": "Enregistre-le avant ta prochaine facture",
+      "mots_cles": [
+        "Enregistre-le"
+      ],
+      "texte": "Et envoie-le à quelqu'un qui paie **trois plateformes** sans les regarder."
+    }
+  },
+  "photo": {
+    "banque": false,
+    "entite": "TV remote control",
+    "ambiance": "salon soir écran télévision lumière bleue"
+  },
+  "caption": "Ta plateforme préférée vient encore d'augmenter ? Tu n'as pas rêvé. 📺\n\nCe qu'il faut savoir\n→ Netflix Standard est passé de 8,99 € à son arrivée en France, en 2014, à 14,99 € aujourd'hui : +67 %.\n→ Disney+ avait une offre unique à 6,99 € en 2020. Sans pub, c'est désormais 10,99 € par mois.\n→ Prime Video diffuse de la pub par défaut depuis 2024 : 1,99 € de plus par mois pour la retirer.\n→ Chez Canal+, la location du décodeur passe de 7 à 8 € et un écran en plus de 5 à 7 € dès janvier 2027.\n→ Le budget 2027 prévoyait de doubler la TVA de la télé payante (de 10 à 20 %). Le Sénat a supprimé la mesure le 26 novembre ; la version finale du budget est attendue en décembre.\n\nCe que ça change pour toi\nLes offres sans engagement se résilient à tout moment : garde celle que tu regardes vraiment ce mois-ci, et change le mois suivant. Chez Canal+, les options se résilient sans frais.\n\nCombien de plateformes tu paies en ce moment ?\n\nSources : iPhoneSoft, Ariase, L'Éclaireur Fnac, Selectra, Clubic, JeChange, Univers Freebox\n\n#streaming #netflix #abonnement #budget #savoirparaitre",
+  "sources": [
+    "https://iphonesoft.fr/2026/09/27/netflix-prime-video-disney-streaming-devenu-hors-prix-2026",
+    "https://www.ariase.com/streaming/actualite/netflix-est-devenu-tres-cher-pourtant-ses-abonnes-sont-ceux-qui-resilient-le-moins",
+    "https://www.ariase.com/streaming/actualite/netflix-va-t-il-augmenter-ses-prix-cet-ete-en-france",
+    "https://leclaireur.fnac.com/article/627476-quels-sont-les-nouveaux-tarifs-des-formules-dabonnement-a-disney/",
+    "https://selectra.info/telecom/actualites/marche/disney-plus-publicite-formules-sans-pub",
+    "https://selectra.info/telecom/tv/svod/prime-video",
+    "https://www.clubic.com/actualite-523647-la-publicite-arrive-sur-amazon-prime-video-mais-en-payant-plus-cher-vous-pourrez-vous-en-debarrasser-ce-qu-on-sait.html",
+    "https://www.jechange.fr/telecom/internet/news/canal-plus-options-hausse-1er-janvier-2027-decodeur-8-euros-ecran-7-euros",
+    "https://www.universfreebox.com/article/601500/canal-annonce-plusieurs-hausses-de-prix-a-ses-abonnes/amp",
+    "https://selectra.info/telecom/actualites/marche/tva-abonnement-tele-senat-supprime-hausse-2027",
+    "https://clubic.com//actualite-641548-le-senat-supprime-la-hausse-de-tva-sur-les-abonnements-canal.html"
+  ],
+  "caption_final": "Ta plateforme préférée vient encore d'augmenter ? Tu n'as pas rêvé. 📺\n\nCe qu'il faut savoir\n→ Netflix Standard est passé de 8,99 € à son arrivée en France, en 2014, à 14,99 € aujourd'hui : +67 %.\n→ Disney+ avait une offre unique à 6,99 € en 2020. Sans pub, c'est désormais 10,99 € par mois.\n→ Prime Video diffuse de la pub par défaut depuis 2024 : 1,99 € de plus par mois pour la retirer.\n→ Chez Canal+, la location du décodeur passe de 7 à 8 € et un écran en plus de 5 à 7 € dès janvier 2027.\n→ Le budget 2027 prévoyait de doubler la TVA de la télé payante (de 10 à 20 %). Le Sénat a supprimé la mesure le 26 novembre ; la version finale du budget est attendue en décembre.\n\nCe que ça change pour toi\nLes offres sans engagement se résilient à tout moment : garde celle que tu regardes vraiment ce mois-ci, et change le mois suivant. Chez Canal+, les options se résilient sans frais.\n\nCombien de plateformes tu paies en ce moment ?\n\nSources : iPhoneSoft, Ariase, L'Éclaireur Fnac, Selectra, Clubic, JeChange, Univers Freebox\n📸 Photo : Taken by the uploader, w:es:Usuario:Barcex / CC BY-SA 3.0 (Wikimedia Commons)\n\n#streaming #netflix #abonnement #budget #savoirparaitre",
+  "photo_info": {
+    "path": "/home/runner/work/INSTAGbot/INSTAGbot/posts/2026-12-06_streaming_plus_cher/background.jpg",
+    "credit": "Photo : Taken by the uploader, w:es:Usuario:Barcex / CC BY-SA 3.0 (Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:AverMedia_RM-RH_Remote_control_(white_background)_edit.jpg"
+  },
+  "photo_log": [
+    "banque : désactivée pour ce post"
+  ],
+  "slides_files": [
+    "slide_1.jpg",
+    "slide_2.jpg",
+    "slide_3.jpg",
+    "slide_4.jpg",
+    "slide_5.jpg",
+    "slide_6.jpg",
+    "slide_7.jpg",
+    "slide_8.jpg"
+  ]
+}

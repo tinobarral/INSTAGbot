@@ -1,0 +1,143 @@
+{
+  "slug": "train_noel_prix",
+  "jour": "2026-12-06",
+  "format": "reel",
+  "pilier": "Business",
+  "angle": "Explainer",
+  "categorie": "BUSINESS",
+  "source_media": "SNCF Voyageurs, Ouest-France, Le Journal de l'économie",
+  "cover": {
+    "titre": "Pourquoi ton billet de train change de prix",
+    "mot_cle": "change de prix",
+    "mots_cles": [
+      "change de prix"
+    ],
+    "sous_titre": ""
+  },
+  "photo": {
+    "banque": false,
+    "entite": "",
+    "ambiance": "train grande vitesse quai de gare hiver"
+  },
+  "motion": {
+    "accroche": {
+      "texte": "Même train, même place… pas le même prix",
+      "mots_cles": [
+        "pas le même prix"
+      ],
+      "icone": "smartphone",
+      "voix": "Ton billet de train pour Noël a encore pris quelques euros depuis hier ?"
+    },
+    "etapes": [
+      {
+        "texte": "Chaque train a plusieurs niveaux de prix",
+        "mots_cles": [
+          "niveaux de prix"
+        ],
+        "visuel": {
+          "type": "etapes",
+          "items": [
+            {
+              "icone": "euro",
+              "label": "Petit prix"
+            },
+            {
+              "icone": "euro",
+              "label": "Prix moyen"
+            },
+            {
+              "icone": "euro",
+              "label": "Prix fort"
+            }
+          ]
+        },
+        "voix": "Chaque train a plusieurs niveaux de prix, avec un nombre de places limité à chacun."
+      },
+      {
+        "texte": "Les places les moins chères partent en premier",
+        "mots_cles": [
+          "moins chères"
+        ],
+        "visuel": {
+          "type": "tendance",
+          "sens": "hausse",
+          "label": "Le prix affiché grimpe quand le train se remplit"
+        },
+        "voix": "Les moins chères partent en premier. Ensuite, tu vois le niveau suivant."
+      },
+      {
+        "texte": "Ce n'est pas ta visite qui fait monter le prix",
+        "mots_cles": [
+          "ta visite"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "oeil",
+          "effet": "doute",
+          "label": "Ce sont les petits prix qui disparaissent"
+        },
+        "voix": "Ce n'est pas ta visite qui fait grimper le prix : ce sont les petits prix qui disparaissent."
+      },
+      {
+        "texte": "Pour Noël, les ventes ont ouvert le 30 septembre",
+        "mots_cles": [
+          "30 septembre"
+        ],
+        "visuel": {
+          "type": "icone",
+          "icone": "calendrier",
+          "label": "Trajets à partir du 13 décembre"
+        },
+        "voix": "Pour Noël, les ventes ont ouvert le trente septembre."
+      },
+      {
+        "texte": "L'astuce : pose une option pour bloquer le prix",
+        "mots_cles": [
+          "bloquer le prix"
+        ],
+        "visuel": {
+          "type": "flux",
+          "de": {
+            "icone": "smartphone",
+            "label": "Appli SNCF Connect"
+          },
+          "vers": {
+            "icone": "cadenas",
+            "label": "Prix bloqué"
+          }
+        },
+        "voix": "L'astuce : dans l'appli, pose une option pour bloquer le prix, le temps de te décider."
+      }
+    ],
+    "fin": {
+      "texte": "Tu as déjà payé ton billet plein pot ?",
+      "mots_cles": [
+        "plein pot"
+      ],
+      "voix": "Tu as déjà payé plein pot ? Envoie ça à quelqu'un qui rentre pour Noël."
+    }
+  },
+  "caption": "Hier, ton billet pour Noël était moins cher ? Ce n'est pas un bug. 🚄\n\nCe qu'il faut savoir\n→ La SNCF pratique le yield management : plus un train se remplit, plus les prix y sont élevés.\n→ Chaque train a plusieurs niveaux de prix, avec un nombre limité de places à chacun. Les moins chères partent en premier.\n→ Le prix qui grimpe entre deux visites, ce sont donc surtout les petits prix qui disparaissent.\n→ Pour les fêtes, les ventes ont ouvert le 30 septembre, pour les trajets à partir du 13 décembre.\n\nCe que ça change pour toi\nDans l'appli SNCF Connect, tu peux poser une option pour bloquer le prix d'un billet le temps de te décider, et activer les alertes petits prix. Avec une carte Avantage, le prix des TGV INOUI est plafonné.\n\nTu as déjà payé ton billet plein pot ?\n\nSources : SNCF Voyageurs, SNCF Connect, Ouest-France, Le Journal de l'économie, FranceTransactions\n\n#train #sncf #noel #bonplan #savoirparaitre",
+  "sources": [
+    "https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/en-france/actualites/reservez-vos-billets-pour-les-fetes-de-fin-dannee/",
+    "https://apps.apple.com/FR/app/id343889987",
+    "https://www.ouest-france.fr/economie/transports/sncf/noel-on-a-regarde-les-prix-des-billets-de-train-sncf-pendant-deux-mois-voici-ce-quon-a-appris-e2e8e8fe-b3e8-11ef-92cc-87419da1008e",
+    "https://www.journaldeleconomie.fr/billets-tgv-sncf-ventes-jusquen-juillet/",
+    "https://www.francetransactions.com/idees-recues/prix-billets-train-sncf.html",
+    "https://www.senioractu.com/La-SNCF-ouvre-sa-billetterie-de-Noel-et-les-prix-grimpent-vite-apres-60-ans-votre-carte-Avantage-plafonne-votre-billet_a28106.html",
+    "https://www.economiematin.fr/?p=232915",
+    "https://www.traincomplet.fr/blog/billet-train-derniere-minute"
+  ],
+  "caption_final": "Hier, ton billet pour Noël était moins cher ? Ce n'est pas un bug. 🚄\n\nCe qu'il faut savoir\n→ La SNCF pratique le yield management : plus un train se remplit, plus les prix y sont élevés.\n→ Chaque train a plusieurs niveaux de prix, avec un nombre limité de places à chacun. Les moins chères partent en premier.\n→ Le prix qui grimpe entre deux visites, ce sont donc surtout les petits prix qui disparaissent.\n→ Pour les fêtes, les ventes ont ouvert le 30 septembre, pour les trajets à partir du 13 décembre.\n\nCe que ça change pour toi\nDans l'appli SNCF Connect, tu peux poser une option pour bloquer le prix d'un billet le temps de te décider, et activer les alertes petits prix. Avec une carte Avantage, le prix des TGV INOUI est plafonné.\n\nTu as déjà payé ton billet plein pot ?\n\nSources : SNCF Voyageurs, SNCF Connect, Ouest-France, Le Journal de l'économie, FranceTransactions\n\n#train #sncf #noel #bonplan #savoirparaitre",
+  "photo_info": null,
+  "photo_log": [
+    "banque : désactivée pour ce post",
+    "wikimedia : aucun résultat",
+    "unsplash : aucun résultat",
+    "pexels : secret PEXELS_API_KEY absent",
+    "pexels : aucun résultat"
+  ],
+  "slides_files": [
+    "slide_1.jpg"
+  ]
+}

@@ -223,5 +223,49 @@
       "https://www.actualitefrance.com/actualites/hausse-prix-alimentaires-2027/"
     ],
     "banque": null
+  },
+  {
+    "date": "2026-12-06",
+    "dir": "2026-12-06_regle_2_minutes",
+    "sources": [
+      "https://time.com/4242052/2-minute-rule-procrastinating",
+      "https://jamesclear.com/?p=40545",
+      "https://todoist.com/es/inspiration/two-minute-rule",
+      "https://thedigitalprojectmanager.com/fr/productivite/regle-des-2-minutes/"
+    ],
+    "banque": null
+  },
+  {
+    "date": "2026-12-06",
+    "dir": "2026-12-06_streaming_plus_cher",
+    "sources": [
+      "https://iphonesoft.fr/2026/09/27/netflix-prime-video-disney-streaming-devenu-hors-prix-2026",
+      "https://www.ariase.com/streaming/actualite/netflix-est-devenu-tres-cher-pourtant-ses-abonnes-sont-ceux-qui-resilient-le-moins",
+      "https://www.ariase.com/streaming/actualite/netflix-va-t-il-augmenter-ses-prix-cet-ete-en-france",
+      "https://leclaireur.fnac.com/article/627476-quels-sont-les-nouveaux-tarifs-des-formules-dabonnement-a-disney/",
+      "https://selectra.info/telecom/actualites/marche/disney-plus-publicite-formules-sans-pub",
+      "https://selectra.info/telecom/tv/svod/prime-video",
+      "https://www.clubic.com/actualite-523647-la-publicite-arrive-sur-amazon-prime-video-mais-en-payant-plus-cher-vous-pourrez-vous-en-debarrasser-ce-qu-on-sait.html",
+      "https://www.jechange.fr/telecom/internet/news/canal-plus-options-hausse-1er-janvier-2027-decodeur-8-euros-ecran-7-euros",
+      "https://www.universfreebox.com/article/601500/canal-annonce-plusieurs-hausses-de-prix-a-ses-abonnes/amp",
+      "https://selectra.info/telecom/actualites/marche/tva-abonnement-tele-senat-supprime-hausse-2027",
+      "https://clubic.com//actualite-641548-le-senat-supprime-la-hausse-de-tva-sur-les-abonnements-canal.html"
+    ],
+    "banque": null
+  },
+  {
+    "date": "2026-12-06",
+    "dir": "2026-12-06_train_noel_prix",
+    "sources": [
+      "https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/en-france/actualites/reservez-vos-billets-pour-les-fetes-de-fin-dannee/",
+      "https://apps.apple.com/FR/app/id343889987",
+      "https://www.ouest-france.fr/economie/transports/sncf/noel-on-a-regarde-les-prix-des-billets-de-train-sncf-pendant-deux-mois-voici-ce-quon-a-appris-e2e8e8fe-b3e8-11ef-92cc-87419da1008e",
+      "https://www.journaldeleconomie.fr/billets-tgv-sncf-ventes-jusquen-juillet/",
+      "https://www.francetransactions.com/idees-recues/prix-billets-train-sncf.html",
+      "https://www.senioractu.com/La-SNCF-ouvre-sa-billetterie-de-Noel-et-les-prix-grimpent-vite-apres-60-ans-votre-carte-Avantage-plafonne-votre-billet_a28106.html",
+      "https://www.economiematin.fr/?p=232915",
+      "https://www.traincomplet.fr/blog/billet-train-derniere-minute"
+    ],
+    "banque": null
   }
 ]
