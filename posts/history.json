@@ -293,5 +293,18 @@
       "https://www.traincomplet.fr/blog/billet-train-derniere-minute"
     ],
     "banque": null
+  },
+  {
+    "date": "2026-12-06",
+    "dir": "2026-12-06_marchand_4_records",
+    "sources": [
+      "https://www.eurosport.fr/natation/mondiaux-petit-bassin/2026/mondiaux-en-petit-bassin-stratospherique-leon-marchand-nouveau-titre-sur-le-400-m-quatre-nages-et-nouveau-record-du-monde_sto23361784/story.shtml",
+      "https://www.france24.com/fr/info-en-continu/20261205-mondiaux-petit-bassin-marchand-en-or-sur-400-m-quatre-nages-avec-un-nouveau-record-du-monde-pulv%C3%A9ris%C3%A9",
+      "https://urban-triathlon-albi.fr/courses-evenements-744892-400-m-4-nages-leon-marchand-en-3-min-52-s-23-le-record-de-matsushita-efface-apres-deux-mois",
+      "https://www.dhnet.be/dernieres-depeches/2026/12/03/mondiaux-petit-bassin-intouchable-leon-marchand-frappe-encore-ZGETOPLCCRF5FKMEHBJYSQDLOA/",
+      "https://dicodusport.fr/blog/?p=721262",
+      "https://stephanelarue.com/leon-marchand-bat-le-record-du-monde-du-400-m-quatre-nages-en-3-min-52-s-23/"
+    ],
+    "banque": null
   }
 ]
